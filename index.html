@@ -8,18 +8,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--ok:#0f8a4b;--warn:#c77800;--bad:#d1293d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-header{background:#10212b;color:#fff;padding:14px 16px}
 header .in,main{max-width:1240px;margin:auto}
 h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 10px;font-weight:800}
 h2{font-size:22px;line-height:1.15;margin:0 0 8px}
 form{display:flex;flex-wrap:wrap;gap:8px}
 input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:8px 12px;background:var(--bg);color:var(--ink)}
-header input{flex:1 1 220px}
+#f input{flex:1 1 220px}
 button{background:var(--rain);color:#fff;border:0;font-weight:600;cursor:pointer}
 button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 :focus-visible{outline:3px solid #ffb400;outline-offset:2px}
@@ -96,7 +95,7 @@ summary{cursor:pointer;font-weight:600}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tools{width:100%;justify-content:flex-start}.top h1{margin-bottom:0}
-header input{flex:1 1 100%}#f>button{flex:1 1 0}
+#f input{flex:1 1 100%}#f>button{flex:1 1 0}
 th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:break-word}}
 #clink,#lang{min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px;font-weight:600}
 #lang{background:transparent;color:#cfe0e8;border:1px solid #5d7a89;cursor:pointer;padding-right:4px}
@@ -120,20 +119,52 @@ footer b{color:#fff}
 .legend>span{display:flex;gap:6px;align-items:flex-start;flex:1 1 240px}
 .legend .ico{color:var(--rain);margin-top:1px}
 .legend b{color:var(--ink)}
+
+/* ---- identità visiva ---- */
+:root{--accent:#6d4aff;--accent-ink:#ffffff;--title:#6d4aff;--title-sh:#22d3ee;--sband:linear-gradient(100deg,#c9bcff,#a5ecf6);--sband-ink:#14202a;--foot:#2c7a85;--contact-bg:#f4f1ff;--lmain:#6d4aff;--lback:#b9a6ff;--ldrop:#22c3dd}
+:root[data-pal="2"]{--accent:#7c3aed;--title:#155e6e;--title-sh:#5ee0f2;--sband:#5fd8ea;--foot:#2f7f8a;--contact-bg:#e9fbfd;--lmain:#155e6e;--lback:#5fb6c2;--ldrop:#8b5cf6}
+:root[data-pal="3"]{--accent:#0e7490;--title:#7c3aed;--title-sh:#c4b5fd;--sband:#d9cffd;--foot:#3a8592;--contact-bg:#f5f3ff;--lmain:#7c3aed;--lback:#c4b5fd;--ldrop:#06b6d4}
+body{background:light-dark(#fff,#0d1418)}
+header.brand{background:#fff;color:#14202a;padding:12px 16px}
+header.brand .in{max-width:1208px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
+.logo{justify-self:start;display:block;width:64px;height:64px}
+.logo svg{width:100%;height:100%;display:block}
+.lm{fill:var(--lmain)}.lm2{fill:var(--lback)}.ls{fill:#fff}.ld{fill:var(--ldrop);stroke:#fff;stroke-width:2.5}.lh{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+header.brand h1{margin:0;text-align:center;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(28px,5vw,54px);letter-spacing:-.01em;color:var(--title);text-shadow:3px 3px 0 var(--title-sh);white-space:nowrap}
+header.brand .tools{justify-self:end}
+#clink,#lang{color:#14202a;border:1px solid #c9d2d8;background:#fff}
+#clink:hover{background:#f2f4f6}
+#lang option{color:#14202a}
+.sband{background:var(--sband);color:var(--sband-ink);padding:16px;box-shadow:0 6px 14px -6px rgba(20,32,42,.35);position:relative;z-index:500}
+.sband .in{max-width:1208px;margin:auto}
+.sband input{border-color:rgba(20,32,42,.15);background:#fff;color:#14202a}
+.sband .hint{color:#2b3a44}
+button{background:var(--accent);color:var(--accent-ink)}
+.sband button.ghost{background:rgba(255,255,255,.55);color:#14202a;border:1px solid rgba(20,32,42,.35)}
+#hits button{background:rgba(255,255,255,.75);color:#14202a}
+h2,.ltitle{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.005em}
+h2{font-size:24px}
+footer{background:var(--foot);color:#fff}
+footer b{color:#fff}
+main{padding-top:8px}
+@media(max-width:600px){header.brand .in{grid-template-columns:auto 1fr auto;gap:8px}.logo{width:42px;height:42px}header.brand h1{font-size:25px;text-shadow:2px 2px 0 var(--title-sh)}#clink .lg{display:none}header.brand .tools{width:auto;flex-wrap:nowrap}}
 </style>
 </head>
 <body>
-<header><div class="in">
-<div class="top"><h1 data-t="h1"></h1>
-<div class="tools"><select id="lang" class="lang" aria-label="Lingua / Idioma / Language"><option value="it">IT</option><option value="es">ES</option><option value="en">EN</option></select><a href="#contact" id="clink" data-t="c_btn"></a></div></div>
+<header class="brand"><div class="in">
+<a class="logo" href="./" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="lm2" d="M14 58 30 30l18 28z"/><path class="lm" d="M1 58 21 18l13 24 5-5 16 21z"/><path class="ls" d="M21 18l-6.5 13 4-2.2 2.5 3 3-3 3.5 2.4z"/><path class="ld" d="M45 5C38 16 31.5 25 31.5 36.5a13.5 13.5 0 0 0 27 0C58.5 25 52 16 45 5z"/><path class="lh" d="M38 38a7 7 0 0 0 5 6"/></svg></a>
+<h1 data-t="h1"></h1>
+<div class="tools"><select id="lang" class="lang" aria-label="Lingua / Idioma / Language"><option value="it">IT</option><option value="es">ES</option><option value="en">EN</option></select><a href="#contact" id="clink" data-t="c_btn"></a></div>
+</div></header>
+<div class="sband"><div class="in">
 <form id="f">
 <input id="q" data-tp="qph" data-ta="qaria" autocomplete="off">
 <button data-t="search"></button>
 <button type="button" class="ghost" id="geo" data-t="myloc"></button>
 </form>
 <div id="hits"></div>
-<small style="color:#b9cbd4" data-t="tapmap"></small>
-</div></header>
+<small class="hint" data-t="tapmap"></small>
+</div></div>
 
 <main>
 <div class="row">
@@ -215,6 +246,7 @@ footer b{color:#fff}
 </div></div>
 <footer><div class="in"><p>Created with love (and Claude Code) by a climber, for climbers.<br>Respect the rock, the environment, your planet and every living being.<br><b>Leave no trace and enjoy life.</b></p></div></footer>
 
+<script>document.documentElement.dataset.pal=new URLSearchParams(location.search).get('pal')||'1'</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
 <script>
