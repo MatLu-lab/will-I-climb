@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--rain2:#7aa7ff;--ok:#2e7d55;--warn:#a8670c;--bad:#c2414b}
+:root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1f7fc4;--rain2:#8cc6ec;--ok:#2e7d55;--warn:#a8670c;--bad:#c2414b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header .in,main{max-width:1240px;margin:auto}
@@ -467,7 +467,7 @@ async function pick(lat,lon,name){
  cur={lat,lon,name};
  store.set('last',JSON.stringify(cur));
  if(marker)marker.remove();
- marker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#1565ff',fillOpacity:1}).addTo(map);
+ marker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#1f7fc4',fillOpacity:1}).addTo(map);
  if(map.getZoom()<9)map.setView([lat,lon],9);
  $('place').innerHTML=`<b>${esc(name)}</b> · ${lat.toFixed(3)}, ${lon.toFixed(3)} · ${T.loading}`;
  try{
