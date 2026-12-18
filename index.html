@@ -172,6 +172,18 @@ main{padding-top:8px}
 @media(max-width:600px){.tsvg{height:34px}}
 .band{color:#fff}.band .mut,.band #c_out{color:#e3efe7}.band input,.band textarea{background:#fff;color:#14202a;border-color:rgba(0,0,0,.15)}
 .figs>div{box-shadow:0 1px 2px rgba(31,77,58,.08)}
+#f .qwrap{position:relative;flex:1 1 220px;display:flex}
+#f .qwrap #q{flex:1 1 auto;width:100%}
+@media(max-width:600px){#f .qwrap{flex:1 1 100%}}
+.sband #f .qwrap{flex:1 1 100%}
+#hits{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1000;display:block;margin:0;padding:4px 0;background:#fff;color:#14202a;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28);max-height:min(60vh,420px);overflow-y:auto;text-align:left}
+#hits:empty{display:none}
+#hits button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;margin:0;text-align:left;background:transparent;color:#14202a;border:0;border-radius:0;padding:9px 14px;min-height:44px;font-weight:600;font-size:15px;line-height:1.25;cursor:pointer;box-shadow:none}
+#hits button small{font-weight:400;font-size:13px;color:#5a6870}
+#hits button.on,#hits button:hover{background:#e9f0f3}
+#hits .msg{padding:10px 14px;font-size:14px;color:#5a6870}
+#hits .msg.err{color:#c0392b}
+#map{z-index:0;isolation:isolate}
 </style>
 </head>
 <body>
@@ -184,13 +196,12 @@ main{padding-top:8px}
 </div></header>
 <div class="sband"><div class="in">
 <form id="f">
-<input id="q" data-tp="qph" data-ta="qaria" autocomplete="off">
+<div class="qwrap"><input id="q" data-tp="qph" data-ta="qaria" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="hits" aria-expanded="false"><div id="hits" role="listbox"></div></div>
 <button data-t="search"></button>
 <button type="button" class="ghost" id="geo" data-t="myloc"></button>
 <small class="hint" data-t="tapmap"></small>
 <label class="actsel"><span data-t="activity"></span><select id="act"><option value="calcare" data-t="a_lime"></option><option value="arenaria" data-t="a_sand"></option><option value="trek" data-t="a_trek"></option></select></label>
 </form>
-<div id="hits"></div>
 </div></div>
 
 <main>
@@ -410,7 +421,7 @@ $('lang').addEventListener('change',e=>{
  lang=e.target.value;store.set('lang',lang);applyLang();
  if(map.gestureHandling){map.options.gestureHandlingOptions.text=T.gh;map.gestureHandling.disable();map.gestureHandling.enable()}
  setLayer(document.querySelector('input[name=lay]:checked').value);
- $('hits').textContent='';
+ hclose();
  if(cur)pick(cur.lat,cur.lon,Object.values(D).some(x=>x.mappoint===cur.name)?T.mappoint:Object.values(D).some(x=>x.myloc===cur.name)?T.myloc:cur.name);
 });
 applyLang();
@@ -466,37 +477,52 @@ async function geocode(q){
   for(const f of (await r.json()).features||[]){const x=f.properties||{};if(!x.name)continue;
    const sub=[x.city&&x.city!==x.name?x.city:'',x.state||x.county||''].filter(Boolean).join(', ');
    const label=x.name+(sub?', '+sub:'');const k=label+(x.countrycode||'');if(seen.has(k))continue;seen.add(k);
-   out.push({name:x.name+(x.city&&x.city!==x.name?', '+x.city:''),label,cc:(x.countrycode||'').toUpperCase(),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]})}
+   out.push({name:x.name+(x.city&&x.city!==x.name?', '+x.city:''),title:x.name,sub:[sub,x.country].filter(Boolean).join(', '),label,cc:(x.countrycode||'').toUpperCase(),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]})}
   if(out.length)return out.slice(0,6);
  }catch(e){}
  const r=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language='+lang+'&name='+encodeURIComponent(q))).json();
- return (r.results||[]).map(p=>({name:p.name+(p.admin1?', '+p.admin1:''),label:p.name+(p.admin1?', '+p.admin1:''),cc:p.country_code||'',lat:p.latitude,lon:p.longitude}));
+ return (r.results||[]).map(p=>({name:p.name+(p.admin1?', '+p.admin1:''),title:p.name,sub:[p.admin1,p.country].filter(Boolean).join(', '),label:p.name,cc:p.country_code||'',lat:p.latitude,lon:p.longitude}));
 }
-let gseq=0,gtimer=null;
+let gseq=0,gtimer=null,hres=[],hon=-1;
+const hclose=()=>{gseq++;hres=[];hon=-1;$('hits').innerHTML='';$('q').setAttribute('aria-expanded','false')};
+const hmsg=(t,err)=>{$('hits').innerHTML=t?`<div class="msg${err?' err':''}">${esc(t)}</div>`:'';$('q').setAttribute('aria-expanded',t?'true':'false')};
+const hchoose=i=>{const p=hres[i];if(!p)return;hclose();$('q').value=p.title;pick(p.lat,p.lon,p.name)};
+const hmark=()=>$('hits').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===hon);b.setAttribute('aria-selected',i===hon);if(i===hon)b.scrollIntoView({block:'nearest'})});
 async function search(q,auto){
  const my=++gseq;
- if(!auto)$('hits').textContent=T.searching;
+ if(!auto)hmsg(T.searching);
  try{
   const res=await geocode(q);
   if(my!==gseq)return;
-  if(!res.length){$('hits').textContent=auto?'':T.noresult;return}
-  if(!auto&&res.length===1){$('hits').textContent='';pick(res[0].lat,res[0].lon,res[0].name);return}
-  $('hits').innerHTML=res.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.label)}${p.cc?' ('+esc(p.cc)+')':''}</button>`).join('');
-  $('hits').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const p=res[+b.dataset.i];gseq++;$('hits').textContent='';pick(p.lat,p.lon,p.name)}));
- }catch(err){if(my===gseq)$('hits').innerHTML=auto?'':'<span class="err">'+T.searchfail+'</span>'}
+  if(!res.length){auto?hmsg(''):hmsg(T.noresult);return}
+  hres=res;hon=-1;
+  if(!auto&&res.length===1){hchoose(0);return}
+  $('hits').innerHTML=res.map((p,i)=>`<button type="button" role="option" data-i="${i}">${esc(p.title)}<small>${esc(p.sub||p.cc)}</small></button>`).join('');
+  $('q').setAttribute('aria-expanded','true');
+  $('hits').querySelectorAll('button').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>hchoose(+b.dataset.i))});
+ }catch(err){if(my===gseq)auto?hmsg(''):hmsg(T.searchfail,true)}
 }
 $('q').addEventListener('input',()=>{
  clearTimeout(gtimer);const q=$('q').value.trim();
- if(q.length<3){gseq++;$('hits').textContent='';return}
- gtimer=setTimeout(()=>search(q,true),350);
+ if(q.length<3){hclose();return}
+ gtimer=setTimeout(()=>search(q,true),300);
 });
-$('q').addEventListener('keydown',e=>{if(e.key==='Escape'){gseq++;$('hits').textContent=''}});
+$('q').addEventListener('keydown',e=>{
+ const n=hres.length&&$('hits').querySelector('button')?hres.length:0;
+ if(e.key==='Escape'){hclose();return}
+ if(!n)return;
+ if(e.key==='ArrowDown'){e.preventDefault();hon=(hon+1)%n;hmark()}
+ else if(e.key==='ArrowUp'){e.preventDefault();hon=(hon-1+n)%n;hmark()}
+ else if(e.key==='Enter'&&hon>=0){e.preventDefault();hchoose(hon)}
+});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.qwrap'))hclose()});
+$('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q'))hclose()},150));
 $('f').addEventListener('submit',e=>{
  e.preventDefault();clearTimeout(gtimer);const q=$('q').value.trim();if(q)search(q,false);
 });
 $('geo').addEventListener('click',()=>{
- if(!navigator.geolocation){$('hits').textContent=T.nogeo;return}
- navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,T.myloc),()=>$('hits').textContent=T.geodenied);
+ if(!navigator.geolocation){hmsg(T.nogeo);return}
+ navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,T.myloc),()=>hmsg(T.geodenied));
 });
 $('act').addEventListener('change',()=>{store.set('act',$('act').value);if(last)judge(last)});
 if(store.get('act'))$('act').value=store.get('act');
