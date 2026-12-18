@@ -167,5 +167,39 @@ try:
     status["de"] = de_n
 except Exception as e:
     status["de"] = "%s: %s" % (type(e).__name__, e)
+
+# Altri paesi (scripts/europe.py): ore concluse dallo storico, oppure riscaricate per le fonti senza storico
+try:
+    import europe
+    for cc in europe.SOURCES:
+        try:
+            if cc in europe.NOHIST:
+                _, obs = europe.SOURCES[cc][1]({"o": {}})
+                hours = {}
+                for sid, rows in obs.items():
+                    hh = hours.setdefault(sid, {})
+                    for end, dur, mm in rows:
+                        h = str(-(-int(end.timestamp()) // 3600))
+                        a = hh.setdefault(h, [0.0, 0])
+                        a[0] += mm
+                        a[1] = min(60, a[1] + dur)
+            else:
+                hours = load("data/%s-hist.json" % cc, {"o": {}})["o"]
+            n = 0
+            for day in DAYS:
+                h0 = int(day.timestamp() // 3600)
+                vals = {}
+                for sid, hh in hours.items():
+                    v = [hh[str(h)] for h in range(h0 + 1, h0 + 25) if str(h) in hh and hh[str(h)][1] >= 50]
+                    if len(v) >= 20:
+                        vals[sid] = round(sum(x[0] for x in v), 1)
+                if vals:
+                    put("data/archive/%s/%s.json" % (cc, day.strftime("%Y-%m")), day.strftime("%Y-%m-%d"), vals)
+                    n += len(vals)
+            status[cc] = n
+        except Exception as e:
+            status[cc] = "%s: %s" % (type(e).__name__, e)
+except Exception as e:
+    status["europe"] = "%s: %s" % (type(e).__name__, e)
 save("data/archive-status.json", status)
 print(status)

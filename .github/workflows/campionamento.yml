@@ -1,0 +1,38 @@
+name: Campionamento Slovenia e Polonia
+
+# ARSO e IMGW pubblicano solo l'ultimo valore a 10 minuti: il job resta attivo ~55 minuti
+# e legge i dati ogni 5 minuti, poi salva. Parte ogni ora.
+on:
+  schedule:
+    - cron: "2 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/campionamento.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: campionamento
+  cancel-in-progress: false
+
+jobs:
+  campiona:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Slovenia (ARSO) e Polonia (IMGW)
+        continue-on-error: true
+        run: python3 scripts/europe.py --loop 55 si pl
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add data/si*.json data/pl*.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna dati Slovenia e Polonia"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

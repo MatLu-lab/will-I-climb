@@ -1,0 +1,36 @@
+name: Dati stazioni Europa e USA
+
+on:
+  schedule:
+    - cron: "51 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/europe.py", ".github/workflows/europa.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati-stazioni
+  cancel-in-progress: false
+
+jobs:
+  europa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Svizzera, Austria, Svezia, Finlandia, Danimarca, Belgio, Rep. Ceca, Portogallo, Irlanda, USA
+        continue-on-error: true
+        run: python3 scripts/europe.py ch at se fi dk be cz pt ie us
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna dati stazioni Europa e USA"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
