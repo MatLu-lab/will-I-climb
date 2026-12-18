@@ -85,7 +85,6 @@ summary{cursor:pointer;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
 .top h1{flex:1 1 auto}
-.lang{display:flex;gap:4px;flex:none}
 .tools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;flex:none}
 #clink{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #5d7a89;color:#cfe0e8;text-decoration:none;font-weight:600;font-size:14px}
 #clink:hover{background:#24404f}
@@ -95,16 +94,16 @@ summary{cursor:pointer;font-weight:600}
 #cf textarea{font:inherit;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-.lang button{background:transparent;border:1px solid #5d7a89;color:#cfe0e8;min-height:40px;min-width:48px;padding:6px 10px;font-weight:600}
-.lang button[aria-pressed=true]{background:#fff;color:#10212b;border-color:#fff}
 @media(max-width:600px){.tools{width:100%;justify-content:flex-start}.top h1{margin-bottom:0}
 header input{flex:1 1 100%}#f>button{flex:1 1 0}
 #mapwrap .bar[role=group]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 #mapwrap .bar[role=group] label{flex:none;white-space:nowrap;font-size:13px;padding:4px 10px;min-height:36px}
 th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:break-word}}
-#clink,.lang button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:8px}
-.lang button{min-width:38px}
-@media(max-width:600px){#clink,.lang button{min-height:30px;padding:3px 8px;font-size:12px}.lang button{min-width:34px}.top{align-items:center}.top h1{font-size:24px}.tools{width:auto;flex-wrap:nowrap}#clink .lg{display:none}}
+#clink,#lang{min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px;font-weight:600}
+#lang{background:transparent;color:#cfe0e8;border:1px solid #5d7a89;cursor:pointer;padding-right:4px}
+#lang option{color:#10212b;background:#fff}
+.tools{align-items:center}
+@media(max-width:600px){#clink,#lang{min-height:28px;padding:2px 8px;font-size:12px}#lang{padding-right:2px}.top{align-items:center;margin-bottom:10px}.top h1{font-size:24px}.tools{width:auto;flex-wrap:nowrap}#clink .lg{display:none}}
 .band{background:var(--contact-bg);padding:28px 16px 32px}
 .band .in,footer .in{max-width:1208px;margin:auto}
 .band section{border-top:0;padding:0}
@@ -116,7 +115,7 @@ footer b{color:#fff}
 <body>
 <header><div class="in">
 <div class="top"><h1 data-t="h1"></h1>
-<div class="tools"><div class="lang" role="group" aria-label="Lingua / Idioma / Language"><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div><a href="#contact" id="clink" data-t="c_btn"></a></div></div>
+<div class="tools"><select id="lang" class="lang" aria-label="Lingua / Idioma / Language"><option value="it">IT</option><option value="es">ES</option><option value="en">EN</option></select><a href="#contact" id="clink" data-t="c_btn"></a></div></div>
 <form id="f">
 <input id="q" data-tp="qph" data-ta="qaria" autocomplete="off">
 <button data-t="search"></button>
@@ -336,16 +335,16 @@ function applyLang(){
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[e.dataset.t]);
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T[e.dataset.tp]);
  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T[e.dataset.ta]));
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ $('lang').value=lang;
 }
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
- if(b.dataset.lang===lang)return;
- lang=b.dataset.lang;store.set('lang',lang);applyLang();
+$('lang').addEventListener('change',e=>{
+ if(e.target.value===lang)return;
+ lang=e.target.value;store.set('lang',lang);applyLang();
  if(map.gestureHandling){map.options.gestureHandlingOptions.text=T.gh;map.gestureHandling.disable();map.gestureHandling.enable()}
  setLayer(document.querySelector('input[name=lay]:checked').value);
  $('hits').textContent='';
  if(cur)pick(cur.lat,cur.lon,Object.values(D).some(x=>x.mappoint===cur.name)?T.mappoint:Object.values(D).some(x=>x.myloc===cur.name)?T.myloc:cur.name);
-}));
+});
 applyLang();
 
 const MODELS=['ecmwf_ifs025','icon_seamless','italia_meteo_arpae_icon_2i','meteofrance_seamless','ukmo_seamless','gfs_seamless'];
