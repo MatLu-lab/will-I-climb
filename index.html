@@ -52,6 +52,7 @@ section{border-top:1px solid var(--line);padding:14px 0}
 .mini div{background:var(--bg);border-radius:8px;padding:4px 2px}
 .mini span{display:block;font-size:12px;color:var(--mut)}
 .mini b{font-size:16px}
+.wx{font-style:normal;font-size:15px}
 .arr{display:inline-block;font-style:normal;color:var(--rain);font-weight:800;margin-left:2px}
 #chart{padding:20px 0 0 34px;margin-top:4px}
 #chart .plot{position:relative;height:140px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--mut)}
@@ -140,13 +141,13 @@ footer b{color:#fff}
 <div id="map"></div>
 <h3 class="ltitle" id="ltitle" data-t="l_title"></h3>
 <div class="bar lay" role="group" aria-labelledby="ltitle">
-<label><input type="radio" name="lay" value="radar" checked> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18.5 5.5"/><circle cx="12" cy="12" r="1.6" class="f"/></svg><span data-t="l_radar"></span></label>
+<label><input type="radio" name="lay" value="radar" checked> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="1.5" y="8" width="21" height="8" rx="1.5"/><path d="M5.5 8v3M9 8v4.5M12.5 8v3M16 8v4.5M19.5 8v3"/></g></svg><span data-t="l_radar"></span></label>
 <label><input type="radio" name="lay" value="sat30"> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="17.5" y="9.5" width="5" height="5"/><path d="M6.5 12h1.8M15.7 12h1.8M12 16.2v3.3M9.5 21.5h5"/></g></svg><span data-t="l_sat30"></span></label>
 <label><input type="radio" name="lay" value="satday"> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="17.5" y="9.5" width="5" height="5"/><path d="M6.5 12h1.8M15.7 12h1.8M12 16.2v3.3M9.5 21.5h5"/></g></svg><span data-t="l_satday"></span></label>
 <label><input type="radio" name="lay" value="none"> <span data-t="l_none"></span></label>
 </div>
 <div class="bar"><input type="range" id="slide" min="0" max="0" value="0" data-ta="time"><button type="button" id="play" class="ghost" style="color:var(--ink)">▶</button><span id="when" class="mut"></span></div>
-<div class="legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12 18.5 5.5"/><circle cx="12" cy="12" r="1.6" class="f"/></svg><span data-t="lg_radar"></span></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="17.5" y="9.5" width="5" height="5"/><path d="M6.5 12h1.8M15.7 12h1.8M12 16.2v3.3M9.5 21.5h5"/></g></svg><span data-t="lg_sat"></span></span></div>
+<div class="legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="1.5" y="8" width="21" height="8" rx="1.5"/><path d="M5.5 8v3M9 8v4.5M12.5 8v3M16 8v4.5M19.5 8v3"/></g></svg><span data-t="lg_radar"></span></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="17.5" y="9.5" width="5" height="5"/><path d="M6.5 12h1.8M15.7 12h1.8M12 16.2v3.3M9.5 21.5h5"/></g></svg><span data-t="lg_sat"></span></span></div>
 <small id="laynote"></small>
 </div>
 <div id="side">
@@ -245,7 +246,7 @@ it:{
  warn12:mm=>` Attenzione: ${mm} mm previsti nelle prossime 12 h.`,no12:' Nessuna pioggia significativa prevista nelle prossime 12 h.',
  f:['Ultime 24 h','Ultime 48 h','Ultime 72 h','Ultimi 7 gg','Prossime 12 h','Umidità aria','Evaporazione 2 gg','Umidità suolo'],
  src_st:(n,net,d)=>`Pioggia passata: MISURA REALE, stazione ${n} (${net}), a ${d} km. Previsioni e umidità: modello.`,src_mod:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.',
- w_h:'Vento',w_from:'da',w_gust:'raffiche',w_days:'massimo del giorno, km/h',s_h:'Sole',s_3d:'di sole negli ultimi 3 giorni',s_now:'ora',s_days:'ore di sole al giorno',today:'oggi',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'misura, '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
+ w_h:'Vento',w_from:'da',w_gust:'raffiche',w_days:'massimo del giorno, km/h',t_h:'Temperatura',t_today:'oggi',t_days:'massima del giorno, °C',today:'oggi',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'misura, '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
  rules:{calcare:'Calcare/granito: "probabilmente asciutta" se nelle ultime 24 h meno di 0,5 mm e (ultima pioggia oltre 24 h fa oppure meno di 5 mm in 72 h). "Bagnata" se nelle ultime 24 h oltre 3 mm o pioggia nelle ultime 6 h. Altrimenti "da verificare".',
   arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
   trek:'Trekking: "sentieri fangosi probabili" se oltre 15 mm in 72 h o oltre 5 mm nelle 24 h; "terreno bagnato a tratti" se oltre 3 mm in 72 h; altrimenti "buone condizioni". Sopra una certa quota la pioggia può essere neve: controlla la temperatura.'},
@@ -281,7 +282,7 @@ es:{
  warn12:mm=>` Atención: ${mm} mm previstos en las próximas 12 h.`,no12:' No se prevé lluvia significativa en las próximas 12 h.',
  f:['Últimas 24 h','Últimas 48 h','Últimas 72 h','Últimos 7 días','Próximas 12 h','Humedad del aire','Evaporación 2 días','Humedad del suelo'],
  src_st:(n,net,d)=>`Lluvia pasada: MEDIDA REAL, estación ${n} (${net}), a ${d} km. Previsiones y humedad: modelo.`,src_mod:'Lluvia pasada: SIMULACIÓN de modelo (Open-Meteo), ninguna estación completa a menos de 15 km.',
- w_h:'Viento',w_from:'del',w_gust:'rachas',w_days:'máximo del día, km/h',s_h:'Sol',s_3d:'de sol en los últimos 3 días',s_now:'ahora',s_days:'horas de sol por día',today:'hoy',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'medida, '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
+ w_h:'Viento',w_from:'del',w_gust:'rachas',w_days:'máximo del día, km/h',t_h:'Temperatura',t_today:'hoy',t_days:'máxima del día, °C',today:'hoy',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'medida, '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
  rules:{calcare:'Caliza/granito: "probablemente seca" si en las últimas 24 h ha caído menos de 0,5 mm y (la última lluvia fue hace más de 24 h o menos de 5 mm en 72 h). "Mojada" si en las últimas 24 h más de 3 mm o lluvia en las últimas 6 h. Si no, "por comprobar".',
   arenaria:'Arenisca/roca blanda: la roca mojada se rompe y se desgasta. "Evitar" si ha llovido (más de 0,2 mm) en las últimas 48 h, o más de 10 mm en las últimas 72 h. "Por comprobar" hasta 72 h. Es la regla prudente habitual entre escaladores de arenisca; el umbral exacto varía según la zona (comprobar las normas locales).',
   trek:'Senderismo: "senderos probablemente embarrados" si más de 15 mm en 72 h o más de 5 mm en 24 h; "terreno mojado por tramos" si más de 3 mm en 72 h; si no, "buen estado". Por encima de cierta altitud la lluvia puede ser nieve: revisa la temperatura.'},
@@ -317,7 +318,7 @@ en:{
  warn12:mm=>` Warning: ${mm} mm forecast in the next 12 h.`,no12:' No significant rain forecast in the next 12 h.',
  f:['Last 24 h','Last 48 h','Last 72 h','Last 7 days','Next 12 h','Air humidity','Evaporation 2 days','Soil moisture'],
  src_st:(n,net,d)=>`Past rain: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. Forecasts and humidity: model.`,src_mod:'Past rain: MODEL SIMULATION (Open-Meteo), no complete station within 15 km.',
- w_h:'Wind',w_from:'from',w_gust:'gusts',w_days:'daily maximum, km/h',s_h:'Sun',s_3d:'of sun in the last 3 days',s_now:'now',s_days:'hours of sun per day',today:'today',comp:['N','NE','E','SE','S','SW','W','NW'],tag_st:d=>'measured, '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
+ w_h:'Wind',w_from:'from',w_gust:'gusts',w_days:'daily maximum, km/h',t_h:'Temperature',t_today:'today',t_days:'daily maximum, °C',today:'today',comp:['N','NE','E','SE','S','SW','W','NW'],tag_st:d=>'measured, '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
  rules:{calcare:'Limestone/granite: "probably dry" if less than 0.5 mm in the last 24 h and (last rain more than 24 h ago or less than 5 mm in 72 h). "Wet" if more than 3 mm in the last 24 h or rain in the last 6 h. Otherwise "check before going".',
   arenaria:'Sandstone/soft rock: wet rock breaks and wears. "Avoid" if it rained (more than 0.2 mm) in the last 48 h, or more than 10 mm in the last 72 h. "Check" up to 72 h. This is the cautious rule common among sandstone climbers; the exact threshold varies by area (check local rules).',
   trek:'Hiking: "muddy trails likely" if more than 15 mm in 72 h or more than 5 mm in 24 h; "wet ground in places" if more than 3 mm in 72 h; otherwise "good conditions". Above a certain altitude rain may fall as snow: check the temperature.'},
@@ -431,9 +432,9 @@ async function pick(lat,lon,name){
  $('place').innerHTML=`<b>${esc(name)}</b> · ${lat.toFixed(3)}, ${lon.toFixed(3)} · ${T.loading}`;
  try{
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
-   '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,shortwave_radiation,uv_index'+
+   '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m'+
    '&hourly=precipitation,relative_humidity_2m,soil_moisture_0_to_1cm'+
-   '&daily=precipitation_sum,precipitation_hours,precipitation_probability_max,et0_fao_evapotranspiration,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunshine_duration,uv_index_max'+
+   '&daily=precipitation_sum,precipitation_hours,precipitation_probability_max,et0_fao_evapotranspiration,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code'+
    '&past_days=14&forecast_days=7&timezone=auto';
   const d=await (await fetch(u)).json();
   if(my!==seq)return;
@@ -499,11 +500,10 @@ function windSun(d){
  const r=v=>v==null?'—':Math.round(v);
  const wind=`<div class="wide"><small>${T.w_h}</small><strong>${r(c.wind_speed_10m)} km/h</strong><small>${T.w_from} ${comp(c.wind_direction_10m)} ${arr(c.wind_direction_10m)} · ${T.w_gust} ${r(c.wind_gusts_10m)} km/h</small>
   <div class="mini">${ix.map(i=>`<div><span>${esc(lab(i))}</span><b>${r(y.wind_speed_10m_max[i])}</b>${y.wind_direction_10m_dominant[i]==null?'':arr(y.wind_direction_10m_dominant[i])}</div>`).join('')}</div><div class="foot"><small>${T.w_days}</small><span class="tag mod">${T.tag_mod}</span></div></div>`;
- const h=i=>(y.sunshine_duration[i]||0)/3600;
- const h3=h(di-3)+h(di-2)+h(di-1);
- const sun=`<div class="wide"><small>${T.s_h}</small><strong>${r(h3)} h</strong><small>${T.s_3d} · ${T.s_now} ${r(c.shortwave_radiation)} W/m², UV ${c.uv_index==null?'—':c.uv_index.toFixed(1)}</small>
-  <div class="mini">${ix.map(i=>`<div><span>${esc(lab(i))}</span><b>${h(i).toFixed(1)}</b></div>`).join('')}</div><div class="foot"><small>${T.s_days}</small><span class="tag mod">${T.tag_mod}</span></div></div>`;
- return wind+sun;
+ const wx=w=>w==null?'':w<=1?'☀️':w===2?'⛅':w===3?'☁️':w<=48?'🌫️':(w>=71&&w<=77)||w===85||w===86?'❄️':w>=95?'⛈️':'🌧️';
+ const tmp=`<div class="wide"><small>${T.t_h}</small><strong>${r(c.temperature_2m)} °C</strong><small>${T.t_today} min ${r(y.temperature_2m_min[di])}° · max ${r(y.temperature_2m_max[di])}°</small>
+  <div class="mini">${ix.map(i=>`<div><span>${esc(lab(i))}</span><b>${r(y.temperature_2m_max[i])}°</b> <i class="wx" aria-hidden="true">${wx(y.weather_code[i])}</i></div>`).join('')}</div><div class="foot"><small>${T.t_days}</small><span class="tag mod">${T.tag_mod}</span></div></div>`;
+ return wind+tmp;
 }
 
 function drawChart(d){
