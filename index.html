@@ -8,9 +8,9 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fredoka:wght@600;700&family=Baloo+2:wght@700;800&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--ok:#2e7d55;--warn:#a8670c;--bad:#c2414b}
+:root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--rain2:#7aa7ff;--ok:#2e7d55;--warn:#a8670c;--bad:#c2414b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header .in,main{max-width:1240px;margin:auto}
@@ -61,7 +61,7 @@ section{border-top:1px solid var(--line);padding:14px 0}
 #chart .c b{font-size:11px;font-weight:600;color:var(--mut);line-height:1.2}
 #chart i{display:block;width:100%;background:var(--rain);border-radius:3px 3px 0 0;min-height:2px}
 #chart i.z{background:var(--line)}
-#chart .f i:not(.z){background:repeating-linear-gradient(45deg,var(--rain) 0 4px,#7aa7ff 4px 8px)}
+#chart .f i:not(.z){background:repeating-linear-gradient(45deg,var(--rain) 0 4px,var(--rain2) 4px 8px)}
 #chart .c.t{background:light-dark(#e8efff,#18263d)}
 #chart .xax{display:flex;gap:2px;margin-top:3px}
 #chart .xax span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
@@ -122,8 +122,6 @@ footer b{color:#fff}
 
 /* ---- identità visiva ---- */
 :root{--tfont:Fredoka,Figtree,sans-serif;--tw:700;--title:#ffd23f;--ol:#1f4d3a;--sh:#1f4d3a;--sband:#1f4d3a;--sband-ink:#ffffff;--hint:#cfe2d6;--accent:#ffd23f;--accent-ink:#1b2a22;--ghost-bg:transparent;--ghost-ink:#fff;--ghost-bd:rgba(255,255,255,.7);--foot:#2a5e4c;--contact-bg:#f7f4e6;--lmain:#1f4d3a;--lback:#5b9274;--ldrop:#3aa7d6;--lcar:#ffd23f;--tl:#1f4d3a}
-:root[data-pal="2"]{--tfont:"Baloo 2",Figtree,sans-serif;--tw:800;--title:#1f4d3a;--ol:transparent;--sh:#ffd23f;--sband:#ffd84d;--sband-ink:#1b2a22;--hint:#3b4a32;--accent:#1f4d3a;--accent-ink:#fff;--ghost-bg:rgba(255,255,255,.55);--ghost-ink:#1b2a22;--ghost-bd:rgba(27,42,34,.4);--foot:#1f4d3a;--contact-bg:#fff8dc;--lcar:#e0a800;--tl:#1f4d3a}
-:root[data-pal="3"]{--tfont:Nunito,Figtree,sans-serif;--tw:900;--title:#f0c02f;--ol:#2f5d46;--sh:#2f5d46;--sband:#cfe3d4;--sband-ink:#1b2a22;--hint:#34503f;--accent:#2f5d46;--accent-ink:#fff;--ghost-bg:rgba(255,255,255,.6);--ghost-ink:#1b2a22;--ghost-bd:rgba(27,42,34,.35);--foot:#2f5d46;--contact-bg:#f2f7f1;--lmain:#2f5d46;--lback:#8fb79c;--lcar:#e0a800;--tl:#2f5d46}
 body{background:light-dark(#fff,#0d1418)}
 header.brand{background:#fff;color:#14202a;padding:14px 16px 22px}
 header.brand .in{max-width:1208px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}
@@ -144,7 +142,10 @@ header.brand .logo{justify-self:start}
 .sband{background:var(--sband);color:var(--sband-ink);padding:16px;box-shadow:0 6px 14px -6px rgba(20,32,42,.35);position:relative;z-index:500}
 .sband .in{max-width:1208px;margin:auto}
 .sband input{border-color:rgba(20,32,42,.15);background:#fff;color:#14202a}
-.sband .hint{color:var(--hint)}
+.sband .hint{color:var(--hint);align-self:center;margin-left:6px}
+.sband #f input{flex:1 1 100%}
+.sband #f>button{flex:none;min-width:110px}
+@media(max-width:600px){.sband #f>button{flex:1 1 0}.sband .hint{flex:1 1 100%;margin-left:0}}
 button{background:var(--accent);color:var(--accent-ink)}
 .sband button.ghost{background:var(--ghost-bg);color:var(--ghost-ink);border:1px solid var(--ghost-bd)}
 #hits button{background:rgba(255,255,255,.75);color:#14202a}
@@ -169,9 +170,9 @@ main{padding-top:8px}
 <input id="q" data-tp="qph" data-ta="qaria" autocomplete="off">
 <button data-t="search"></button>
 <button type="button" class="ghost" id="geo" data-t="myloc"></button>
+<small class="hint" data-t="tapmap"></small>
 </form>
 <div id="hits"></div>
-<small class="hint" data-t="tapmap"></small>
 </div></div>
 
 <main>
@@ -254,7 +255,6 @@ main{padding-top:8px}
 </div></div>
 <footer><div class="in"><p>Created with love (and Claude Code) by a climber, for climbers.<br>Respect the rock, the environment, your planet and every living being.<br><b>Leave no trace and enjoy life.</b></p></div></footer>
 
-<script>document.documentElement.dataset.pal=new URLSearchParams(location.search).get('pal')||'1'</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
 <script>
