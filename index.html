@@ -29,7 +29,8 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px}
 .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;padding:16px 0;border-bottom:1px solid var(--line)}
 .row.one{grid-template-columns:minmax(0,1fr);border-bottom:0}
 .row>section{border-top:0;padding-top:0}
-@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:1px solid var(--line);padding-top:14px}}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:1px solid var(--line);padding-top:14px}
+#side{display:contents}#place{order:1}#side>.bar{order:2}#verdict{order:3}#figs{order:4}#mapwrap{order:5;margin-top:16px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
 @media(max-width:600px){#map{height:42vh;min-height:260px}}
@@ -44,12 +45,27 @@ section{border-top:1px solid var(--line);padding:14px 0}
 .figs div{background:var(--card);border-radius:10px;padding:8px}
 .figs strong{font-size:24px;display:block;line-height:1.1}
 @media(max-width:480px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#chart{display:flex;align-items:flex-end;gap:2px;height:150px;padding-top:18px}
-#chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
-#chart i{display:block;width:100%;background:var(--rain);border-radius:3px 3px 0 0;min-height:1px}
-#chart .f i{background:repeating-linear-gradient(45deg,var(--rain) 0 4px,#7aa7ff 4px 8px)}
-#chart .t{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px}
-#chart span{white-space:nowrap}
+.figs small{display:block}
+#chart{padding:20px 0 0 34px;margin-top:4px}
+#chart .plot{position:relative;height:140px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--mut)}
+#chart em{position:absolute;left:0;right:0;border-top:1px dashed var(--line);font-style:normal;pointer-events:none}
+#chart em span{position:absolute;right:100%;margin-right:6px;transform:translateY(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+#chart .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;z-index:1;border-radius:4px 4px 0 0}
+#chart .c b{font-size:11px;font-weight:600;color:var(--mut);line-height:1.2}
+#chart i{display:block;width:100%;background:var(--rain);border-radius:3px 3px 0 0;min-height:2px}
+#chart i.z{background:var(--line)}
+#chart .f i:not(.z){background:repeating-linear-gradient(45deg,var(--rain) 0 4px,#7aa7ff 4px 8px)}
+#chart .c.t{background:light-dark(#e8efff,#18263d)}
+#chart .xax{display:flex;gap:2px;margin-top:3px}
+#chart .xax span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+#chart .xax .t{color:var(--ink);font-weight:800}
+.tag{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.5}
+.tag.st{background:var(--rain);color:#fff}
+.tag.st::before{content:"● "}
+.tag.mod{border:1px dashed var(--mut);color:var(--mut)}
+.tag.mod::before{content:"◌ "}
+#stations th{white-space:nowrap}
+@media(min-width:601px){#stations td small{white-space:nowrap}}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
 th:first-child,td:first-child{text-align:left}
@@ -74,7 +90,11 @@ summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .lang button{background:transparent;border:1px solid #5d7a89;color:#cfe0e8;min-height:40px;min-width:48px;padding:6px 10px;font-weight:600}
 .lang button[aria-pressed=true]{background:#fff;color:#10212b;border-color:#fff}
-@media(max-width:600px){.tools{width:100%;justify-content:flex-start}.top h1{margin-bottom:0}}
+@media(max-width:600px){.tools{width:100%;justify-content:flex-start}.top h1{margin-bottom:0}
+header input{flex:1 1 100%}#f>button{flex:1 1 0}
+#mapwrap .bar[role=group]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+#mapwrap .bar[role=group] label{flex:none;white-space:nowrap;font-size:13px;padding:4px 10px;min-height:36px}
+th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:break-word}}
 </style>
 </head>
 <body>
@@ -176,7 +196,7 @@ it:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
  layers:'Livelli mappa',l_radar:'Radar pioggia, ultime 2 ore',l_sat30:'Pioggia da satellite, ultima mezz\'ora disponibile',l_satday:'Pioggia da satellite, giorno per giorno',l_none:'Nessuno',time:'Tempo',
  choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
- h_days:'Pioggia giorno per giorno',days_note:'14 giorni passati, oggi (bordo) e 6 giorni di previsione (tratteggio). mm al giorno.',
+ h_days:'Pioggia giorno per giorno',days_note:'Dati da modello (Open-Meteo), non da stazione. 14 giorni passati, oggi (evidenziato) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
  h_st:'Stazioni meteo vicine (misure reali)',st_note:'Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, ogni ora. Australia: Bureau of Meteorology, ogni ora. Argentina: stazioni sinottiche SMN, ogni 6 ore.',
  h_src:'Fonti ufficiali da consultare',lk_dpc:'Radar Protezione Civile (Italia)',lk_dpc_d:': mosaico radar nazionale e pluviometri.',lk_aemet:'Radar AEMET (Spagna)',lk_aemet_d:': radar nazionale spagnolo.',lk_alarm_d:': allerte meteo ufficiali dei servizi europei.',lk_mh_d:': mappa delle osservazioni delle stazioni italiane.',lk_bom:'Radar BoM (Australia)',lk_bom_d:': radar australiani.',lk_smn:'SMN (Argentina)',lk_smn_d:': servizio meteo nazionale argentino, radar e allerte.',
@@ -198,21 +218,21 @@ it:{
  warn12:mm=>` Attenzione: ${mm} mm previsti nelle prossime 12 h.`,no12:' Nessuna pioggia significativa prevista nelle prossime 12 h.',
  f:['Ultime 24 h','Ultime 48 h','Ultime 72 h','Ultimi 7 gg','Prossime 12 h','Umidità aria','Evaporazione 2 gg','Umidità suolo'],
  src_st:(n,net,d)=>`Pioggia passata: MISURA REALE, stazione ${n} (${net}), a ${d} km. Previsioni e umidità: modello.`,src_mod:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.',
- tag_st:d=>'stazione '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
+ tag_st:d=>'misura, '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
  rules:{calcare:'Calcare/granito: "probabilmente asciutta" se nelle ultime 24 h meno di 0,5 mm e (ultima pioggia oltre 24 h fa oppure meno di 5 mm in 72 h). "Bagnata" se nelle ultime 24 h oltre 3 mm o pioggia nelle ultime 6 h. Altrimenti "da verificare".',
   arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
   trek:'Trekking: "sentieri fangosi probabili" se oltre 15 mm in 72 h o oltre 5 mm nelle 24 h; "terreno bagnato a tratti" se oltre 3 mm in 72 h; altrimenti "buone condizioni". Sopra una certa quota la pioggia può essere neve: controlla la temperatura.'},
  m_head:'Centro / modello',m_load:'Carico…',m_err:'Confronto modelli non disponibile.',
  models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Germania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Cerco stazioni vicine…',st_none:'Nessuna stazione disponibile entro 25 km. Copertura attuale: Italia, Spagna, Australia, Argentina.',
- st_head:['Stazione','Distanza','24 h','48 h','72 h','Ultima misura'],st_nodata:'nessun dato',st_lt1:'meno di 1 h fa',st_ago:h=>h+' h fa',st_incomplete:'dati incompleti',
+ st_head:['Stazione · distanza','24 h','48 h','72 h','Ultima misura'],st_nodata:'nessun dato',st_lt1:'< 1 h fa',st_ago:h=>h+' h fa',st_incomplete:'dati incompleti',
  nets:{aemet:'AEMET (Spagna)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile',c_btn:"Contatti / suggerimenti",c_h:"Contatti e suggerimenti",c_note:"Chiedi nuove zone, segnala un errore o proponi un miglioramento. L'email è facoltativa: serve solo se vuoi una risposta.",c_name:"Nome (facoltativo)",c_mail:"La tua email (facoltativa)",c_msg:"Messaggio",c_send:"Invia",c_sending:"Invio…",c_ok:"Grazie, messaggio inviato.",c_err:"Invio non riuscito, riprova più tardi."
 },
 es:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
  layers:'Capas del mapa',l_radar:'Radar de lluvia, últimas 2 horas',l_sat30:'Lluvia por satélite, última media hora disponible',l_satday:'Lluvia por satélite, día a día',l_none:'Ninguna',time:'Tiempo',
  choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
- h_days:'Lluvia día a día',days_note:'14 días pasados, hoy (borde) y 6 días de previsión (rayado). mm por día.',
+ h_days:'Lluvia día a día',days_note:'Datos de modelo (Open-Meteo), no de estación. 14 días pasados, hoy (resaltado) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
  h_st:'Estaciones meteorológicas cercanas (medidas reales)',st_note:'Italia: pluviómetros de las redes regionales y MeteoNetwork vía MeteoHub (Agenzia ItaliaMeteo), actualizados cada hora. España: red de AEMET, cada hora. Australia: Bureau of Meteorology, cada hora. Argentina: estaciones sinópticas del SMN, cada 6 horas.',
  h_src:'Fuentes oficiales para consultar',lk_dpc:'Radar Protección Civil (Italia)',lk_dpc_d:': mosaico radar nacional y pluviómetros.',lk_aemet:'Radar AEMET (España)',lk_aemet_d:': radar nacional español.',lk_alarm_d:': avisos meteorológicos oficiales de los servicios europeos.',lk_mh_d:': mapa de observaciones de las estaciones italianas.',lk_bom:'Radar BoM (Australia)',lk_bom_d:': radares australianos.',lk_smn:'SMN (Argentina)',lk_smn_d:': servicio meteorológico nacional argentino, radar y alertas.',
@@ -234,21 +254,21 @@ es:{
  warn12:mm=>` Atención: ${mm} mm previstos en las próximas 12 h.`,no12:' No se prevé lluvia significativa en las próximas 12 h.',
  f:['Últimas 24 h','Últimas 48 h','Últimas 72 h','Últimos 7 días','Próximas 12 h','Humedad del aire','Evaporación 2 días','Humedad del suelo'],
  src_st:(n,net,d)=>`Lluvia pasada: MEDIDA REAL, estación ${n} (${net}), a ${d} km. Previsiones y humedad: modelo.`,src_mod:'Lluvia pasada: SIMULACIÓN de modelo (Open-Meteo), ninguna estación completa a menos de 15 km.',
- tag_st:d=>'estación '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
+ tag_st:d=>'medida, '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
  rules:{calcare:'Caliza/granito: "probablemente seca" si en las últimas 24 h ha caído menos de 0,5 mm y (la última lluvia fue hace más de 24 h o menos de 5 mm en 72 h). "Mojada" si en las últimas 24 h más de 3 mm o lluvia en las últimas 6 h. Si no, "por comprobar".',
   arenaria:'Arenisca/roca blanda: la roca mojada se rompe y se desgasta. "Evitar" si ha llovido (más de 0,2 mm) en las últimas 48 h, o más de 10 mm en las últimas 72 h. "Por comprobar" hasta 72 h. Es la regla prudente habitual entre escaladores de arenisca; el umbral exacto varía según la zona (comprobar las normas locales).',
   trek:'Senderismo: "senderos probablemente embarrados" si más de 15 mm en 72 h o más de 5 mm en 24 h; "terreno mojado por tramos" si más de 3 mm en 72 h; si no, "buen estado". Por encima de cierta altitud la lluvia puede ser nieve: revisa la temperatura.'},
  m_head:'Centro / modelo',m_load:'Cargando…',m_err:'Comparación de modelos no disponible.',
  models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Alemania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (Reino Unido)',gfs_seamless:'GFS (NOAA, EE. UU.)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Buscando estaciones cercanas…',st_none:'No hay estaciones disponibles a menos de 25 km. Cobertura actual: Italia, España, Australia, Argentina.',
- st_head:['Estación','Distancia','24 h','48 h','72 h','Última medida'],st_nodata:'sin datos',st_lt1:'hace menos de 1 h',st_ago:h=>'hace '+h+' h',st_incomplete:'datos incompletos',
+ st_head:['Estación · distancia','24 h','48 h','72 h','Última medida'],st_nodata:'sin datos',st_lt1:'hace < 1 h',st_ago:h=>'hace '+h+' h',st_incomplete:'datos incompletos',
  nets:{aemet:'AEMET (España)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (aficionados)',agrmet:'Agrometeo',spdsra:'Red regional',locali:'Red local',urbane:'Red urbana'},dpc:'Protección Civil',c_btn:"Contacto / sugerencias",c_h:"Contacto y sugerencias",c_note:"Pide nuevas zonas, señala un error o propón una mejora. El email es opcional: solo sirve si quieres respuesta.",c_name:"Nombre (opcional)",c_mail:"Tu email (opcional)",c_msg:"Mensaje",c_send:"Enviar",c_sending:"Enviando…",c_ok:"Gracias, mensaje enviado.",c_err:"No se ha podido enviar, inténtalo más tarde."
 },
 en:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
  layers:'Map layers',l_radar:'Rain radar, last 2 hours',l_sat30:'Satellite rain, latest half hour available',l_satday:'Satellite rain, day by day',l_none:'None',time:'Time',
  choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Climbing on limestone / granite / gneiss',a_sand:'Climbing on sandstone / soft rock',a_trek:'Hiking / trekking',
- h_days:'Rain day by day',days_note:'Past 14 days, today (outlined) and 6 forecast days (hatched). mm per day.',
+ h_days:'Rain day by day',days_note:'Model data (Open-Meteo), not from a station. Past 14 days, today (highlighted) and 6 forecast days (hatched). mm per day.',
  h_models:'What the weather centres say',models_note:'Forecast rain (mm) from the models of the main weather services, same point.',
  h_st:'Nearby weather stations (real measurements)',st_note:'Italy: regional rain gauges and MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), hourly. Spain: AEMET network, hourly. Australia: Bureau of Meteorology, hourly. Argentina: SMN synoptic stations, every 6 hours.',
  h_src:'Official sources to check',lk_dpc:'Civil Protection radar (Italy)',lk_dpc_d:': national radar mosaic and rain gauges.',lk_aemet:'AEMET radar (Spain)',lk_aemet_d:': Spanish national radar.',lk_bom:'BoM radar (Australia)',lk_bom_d:': Australian radar loops.',lk_smn:'SMN (Argentina)',lk_smn_d:': Argentine national weather service, radar and warnings.',lk_alarm_d:': official weather warnings from European services.',lk_mh_d:': map of Italian station observations.',
@@ -270,14 +290,14 @@ en:{
  warn12:mm=>` Warning: ${mm} mm forecast in the next 12 h.`,no12:' No significant rain forecast in the next 12 h.',
  f:['Last 24 h','Last 48 h','Last 72 h','Last 7 days','Next 12 h','Air humidity','Evaporation 2 days','Soil moisture'],
  src_st:(n,net,d)=>`Past rain: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. Forecasts and humidity: model.`,src_mod:'Past rain: MODEL SIMULATION (Open-Meteo), no complete station within 15 km.',
- tag_st:d=>'station '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
+ tag_st:d=>'measured, '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
  rules:{calcare:'Limestone/granite: "probably dry" if less than 0.5 mm in the last 24 h and (last rain more than 24 h ago or less than 5 mm in 72 h). "Wet" if more than 3 mm in the last 24 h or rain in the last 6 h. Otherwise "check before going".',
   arenaria:'Sandstone/soft rock: wet rock breaks and wears. "Avoid" if it rained (more than 0.2 mm) in the last 48 h, or more than 10 mm in the last 72 h. "Check" up to 72 h. This is the cautious rule common among sandstone climbers; the exact threshold varies by area (check local rules).',
   trek:'Hiking: "muddy trails likely" if more than 15 mm in 72 h or more than 5 mm in 24 h; "wet ground in places" if more than 3 mm in 72 h; otherwise "good conditions". Above a certain altitude rain may fall as snow: check the temperature.'},
  m_head:'Centre / model',m_load:'Loading…',m_err:'Model comparison not available.',
  models:{ecmwf_ifs025:'ECMWF (European centre)',icon_seamless:'ICON (DWD, Germany)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Looking for nearby stations…',st_none:'No station available within 25 km. Current coverage: Italy, Spain, Australia, Argentina.',
- st_head:['Station','Distance','24 h','48 h','72 h','Last reading'],st_nodata:'no data',st_lt1:'less than 1 h ago',st_ago:h=>h+' h ago',st_incomplete:'incomplete data',
+ st_head:['Station · distance','24 h','48 h','72 h','Last reading'],st_nodata:'no data',st_lt1:'< 1 h ago',st_ago:h=>h+' h ago',st_incomplete:'incomplete data',
  nets:{aemet:'AEMET (Spain)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amateur)',agrmet:'Agrometeo',spdsra:'Regional network',locali:'Local network',urbane:'Urban network'},dpc:'Civil Protection',c_btn:"Contact / suggestions",c_h:"Contact and suggestions",c_note:"Ask for new areas, report a mistake or suggest an improvement. Email is optional: only needed if you want a reply.",c_name:"Name (optional)",c_mail:"Your email (optional)",c_msg:"Message",c_send:"Send",c_sending:"Sending…",c_ok:"Thanks, message sent.",c_err:"Sending failed, please try again later."
 }
 };
@@ -436,16 +456,20 @@ function judge(d){
  $('verdict').querySelector('b').textContent=v;
  $('why').textContent=' '+why;
  const vals=[fmt(s.r24)+' mm',fmt(s.r48)+' mm',fmt(s.r72)+' mm',fmt(s.r7)+' mm',fmt(s.n12)+' mm',s.rh+' %',fmt(s.et2)+' mm',s.sm==null?'—':Math.round(s.sm*100)+' %'];
- $('figs').innerHTML=vals.map((x,i)=>`<div><small>${T.f[i]}</small><strong>${esc(x)}</strong><small>${i<3&&stn?T.tag_st(stn.d.toFixed(0)):T.tag_mod}</small></div>`).join('');
+ $('figs').innerHTML=vals.map((x,i)=>`<div><small>${T.f[i]}</small><strong>${esc(x)}</strong>${i<3&&stn?`<span class="tag st">${T.tag_st(stn.d.toFixed(0))}</span>`:`<span class="tag mod">${T.tag_mod}</span>`}</div>`).join('');
  $('rules').textContent=T.rules[a];
  $('src').textContent=stn?T.src_st(stn.name,netName(stn.net),stn.d.toFixed(1)):T.src_mod;
 }
 
 function drawChart(d){
  const t=d.daily.time,p=d.daily.precipitation_sum,today=d.current.time.slice(0,10);
- const max=Math.max(5,...p.map(x=>x||0));
- $('chart').innerHTML=t.map((x,i)=>{const fut=x>today,tod=x===today;const dd=new Date(x+'T12:00');
-  return `<div class="${fut?'f':''}" title="${esc(x)}: ${fmt(p[i])} mm"><span>${p[i]>=1?Math.round(p[i]):''}</span><i class="${tod?'t':''}" style="height:${(p[i]||0)/max*100}%"></i><span>${dd.getDate()}</span></div>`}).join('');
+ const mx=Math.max(...p.map(x=>x||0));
+ const top=[5,10,20,30,50,80,100,150,200,300,500].find(v=>v>=mx)||Math.ceil(mx/100)*100;
+ const grid=[0,.5,1].map(f=>`<em style="bottom:${f*100}%"><span>${f?Math.round(top*f)+(f===1?' mm':''):'0'}</span></em>`).join('');
+ const cols=t.map((x,i)=>{const fut=x>today,tod=x===today,v=p[i]||0;
+  return `<div class="c${fut?' f':''}${tod?' t':''}" title="${esc(x)}: ${fmt(p[i])} mm"><b>${v>=1?Math.round(v):''}</b><i class="${v<0.1?'z':''}" style="height:${v<0.1?'':v/top*100+'%'}"></i></div>`}).join('');
+ const xs=t.map(x=>`<span class="${x===today?'t':''}">${new Date(x+'T12:00').getDate()}</span>`).join('');
+ $('chart').innerHTML=`<div class="plot">${grid}${cols}</div><div class="xax">${xs}</div>`;
 }
 
 async function models(lat,lon){
@@ -498,7 +522,7 @@ async function stations(lat,lon){
  const all=(await Promise.all([stationsIT(lat,lon),...Object.keys(FILES).map(k=>stationsFile(k,lat,lon))])).flat().sort((a,b)=>a.d-b.d).slice(0,5);
  if(!all.length){TB.innerHTML='<tr><td>'+T.st_none+'</td></tr>';return null}
  all.forEach(r=>{if(r.since!=null)r.since=Math.floor(r.since)});
- TB.innerHTML='<thead><tr>'+T.st_head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))}</small></td><td>${r.d.toFixed(1)} km</td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?T.st_nodata:r.age<1?T.st_lt1:T.st_ago(Math.round(r.age))}${r.n72&&!r.ok?'<br><small>'+T.st_incomplete+'</small>':''}</td></tr>`).join('')+'</tbody>';
+ TB.innerHTML='<thead><tr>'+T.st_head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))} · <b>${r.d.toFixed(1)} km</b></small></td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?T.st_nodata:r.age<1?T.st_lt1:T.st_ago(Math.round(r.age))}${r.n72&&!r.ok?'<br><small>'+T.st_incomplete+'</small>':''}</td></tr>`).join('')+'</tbody>';
  return all.filter(r=>r.ok&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0]||null;
 }
 
