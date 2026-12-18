@@ -4,6 +4,7 @@ solo se le misure coprono almeno 20 ore. Scrive:
   data/archive/<paese>/<AAAA-MM>.json        (es, au, ar)
   data/archive/it/<rete>/<AAAA-MM>.json      (Italia, una cartella per rete)
   data/archive/uk/<AAAA-MM>.json             (Regno Unito: id ea<n> / sepa<ts_id>)
+  data/archive/de/<AAAA-MM>.json             (Germania, DWD)
 Formato: {"ids": [...], "days": {"AAAA-MM-GG": [mm o null, nell'ordine di ids]}}
 Esito in data/archive-status.json."""
 import json, os, sys, urllib.parse
@@ -148,5 +149,23 @@ try:
 except Exception as e:
     status["uk_sepa"] = "%s: %s" % (type(e).__name__, e)
 status["uk"] = uk_n
+
+# Germania: dallo storico orario di dwd.py (decimi di mm per ora UTC), giorni con almeno 20 ore
+try:
+    dh = load("data/de-hist.json", {"h": {}})["h"]
+    de_n = 0
+    for day in DAYS:
+        h0 = int(day.timestamp() // 3600)
+        vals = {}
+        for sid, hh in dh.items():
+            v = [hh[str(h)] for h in range(h0, h0 + 24) if str(h) in hh]
+            if len(v) >= 20:
+                vals[sid] = round(sum(v) / 10, 1)
+        if vals:
+            put("data/archive/de/%s.json" % day.strftime("%Y-%m"), day.strftime("%Y-%m-%d"), vals)
+            de_n += len(vals)
+    status["de"] = de_n
+except Exception as e:
+    status["de"] = "%s: %s" % (type(e).__name__, e)
 save("data/archive-status.json", status)
 print(status)
