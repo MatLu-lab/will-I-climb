@@ -145,7 +145,13 @@ header.brand .logo{justify-self:start}
 .sband .hint{color:var(--hint);align-self:center;margin-left:6px}
 .sband #f input{flex:1 1 100%}
 .sband #f>button{flex:none;min-width:110px}
-@media(max-width:600px){.sband #f>button{flex:1 1 0}.sband .hint{flex:1 1 100%;margin-left:0}}
+@media(max-width:600px){.sband #f>button{flex:1 1 0}.sband .hint{flex:1 1 100%;margin-left:0}
+header.brand{padding:8px 12px 10px}.tline{margin-top:6px}.sub{margin-top:4px;font-size:12px}
+.sband{padding:10px 12px}.sband #f{gap:6px}.sband #f input{min-height:40px;padding:6px 10px;font-size:16px}
+.sband #f>button{min-height:36px;padding:4px 10px;font-size:15px}.sband .hint{font-size:12px;line-height:1.3}
+main{padding-top:0}main>.row:first-child{padding-top:12px}#place{margin:0 0 4px;font-size:13px}
+#side>.bar{margin:4px 0 8px}#side>.bar label{min-height:0;padding:2px 2px 2px 10px}#act{min-height:36px;padding:4px 8px;font-size:15px}
+#verdict{padding:12px}#verdict b{font-size:22px}}
 button{background:var(--accent);color:var(--accent-ink)}
 .sband button.ghost{background:var(--ghost-bg);color:var(--ghost-ink);border:1px solid var(--ghost-bd)}
 #hits button{background:rgba(255,255,255,.75);color:#14202a}
@@ -263,7 +269,7 @@ const D={
 it:{
  title:'Will I Climb?',h1:'Will I Climb?',sub:'La pioggia degli ultimi giorni, per decidere se andare a scalare.',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
  layers:'Livelli mappa',l_title:'Radar pioggia',lg_radar:'<b>Radar</b>: pioggia rilevata da terra, la più precisa.',lg_sat:'<b>Satellite</b>: stima dallo spazio (NASA IMERG), meno precisa ma copre anche dove non ci sono radar.',l_radar:'Ultime 2 ore',l_sat30:'Ultima mezz\'ora',l_satday:'Giorno per giorno',l_none:'Nessuno',time:'Tempo',
- choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
+ choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Calcare, granito, gneiss',a_sand:'Arenaria, roccia tenera',a_trek:'Trekking',
  h_days:'Pioggia giorno per giorno',days_note:'Dati da modello (Open-Meteo), non da stazione. 14 giorni passati, oggi (evidenziato) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
  h_st:'Stazioni meteo vicine (misure reali)',st_note:'Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, ogni ora. Australia: Bureau of Meteorology, ogni ora. Argentina: stazioni sinottiche SMN, ogni 6 ore.',
@@ -299,7 +305,7 @@ it:{
 es:{
  title:'Will I Climb?',h1:'Will I Climb?',sub:'La lluvia de los últimos días, para decidir si ir a escalar.',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
  layers:'Capas del mapa',l_title:'Radar de lluvia',lg_radar:'<b>Radar</b>: lluvia detectada desde tierra, la más precisa.',lg_sat:'<b>Satélite</b>: estimación desde el espacio (NASA IMERG), menos precisa pero cubre también donde no hay radares.',l_radar:'Últimas 2 horas',l_sat30:'Última media hora',l_satday:'Día a día',l_none:'Ninguna',time:'Tiempo',
- choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
+ choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Caliza, granito, gneis',a_sand:'Arenisca, roca blanda',a_trek:'Senderismo',
  h_days:'Lluvia día a día',days_note:'Datos de modelo (Open-Meteo), no de estación. 14 días pasados, hoy (resaltado) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
  h_st:'Estaciones meteorológicas cercanas (medidas reales)',st_note:'Italia: pluviómetros de las redes regionales y MeteoNetwork vía MeteoHub (Agenzia ItaliaMeteo), actualizados cada hora. España: red de AEMET, cada hora. Australia: Bureau of Meteorology, cada hora. Argentina: estaciones sinópticas del SMN, cada 6 horas.',
@@ -335,7 +341,7 @@ es:{
 en:{
  title:'Will I Climb?',h1:'Will I Climb?',sub:'Recent rain, to decide whether to go climbing.',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
  layers:'Map layers',l_title:'Rain radar',lg_radar:'<b>Radar</b>: rain detected from the ground, the most accurate.',lg_sat:'<b>Satellite</b>: estimate from space (NASA IMERG), less accurate but also covers areas without radar.',l_radar:'Last 2 hours',l_sat30:'Latest half hour',l_satday:'Day by day',l_none:'None',time:'Time',
- choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Climbing on limestone / granite / gneiss',a_sand:'Climbing on sandstone / soft rock',a_trek:'Hiking / trekking',
+ choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Limestone, granite, gneiss',a_sand:'Sandstone, soft rock',a_trek:'Hiking',
  h_days:'Rain day by day',days_note:'Model data (Open-Meteo), not from a station. Past 14 days, today (highlighted) and 6 forecast days (hatched). mm per day.',
  h_models:'What the weather centres say',models_note:'Forecast rain (mm) from the models of the main weather services, same point.',
  h_st:'Nearby weather stations (real measurements)',st_note:'Italy: regional rain gauges and MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), hourly. Spain: AEMET network, hourly. Australia: Bureau of Meteorology, hourly. Argentina: SMN synoptic stations, every 6 hours.',
