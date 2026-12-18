@@ -1,4 +1,4 @@
-name: Dati stazioni Australia e Argentina
+name: Dati stazioni Australia, Argentina e Regno Unito
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/bom.py", "scripts/synop_ar.py", "scripts/common.py", ".github/workflows/stazioni-au-ar.yml"]
+    paths: ["scripts/bom.py", "scripts/synop_ar.py", "scripts/uk_ea.py", "scripts/common.py", ".github/workflows/stazioni-au-ar.yml"]
 
 permissions:
   contents: write
@@ -27,6 +27,9 @@ jobs:
       - name: Argentina (SYNOP via Ogimet)
         continue-on-error: true
         run: python3 scripts/synop_ar.py
+      - name: Inghilterra (Environment Agency)
+        continue-on-error: true
+        run: python3 scripts/uk_ea.py
       - name: Salva i dati
         if: always()
         run: |
@@ -34,6 +37,6 @@ jobs:
           git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
           git add data/
           git diff --cached --quiet && exit 0
-          git commit -m "Aggiorna dati Australia e Argentina"
+          git commit -m "Aggiorna dati Australia, Argentina e Regno Unito"
           for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
           exit 1

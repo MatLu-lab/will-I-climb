@@ -3,6 +3,7 @@ Per ogni giorno UTC già concluso (gli ultimi 3) calcola il totale di ogni stazi
 solo se le misure coprono almeno 20 ore. Scrive:
   data/archive/<paese>/<AAAA-MM>.json        (es, au, ar)
   data/archive/it/<rete>/<AAAA-MM>.json      (Italia, una cartella per rete)
+  data/archive/uk/<AAAA-MM>.json             (Regno Unito: id ea<n> / sepa<ts_id>)
 Formato: {"ids": [...], "days": {"AAAA-MM-GG": [mm o null, nell'ordine di ids]}}
 Esito in data/archive-status.json."""
 import json, os, sys, urllib.parse
@@ -93,5 +94,59 @@ for day in DAYS:
     except Exception as e:
         status["it_" + day.strftime("%m%d")] = "%s: %s" % (type(e).__name__, e)
 status["it"] = it_n
+
+# Regno Unito: Environment Agency (Inghilterra, 15 min) e SEPA (Scozia, totali orari). Id come nel sito: ea<notation>, sepa<ts_id>
+uk_n = 0
+def put_uk(day, vals):
+    global uk_n
+    if vals:
+        put("data/archive/uk/%s.json" % day.strftime("%Y-%m"), day.strftime("%Y-%m-%d"), vals)
+        uk_n += len(vals)
+for day in DAYS:
+    try:
+        d0 = day.strftime("%Y-%m-%d")
+        items, off = [], 0
+        while off < 300000:  # il servizio restituisce al massimo 10 000 righe per richiesta
+            page = json.loads(get("https://environment.data.gov.uk/flood-monitoring/data/readings?" + urllib.parse.urlencode({"parameter": "rainfall", "date": d0, "_limit": 10000, "_offset": off}), timeout=180)).get("items", [])
+            items += page
+            if len(page) < 10000:
+                break
+            off += 10000
+        acc = {}
+        for r in items:
+            v = r.get("value")
+            if not isinstance(v, (int, float)) or v < 0 or v > 200:
+                continue
+            sid = r["measure"].rsplit("/", 1)[-1].split("-rainfall")[0]
+            t = r["dateTime"]
+            if not t.startswith(d0):
+                continue
+            a = acc.setdefault(sid, [0.0, set()])
+            a[0] += v
+            a[1].add(t[11:13])
+        put_uk(day, {"ea" + k: round(a[0], 1) for k, a in acc.items() if len(a[1]) >= 20})
+    except Exception as e:
+        status["uk_ea_" + day.strftime("%m%d")] = "%s: %s" % (type(e).__name__, e)
+try:
+    K = "https://timeseries.sepa.org.uk/KiWIS/KiWIS?service=kisters&type=queryServices&datasource=0&format=json&"
+    lst = json.loads(get(K + "request=getTimeseriesList&parametertype_name=Precip&ts_name=Hour.Total&returnfields=ts_id", timeout=120))
+    ids = [r[0] for r in lst[1:]]
+    byday = {}
+    for i in range(0, len(ids), 60):
+        res = json.loads(get(K + "request=getTimeseriesValues&period=P4D&returnfields=Timestamp,Value&ts_id=" + ",".join(ids[i:i + 60]), timeout=180))
+        for t in res:
+            for ts, v in t.get("data") or []:
+                if not isinstance(v, (int, float)) or v < 0:
+                    continue
+                e = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                day = (e - timedelta(seconds=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+                a = byday.setdefault(day, {}).setdefault("sepa" + t["ts_id"], [0.0, 0])
+                a[0] += v
+                a[1] += 1
+    for day in DAYS:
+        put_uk(day, {k: round(a[0], 1) for k, a in byday.get(day, {}).items() if a[1] >= 20})
+except Exception as e:
+    status["uk_sepa"] = "%s: %s" % (type(e).__name__, e)
+status["uk"] = uk_n
 save("data/archive-status.json", status)
 print(status)
