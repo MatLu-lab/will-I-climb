@@ -97,7 +97,7 @@ summary{cursor:pointer;font-weight:600}
 @media(max-width:600px){.tools{width:100%;justify-content:flex-start}.top h1{margin-bottom:0}
 header input{flex:1 1 100%}#f>button{flex:1 1 0}
 #mapwrap .bar[role=group]{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
-#mapwrap .bar[role=group] label{flex:none;white-space:nowrap;font-size:13px;padding:4px 10px;min-height:36px}
+#mapwrap .bar[role=group] label{flex:none;white-space:nowrap}
 th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:break-word}}
 #clink,#lang{min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px;font-weight:600}
 #lang{background:transparent;color:#cfe0e8;border:1px solid #5d7a89;cursor:pointer;padding-right:4px}
@@ -110,6 +110,10 @@ th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:b
 footer{background:#10212b;color:#cfe0e8;padding:22px 16px 28px;text-align:center;font-size:15px}
 footer p{margin:0;line-height:1.6}
 footer b{color:#fff}
+.ltitle{font-size:15px;margin:12px 0 0;font-weight:800}
+.bar.lay{margin-top:6px}
+.bar.lay label{font-size:13px;padding:2px 10px;min-height:30px;gap:5px}
+.bar.lay input{margin:0;min-height:0;padding:0}
 </style>
 </head>
 <body>
@@ -129,7 +133,8 @@ footer b{color:#fff}
 <div class="row">
 <div id="mapwrap">
 <div id="map"></div>
-<div class="bar" role="group" data-ta="layers">
+<h3 class="ltitle" id="ltitle" data-t="l_title"></h3>
+<div class="bar lay" role="group" aria-labelledby="ltitle">
 <label><input type="radio" name="lay" value="radar" checked> <span data-t="l_radar"></span></label>
 <label><input type="radio" name="lay" value="sat30"> <span data-t="l_sat30"></span></label>
 <label><input type="radio" name="lay" value="satday"> <span data-t="l_satday"></span></label>
@@ -210,7 +215,7 @@ footer b{color:#fff}
 const D={
 it:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
- layers:'Livelli mappa',l_radar:'Radar pioggia, ultime 2 ore',l_sat30:'Pioggia da satellite, ultima mezz\'ora disponibile',l_satday:'Pioggia da satellite, giorno per giorno',l_none:'Nessuno',time:'Tempo',
+ layers:'Livelli mappa',l_title:'Radar pioggia',l_radar:'Ultime 2 ore',l_sat30:'Ultima mezz\'ora',l_satday:'Giorno per giorno',l_none:'Nessuno',time:'Tempo',
  choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
  h_days:'Pioggia giorno per giorno',days_note:'Dati da modello (Open-Meteo), non da stazione. 14 giorni passati, oggi (evidenziato) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
@@ -246,7 +251,7 @@ it:{
 },
 es:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
- layers:'Capas del mapa',l_radar:'Radar de lluvia, últimas 2 horas',l_sat30:'Lluvia por satélite, última media hora disponible',l_satday:'Lluvia por satélite, día a día',l_none:'Ninguna',time:'Tiempo',
+ layers:'Capas del mapa',l_title:'Radar de lluvia',l_radar:'Últimas 2 horas',l_sat30:'Última media hora',l_satday:'Día a día',l_none:'Ninguna',time:'Tiempo',
  choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
  h_days:'Lluvia día a día',days_note:'Datos de modelo (Open-Meteo), no de estación. 14 días pasados, hoy (resaltado) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
@@ -282,7 +287,7 @@ es:{
 },
 en:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
- layers:'Map layers',l_radar:'Rain radar, last 2 hours',l_sat30:'Satellite rain, latest half hour available',l_satday:'Satellite rain, day by day',l_none:'None',time:'Time',
+ layers:'Map layers',l_title:'Rain radar',l_radar:'Last 2 hours',l_sat30:'Latest half hour',l_satday:'Day by day',l_none:'None',time:'Time',
  choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Climbing on limestone / granite / gneiss',a_sand:'Climbing on sandstone / soft rock',a_trek:'Hiking / trekking',
  h_days:'Rain day by day',days_note:'Model data (Open-Meteo), not from a station. Past 14 days, today (highlighted) and 6 forecast days (hatched). mm per day.',
  h_models:'What the weather centres say',models_note:'Forecast rain (mm) from the models of the main weather services, same point.',
