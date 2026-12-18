@@ -24,8 +24,11 @@ button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 :focus-visible{outline:3px solid #ffb400;outline-offset:2px}
 #hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #hits button{background:#24404f;font-weight:400;font-size:14px;min-height:36px}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:16px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:0 16px 24px}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row.one{grid-template-columns:minmax(0,1fr);border-bottom:0}
+.row>section{border-top:0;padding-top:0}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:1px solid var(--line);padding-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
@@ -75,6 +78,7 @@ summary{cursor:pointer;font-weight:600}
 </div></header>
 
 <main>
+<div class="row">
 <div id="mapwrap">
 <div id="map"></div>
 <div class="bar" role="group" data-ta="layers">
@@ -86,7 +90,6 @@ summary{cursor:pointer;font-weight:600}
 <div class="bar"><input type="range" id="slide" min="0" max="0" value="0" data-ta="time"><button type="button" id="play" class="ghost" style="color:var(--ink)">▶</button><span id="when" class="mut"></span></div>
 <small id="laynote"></small>
 </div>
-
 <div id="side">
 <p id="place" class="mut" data-t="choose"></p>
 <div class="bar">
@@ -96,25 +99,28 @@ summary{cursor:pointer;font-weight:600}
 </div>
 <div id="verdict"><b>—</b><span id="why"></span><br><small id="src" style="color:#fff;opacity:.9"></small></div>
 <div class="figs" id="figs"></div>
-
 <section>
 <h2 data-t="h_days"></h2>
 <small data-t="days_note"></small>
 <div id="chart"></div>
 </section>
+</div>
+</div>
 
+<div class="row">
 <section>
 <h2 data-t="h_models"></h2>
 <small data-t="models_note"></small>
 <div class="scroll"><table id="models"></table></div>
 </section>
-
 <section>
 <h2 data-t="h_st"></h2>
 <p class="mut" data-t="st_note"></p>
 <div class="scroll"><table id="stations"></table></div>
 </section>
+</div>
 
+<div class="row one">
 <section>
 <h2 data-t="h_src"></h2>
 <ul>
