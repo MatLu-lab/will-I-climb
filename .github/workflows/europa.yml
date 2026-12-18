@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "51 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["scripts/europe.py", ".github/workflows/europa.yml"]
 
 permissions:
   contents: write
@@ -20,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Svizzera, Austria, Svezia, Finlandia, Danimarca, Belgio, Rep. Ceca, Portogallo, Irlanda, USA
         continue-on-error: true
         run: python3 scripts/europe.py ch at se fi dk be cz pt ie us
@@ -32,5 +29,5 @@ jobs:
           git add data/
           git diff --cached --quiet && exit 0
           git commit -m "Aggiorna dati stazioni Europa e USA"
-          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
           exit 1
