@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:600}
 <body>
 <header><div class="in">
 <div class="top"><h1 data-t="h1"></h1>
-<div class="lang" role="group" aria-label="Lingua / Idioma"><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button></div></div>
+<div class="lang" role="group" aria-label="Lingua / Idioma / Language"><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
 <form id="f">
 <input id="q" data-tp="qph" data-ta="qaria" autocomplete="off">
 <button data-t="search"></button>
@@ -128,6 +128,8 @@ summary{cursor:pointer;font-weight:600}
 <ul>
 <li><a href="https://radar.protezionecivile.it/" target="_blank" rel="noopener" data-t="lk_dpc"></a><span data-t="lk_dpc_d"></span></li>
 <li><a href="https://www.aemet.es/es/eltiempo/observacion/radar" target="_blank" rel="noopener" data-t="lk_aemet"></a><span data-t="lk_aemet_d"></span></li>
+<li><a href="https://www.bom.gov.au/australia/radar/" target="_blank" rel="noopener" data-t="lk_bom"></a><span data-t="lk_bom_d"></span></li>
+<li><a href="https://www.smn.gob.ar/" target="_blank" rel="noopener" data-t="lk_smn"></a><span data-t="lk_smn_d"></span></li>
 <li><a href="https://www.meteoalarm.org/" target="_blank" rel="noopener">Meteoalarm</a><span data-t="lk_alarm_d"></span></li>
 <li><a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener">MeteoHub, Agenzia ItaliaMeteo</a><span data-t="lk_mh_d"></span></li>
 </ul>
@@ -150,14 +152,16 @@ it:{
  choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
  h_days:'Pioggia giorno per giorno',days_note:'14 giorni passati, oggi (bordo) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
- h_st:'Stazioni meteo vicine (misure reali)',st_note:'Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, aggiornata ogni ora.',
- h_src:'Fonti ufficiali da consultare',lk_dpc:'Radar Protezione Civile (Italia)',lk_dpc_d:': mosaico radar nazionale e pluviometri.',lk_aemet:'Radar AEMET (Spagna)',lk_aemet_d:': radar nazionale spagnolo.',lk_alarm_d:': allerte meteo ufficiali dei servizi europei.',lk_mh_d:': mappa delle osservazioni delle stazioni italiane.',
+ h_st:'Stazioni meteo vicine (misure reali)',st_note:'Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, ogni ora. Australia: Bureau of Meteorology, ogni ora. Argentina: stazioni sinottiche SMN, ogni 6 ore.',
+ h_src:'Fonti ufficiali da consultare',lk_dpc:'Radar Protezione Civile (Italia)',lk_dpc_d:': mosaico radar nazionale e pluviometri.',lk_aemet:'Radar AEMET (Spagna)',lk_aemet_d:': radar nazionale spagnolo.',lk_alarm_d:': allerte meteo ufficiali dei servizi europei.',lk_mh_d:': mappa delle osservazioni delle stazioni italiane.',lk_bom:'Radar BoM (Australia)',lk_bom_d:': radar australiani.',lk_smn:'SMN (Argentina)',lk_smn_d:': servizio meteo nazionale argentino, radar e allerte.',
  trust:'Da dove vengono i dati e quanto fidarsi',
  trust_body:`<p><b>Pioggia passata e previsioni</b>: Open-Meteo. I valori dei giorni passati sono uscite di modelli numerici (analisi a breve termine), non misure di pluviometro. Sono affidabili come ordine di grandezza; temporali locali possono essere sottostimati o spostati di qualche km.</p>
 <p><b>Radar</b>: RainViewer, mosaico di radar nazionali, ultime 2 ore a passi di 10 minuti. In montagna i radar hanno coni d'ombra.</p>
 <p><b>Satellite</b>: NASA GPM IMERG via NASA GIBS, stima della pioggia da costellazione di satelliti, risoluzione circa 10 km, ritardo di alcune ore. Il livello giornaliero mostra l'intensità media del giorno.</p>
 <p><b>Stazioni (Spagna)</b>: AEMET OpenData, circa 830 stazioni automatiche, scaricate ogni ora. AEMET fornisce solo le ultime 12 h circa, quindi lo storico di 72 h si accumula ora dopo ora.</p>
 <p><b>Stazioni (Italia)</b>: MeteoHub dell'Agenzia ItaliaMeteo, licenza CC BY: circa 4.200 pluviometri delle reti regionali di protezione civile/ARPA e della rete amatoriale MeteoNetwork, dati orari.</p>
+<p><b>Stazioni (Australia)</b>: Bureau of Meteorology, circa 800 stazioni; la pioggia oraria è ricostruita dal totale "dalle 9", quindi lo storico di 72 h si accumula nei primi giorni.</p>
+<p><b>Stazioni (Argentina)</b>: messaggi SYNOP di circa 100 stazioni ufficiali SMN via Ogimet, pioggia per periodi di 6 ore. La rete è rada: spesso nessuna stazione è vicina alla falesia.</p>
 <p>Se una stazione con dati completi è entro 15 km, il giudizio usa la sua pioggia misurata al posto del modello; la distanza e la differenza di quota con la falesia restano un limite.</p>
 <p><b>Giudizio "asciutta/bagnata"</b>: regola empirica scritta per questa app, non un metodo validato. Non considera esposizione, vento, colature, vegetazione, quota della parete. Regole usate:</p>`,
  n_radar:'Radar pioggia (precipitazioni in atto), RainViewer. Dettaglio fino a zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Ritardo tipico di alcune ore.',n_satday:'Satellite: NASA GPM IMERG, intensità media giornaliera, via NASA GIBS. Il giorno più recente può essere ancora incompleto.',
@@ -173,10 +177,10 @@ it:{
   arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
   trek:'Trekking: "sentieri fangosi probabili" se oltre 15 mm in 72 h o oltre 5 mm nelle 24 h; "terreno bagnato a tratti" se oltre 3 mm in 72 h; altrimenti "buone condizioni". Sopra una certa quota la pioggia può essere neve: controlla la temperatura.'},
  m_head:'Centro / modello',m_load:'Carico…',m_err:'Confronto modelli non disponibile.',
- models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Germania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)'},
- st_search:'Cerco stazioni vicine…',st_none:'Nessuna stazione disponibile entro 25 km. Copertura attuale: Italia e Spagna.',
+ models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Germania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
+ st_search:'Cerco stazioni vicine…',st_none:'Nessuna stazione disponibile entro 25 km. Copertura attuale: Italia, Spagna, Australia, Argentina.',
  st_head:['Stazione','Distanza','24 h','48 h','72 h','Ultima misura'],st_nodata:'nessun dato',st_lt1:'meno di 1 h fa',st_ago:h=>h+' h fa',st_incomplete:'dati incompleti',
- nets:{aemet:'AEMET (Spagna)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile'
+ nets:{aemet:'AEMET (Spagna)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile'
 },
 es:{
  title:'Will I Climb?',h1:'Will I Climb?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
@@ -184,14 +188,16 @@ es:{
  choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
  h_days:'Lluvia día a día',days_note:'14 días pasados, hoy (borde) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
- h_st:'Estaciones meteorológicas cercanas (medidas reales)',st_note:'Italia: pluviómetros de las redes regionales y MeteoNetwork vía MeteoHub (Agenzia ItaliaMeteo), actualizados cada hora. España: red de AEMET, actualizada cada hora.',
- h_src:'Fuentes oficiales para consultar',lk_dpc:'Radar Protección Civil (Italia)',lk_dpc_d:': mosaico radar nacional y pluviómetros.',lk_aemet:'Radar AEMET (España)',lk_aemet_d:': radar nacional español.',lk_alarm_d:': avisos meteorológicos oficiales de los servicios europeos.',lk_mh_d:': mapa de observaciones de las estaciones italianas.',
+ h_st:'Estaciones meteorológicas cercanas (medidas reales)',st_note:'Italia: pluviómetros de las redes regionales y MeteoNetwork vía MeteoHub (Agenzia ItaliaMeteo), actualizados cada hora. España: red de AEMET, cada hora. Australia: Bureau of Meteorology, cada hora. Argentina: estaciones sinópticas del SMN, cada 6 horas.',
+ h_src:'Fuentes oficiales para consultar',lk_dpc:'Radar Protección Civil (Italia)',lk_dpc_d:': mosaico radar nacional y pluviómetros.',lk_aemet:'Radar AEMET (España)',lk_aemet_d:': radar nacional español.',lk_alarm_d:': avisos meteorológicos oficiales de los servicios europeos.',lk_mh_d:': mapa de observaciones de las estaciones italianas.',lk_bom:'Radar BoM (Australia)',lk_bom_d:': radares australianos.',lk_smn:'SMN (Argentina)',lk_smn_d:': servicio meteorológico nacional argentino, radar y alertas.',
  trust:'De dónde vienen los datos y cuánto fiarse',
  trust_body:`<p><b>Lluvia pasada y previsiones</b>: Open-Meteo. Los valores de los días pasados son salidas de modelos numéricos (análisis a corto plazo), no medidas de pluviómetro. Son fiables como orden de magnitud; las tormentas locales pueden subestimarse o desplazarse algunos km.</p>
 <p><b>Radar</b>: RainViewer, mosaico de radares nacionales, últimas 2 horas en pasos de 10 minutos. En montaña los radares tienen zonas de sombra.</p>
 <p><b>Satélite</b>: NASA GPM IMERG vía NASA GIBS, estimación de lluvia a partir de una constelación de satélites, resolución de unos 10 km, retraso de algunas horas. La capa diaria muestra la intensidad media del día.</p>
 <p><b>Estaciones (España)</b>: AEMET OpenData, unas 830 estaciones automáticas, descargadas cada hora. AEMET solo ofrece las últimas 12 h aproximadamente, así que el histórico de 72 h se acumula hora a hora.</p>
 <p><b>Estaciones (Italia)</b>: MeteoHub de la Agenzia ItaliaMeteo, licencia CC BY: unos 4.200 pluviómetros de las redes regionales de protección civil/ARPA y de la red aficionada MeteoNetwork, datos horarios.</p>
+<p><b>Estaciones (Australia)</b>: Bureau of Meteorology, unas 800 estaciones; la lluvia horaria se reconstruye a partir del total "desde las 9", así que el histórico de 72 h se acumula en los primeros días.</p>
+<p><b>Estaciones (Argentina)</b>: mensajes SYNOP de unas 100 estaciones oficiales del SMN vía Ogimet, lluvia en periodos de 6 horas. La red es poco densa: a menudo no hay ninguna estación cerca de la pared.</p>
 <p>Si hay una estación con datos completos a menos de 15 km, la valoración usa su lluvia medida en lugar del modelo; la distancia y la diferencia de altitud con la pared siguen siendo un límite.</p>
 <p><b>Valoración "seca/mojada"</b>: regla empírica escrita para esta app, no un método validado. No tiene en cuenta orientación, viento, rezumes, vegetación ni altitud de la pared. Reglas usadas:</p>`,
  n_radar:'Radar de lluvia (precipitación en curso), RainViewer. Detalle hasta zoom 7.',n_sat30:'Satélite: NASA GPM IMERG (30 min), vía NASA GIBS. Retraso típico de algunas horas.',n_satday:'Satélite: NASA GPM IMERG, intensidad media diaria, vía NASA GIBS. El día más reciente puede estar aún incompleto.',
@@ -207,11 +213,48 @@ es:{
   arenaria:'Arenisca/roca blanda: la roca mojada se rompe y se desgasta. "Evitar" si ha llovido (más de 0,2 mm) en las últimas 48 h, o más de 10 mm en las últimas 72 h. "Por comprobar" hasta 72 h. Es la regla prudente habitual entre escaladores de arenisca; el umbral exacto varía según la zona (comprobar las normas locales).',
   trek:'Senderismo: "senderos probablemente embarrados" si más de 15 mm en 72 h o más de 5 mm en 24 h; "terreno mojado por tramos" si más de 3 mm en 72 h; si no, "buen estado". Por encima de cierta altitud la lluvia puede ser nieve: revisa la temperatura.'},
  m_head:'Centro / modelo',m_load:'Cargando…',m_err:'Comparación de modelos no disponible.',
- models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Alemania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (Reino Unido)',gfs_seamless:'GFS (NOAA, EE. UU.)'},
- st_search:'Buscando estaciones cercanas…',st_none:'No hay estaciones disponibles a menos de 25 km. Cobertura actual: Italia y España.',
+ models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Alemania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (Reino Unido)',gfs_seamless:'GFS (NOAA, EE. UU.)',bom_access_global:'ACCESS-G (BoM, Australia)'},
+ st_search:'Buscando estaciones cercanas…',st_none:'No hay estaciones disponibles a menos de 25 km. Cobertura actual: Italia, España, Australia, Argentina.',
  st_head:['Estación','Distancia','24 h','48 h','72 h','Última medida'],st_nodata:'sin datos',st_lt1:'hace menos de 1 h',st_ago:h=>'hace '+h+' h',st_incomplete:'datos incompletos',
- nets:{aemet:'AEMET (España)',mnw:'MeteoNetwork (aficionados)',agrmet:'Agrometeo',spdsra:'Red regional',locali:'Red local',urbane:'Red urbana'},dpc:'Protección Civil'
-}};
+ nets:{aemet:'AEMET (España)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (aficionados)',agrmet:'Agrometeo',spdsra:'Red regional',locali:'Red local',urbane:'Red urbana'},dpc:'Protección Civil'
+},
+en:{
+ title:'Will I Climb?',h1:'Will I Climb?',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
+ layers:'Map layers',l_radar:'Rain radar, last 2 hours',l_sat30:'Satellite rain, latest half hour available',l_satday:'Satellite rain, day by day',l_none:'None',time:'Time',
+ choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Climbing on limestone / granite / gneiss',a_sand:'Climbing on sandstone / soft rock',a_trek:'Hiking / trekking',
+ h_days:'Rain day by day',days_note:'Past 14 days, today (outlined) and 6 forecast days (hatched). mm per day.',
+ h_models:'What the weather centres say',models_note:'Forecast rain (mm) from the models of the main weather services, same point.',
+ h_st:'Nearby weather stations (real measurements)',st_note:'Italy: regional rain gauges and MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), hourly. Spain: AEMET network, hourly. Australia: Bureau of Meteorology, hourly. Argentina: SMN synoptic stations, every 6 hours.',
+ h_src:'Official sources to check',lk_dpc:'Civil Protection radar (Italy)',lk_dpc_d:': national radar mosaic and rain gauges.',lk_aemet:'AEMET radar (Spain)',lk_aemet_d:': Spanish national radar.',lk_bom:'BoM radar (Australia)',lk_bom_d:': Australian radar loops.',lk_smn:'SMN (Argentina)',lk_smn_d:': Argentine national weather service, radar and warnings.',lk_alarm_d:': official weather warnings from European services.',lk_mh_d:': map of Italian station observations.',
+ trust:'Where the data comes from and how far to trust it',
+ trust_body:`<p><b>Past rain and forecasts</b>: Open-Meteo. Past-day values are numerical model output (short-range analysis), not rain-gauge measurements. They are reliable as an order of magnitude; local storms can be underestimated or shifted by a few km.</p>
+<p><b>Radar</b>: RainViewer, mosaic of national radars, last 2 hours in 10-minute steps. In mountains radars have blind spots; coverage outside Europe may be partial.</p>
+<p><b>Satellite</b>: NASA GPM IMERG via NASA GIBS, rain estimated from a satellite constellation, about 10 km resolution, a few hours' delay. The daily layer shows the day's mean intensity.</p>
+<p><b>Stations (Spain)</b>: AEMET OpenData, about 830 automatic stations, downloaded every hour. AEMET only provides roughly the last 12 h, so the 72 h history builds up hour by hour.</p>
+<p><b>Stations (Italy)</b>: MeteoHub by Agenzia ItaliaMeteo, CC BY licence: about 4,200 rain gauges from regional civil-protection/ARPA networks and the amateur MeteoNetwork, hourly data.</p>
+<p><b>Stations (Australia)</b>: Bureau of Meteorology, about 800 stations; hourly rain is rebuilt from the "since 9 am" total, so the 72 h history builds up over the first days.</p>
+<p><b>Stations (Argentina)</b>: SYNOP messages from about 100 SMN official stations via Ogimet, rain in 6-hour periods. The network is sparse: often no station is close to the crag.</p>
+<p>If a station with complete data is within 15 km, the verdict uses its measured rain instead of the model; distance and altitude difference to the crag remain a limit.</p>
+<p><b>"Dry/wet" verdict</b>: a rule of thumb written for this app, not a validated method. It ignores aspect, wind, seepage, vegetation and crag altitude. Rules used:</p>`,
+ n_radar:'Rain radar (current precipitation), RainViewer. Detail up to zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Typical delay of a few hours.',n_satday:'Satellite: NASA GPM IMERG, daily mean intensity, via NASA GIBS. The most recent day may still be incomplete.',
+ radar_err:'Rain radar not available right now.',latest:'latest available',mappoint:'Point on the map',searching:'Searching…',noresult:'No results.',searchfail:'Search failed.',
+ nogeo:'Location not available here.',geodenied:'Location denied or unavailable.',loading:'loading…',modelalt:'model altitude',localtime:'local time',nodata:'Data not available',
+ v_wet:'Probably wet',v_dry:'Probably dry',v_check:'Check before going',v_avoid:'Avoid: wet sandstone',v_mud:'Muddy trails likely',v_patchy:'Wet ground in places',v_good:'Good ground conditions',
+ last_rain:'Last rain',over14:'more than 14 days ago',now:'ongoing or in the last hour',about:h=>'about '+h+' h ago',
+ warn12:mm=>` Warning: ${mm} mm forecast in the next 12 h.`,no12:' No significant rain forecast in the next 12 h.',
+ f:['Last 24 h','Last 48 h','Last 72 h','Last 7 days','Next 12 h','Air humidity','Evaporation 2 days','Soil moisture'],
+ src_st:(n,net,d)=>`Past rain: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. Forecasts and humidity: model.`,src_mod:'Past rain: MODEL SIMULATION (Open-Meteo), no complete station within 15 km.',
+ tag_st:d=>'station '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
+ rules:{calcare:'Limestone/granite: "probably dry" if less than 0.5 mm in the last 24 h and (last rain more than 24 h ago or less than 5 mm in 72 h). "Wet" if more than 3 mm in the last 24 h or rain in the last 6 h. Otherwise "check before going".',
+  arenaria:'Sandstone/soft rock: wet rock breaks and wears. "Avoid" if it rained (more than 0.2 mm) in the last 48 h, or more than 10 mm in the last 72 h. "Check" up to 72 h. This is the cautious rule common among sandstone climbers; the exact threshold varies by area (check local rules).',
+  trek:'Hiking: "muddy trails likely" if more than 15 mm in 72 h or more than 5 mm in 24 h; "wet ground in places" if more than 3 mm in 72 h; otherwise "good conditions". Above a certain altitude rain may fall as snow: check the temperature.'},
+ m_head:'Centre / model',m_load:'Loading…',m_err:'Model comparison not available.',
+ models:{ecmwf_ifs025:'ECMWF (European centre)',icon_seamless:'ICON (DWD, Germany)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
+ st_search:'Looking for nearby stations…',st_none:'No station available within 25 km. Current coverage: Italy, Spain, Australia, Argentina.',
+ st_head:['Station','Distance','24 h','48 h','72 h','Last reading'],st_nodata:'no data',st_lt1:'less than 1 h ago',st_ago:h=>h+' h ago',st_incomplete:'incomplete data',
+ nets:{aemet:'AEMET (Spain)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amateur)',agrmet:'Agrometeo',spdsra:'Regional network',locali:'Local network',urbane:'Urban network'},dpc:'Civil Protection'
+}
+};
 const NETS0={'sir-toscana':'SIR Toscana','open-trentino':'Meteotrentino',arpafvg:'ARPA FVG',simnbo:'ARPAE Emilia-Romagna',simnpr:'ARPAE Emilia-Romagna'};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -219,12 +262,13 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const fmt=n=>n==null||isNaN(n)?'—':(n<10?n.toFixed(1):Math.round(n)).toString();
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-let lang=store.get('lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'it');
-let T=D[lang],LOC=lang==='es'?'es-ES':'it-IT';
+const nl=(navigator.language||'').toLowerCase().slice(0,2);
+let lang=store.get('lang');if(!D[lang])lang=nl==='es'||nl==='it'?nl:'en';
+let T=D[lang],LOC={es:'es-ES',it:'it-IT',en:'en-GB'}[lang];
 const netName=n=>T.nets[n]||NETS0[n]||(n.startsWith('dpcn-')?T.dpc+' '+n.slice(5).replace(/^./,c=>c.toUpperCase()):n);
 
 function applyLang(){
- T=D[lang];LOC=lang==='es'?'es-ES':'it-IT';
+ T=D[lang];LOC={es:'es-ES',it:'it-IT',en:'en-GB'}[lang];
  document.documentElement.lang=lang;document.title=T.title;
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[e.dataset.t]);
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=T[e.dataset.tp]);
@@ -237,14 +281,14 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
  if(map.gestureHandling){map.options.gestureHandlingOptions.text=T.gh;map.gestureHandling.disable();map.gestureHandling.enable()}
  setLayer(document.querySelector('input[name=lay]:checked').value);
  $('hits').textContent='';
- if(cur)pick(cur.lat,cur.lon,cur.name===D.it.mappoint||cur.name===D.es.mappoint?T.mappoint:cur.name===D.it.myloc||cur.name===D.es.myloc?T.myloc:cur.name);
+ if(cur)pick(cur.lat,cur.lon,Object.values(D).some(x=>x.mappoint===cur.name)?T.mappoint:Object.values(D).some(x=>x.myloc===cur.name)?T.myloc:cur.name);
 }));
 applyLang();
 
 const MODELS=['ecmwf_ifs025','icon_seamless','italia_meteo_arpae_icon_2i','meteofrance_seamless','ukmo_seamless','gfs_seamless'];
 
 /* ---------- mappa ---------- */
-const map=L.map('map',{zoomControl:true,gestureHandling:true,gestureHandlingOptions:{text:T.gh,duration:1200}}).setView(lang==='es'?[41.3,1.0]:[45.9,10.9],7);
+const map=L.map('map',{zoomControl:true,gestureHandling:true,gestureHandlingOptions:{text:T.gh,duration:1200}}).setView(lang==='es'?[41.3,1.0]:lang==='en'?[-33.7,150.3]:[45.9,10.9],lang==='en'?6:7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
 let marker=null,overlay=null,frames=[],timer=null,rv=null;
 const gibs=(layer,time)=>L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`,{maxNativeZoom:6,maxZoom:17,opacity:.75,attribution:'NASA GIBS / GPM IMERG'});
@@ -392,13 +436,15 @@ async function models(lat,lon){
 }
 
 /* ---------- stazioni reali: Italia (MeteoHub) e Spagna (AEMET) ---------- */
-let ST=null,ES=null;
+let ST=null;
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const utc=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
-async function stationsES(lat,lon){
- if(!ES){try{ES=await (await fetch('data/es.json',{cache:'no-cache'})).json()}catch(e){ES={stations:[]}}}
- const lag=ES.updated?(Date.now()-new Date(ES.updated))/36e5:99;
- return (ES.stations||[]).map(x=>({name:x.n,net:'aemet',lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<3}));
+const FILES={es:{net:'aemet'},au:{net:'bom'},ar:{net:'smn'}};
+async function stationsFile(key,lat,lon){
+ const F=FILES[key];
+ if(!F.data){try{F.data=await (await fetch('data/'+key+'.json',{cache:'no-cache'})).json()}catch(e){F.data={stations:[]}}}
+ const D0=F.data,lag=D0.updated?(Date.now()-new Date(D0.updated))/36e5:99,max=D0.maxage||3;
+ return (D0.stations||[]).map(x=>({name:x.n,net:F.net,lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<max}));
 }
 async function stationsIT(lat,lon){
  if(!ST){try{ST=await (await fetch('stazioni-it.json')).json()}catch(e){ST=[]}}
@@ -423,7 +469,7 @@ async function stationsIT(lat,lon){
 async function stations(lat,lon){
  const TB=$('stations');
  TB.innerHTML='<tr><td>'+T.st_search+'</td></tr>';
- const all=(await Promise.all([stationsIT(lat,lon),stationsES(lat,lon)])).flat().sort((a,b)=>a.d-b.d).slice(0,5);
+ const all=(await Promise.all([stationsIT(lat,lon),...Object.keys(FILES).map(k=>stationsFile(k,lat,lon))])).flat().sort((a,b)=>a.d-b.d).slice(0,5);
  if(!all.length){TB.innerHTML='<tr><td>'+T.st_none+'</td></tr>';return null}
  all.forEach(r=>{if(r.since!=null)r.since=Math.floor(r.since)});
  TB.innerHTML='<thead><tr>'+T.st_head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))}</small></td><td>${r.d.toFixed(1)} km</td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?T.st_nodata:r.age<1?T.st_lt1:T.st_ago(Math.round(r.age))}${r.n72&&!r.ok?'<br><small>'+T.st_incomplete+'</small>':''}</td></tr>`).join('')+'</tbody>';

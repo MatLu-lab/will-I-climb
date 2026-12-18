@@ -1,0 +1,58 @@
+"""Funzioni comuni agli script che scaricano le stazioni."""
+import json, time, urllib.request, urllib.error
+from datetime import datetime, timezone
+
+UA = "Mozilla/5.0 (compatible; will-i-climb/1.0; +https://matlu-lab.github.io/will-I-climb/)"
+
+
+def get(url, tries=4, timeout=60):
+    err = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404):
+                raise
+            err = e
+        except Exception as e:
+            err = e
+        time.sleep(5 * (i + 1))
+    raise err
+
+
+def load(path, default):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save(path, obj):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse(s):
+    return datetime.strptime(s[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
+
+
+def summarise(intervals, now):
+    """intervals: lista di (fine, durata_ore, mm), non sovrapposti.
+    Restituisce i totali 24/48/72 h, ore dall'ultima pioggia, età dell'ultimo dato e ore coperte nelle 72 h."""
+    rows = [((now - end).total_seconds() / 3600, dur, mm) for end, dur, mm in intervals]
+    rows = [r for r in rows if r[0] >= -0.5]
+    if not rows:
+        return None
+    s = lambda h: round(sum(mm for a, d, mm in rows if a < h), 1)
+    wet = [a for a, d, mm in rows if mm >= 0.2]
+    return {"r24": s(24), "r48": s(48), "r72": s(72),
+            "since": round(max(0, min(wet)), 1) if wet else None,
+            "age": round(max(0, min(a for a, d, mm in rows)), 1),
+            "n72": round(sum(min(d, max(0, 72 - a)) for a, d, mm in rows if a < 72))}

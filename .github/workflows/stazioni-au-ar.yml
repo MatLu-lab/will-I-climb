@@ -1,0 +1,39 @@
+name: Dati stazioni Australia e Argentina
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/bom.py", "scripts/synop_ar.py", "scripts/common.py", ".github/workflows/stazioni-au-ar.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati-stazioni
+  cancel-in-progress: false
+
+jobs:
+  stazioni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Australia (Bureau of Meteorology)
+        continue-on-error: true
+        run: python3 scripts/bom.py
+      - name: Argentina (SYNOP via Ogimet)
+        continue-on-error: true
+        run: python3 scripts/synop_ar.py
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Aggiorna dati Australia e Argentina"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
