@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--ok:#0f8a4b;--warn:#c77800;--bad:#d1293d}
+:root{color-scheme:light dark;--sep:light-dark(#b9c7cf,#3a4d58);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--ok:#0f8a4b;--warn:#c77800;--bad:#d1293d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 header{background:#10212b;color:#fff;padding:14px 16px}
@@ -26,11 +26,11 @@ button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 #hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #hits button{background:#24404f;font-weight:400;font-size:14px;min-height:36px}
 main{max-width:1240px;margin:auto;padding:0 16px 24px}
-.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 28px;padding:24px 0;border-bottom:2px solid var(--sep)}
 .row.one{grid-template-columns:minmax(0,1fr);border-bottom:0}
 .row>section{border-top:0;padding-top:0}
-@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:1px solid var(--line);padding-top:14px}
-#side{display:contents}#place{order:1}#side>.bar{order:2}#verdict{order:3}#figs{order:4}#mapwrap{order:5;margin-top:16px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:2px solid var(--sep);padding-top:20px;margin-top:20px}
+#side{display:contents}#place{order:1}#side>.bar{order:2}#verdict{order:3}#figs{order:4}#mapwrap{order:5;margin-top:20px;padding-top:20px;border-top:2px solid var(--sep)}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
 @media(max-width:600px){#map{height:42vh;min-height:260px}}
@@ -105,6 +105,12 @@ th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:b
 #clink,.lang button{min-height:32px;padding:4px 10px;font-size:13px;border-radius:8px}
 .lang button{min-width:38px}
 @media(max-width:600px){#clink,.lang button{min-height:30px;padding:3px 8px;font-size:12px}.lang button{min-width:34px}.top{align-items:center}.top h1{font-size:24px}.tools{width:auto;flex-wrap:nowrap}#clink .lg{display:none}}
+.band{background:var(--contact-bg);padding:28px 16px 32px}
+.band .in,footer .in{max-width:1208px;margin:auto}
+.band section{border-top:0;padding:0}
+footer{background:#10212b;color:#cfe0e8;padding:22px 16px 28px;text-align:center;font-size:15px}
+footer p{margin:0;line-height:1.6}
+footer b{color:#fff}
 </style>
 </head>
 <body>
@@ -180,7 +186,8 @@ th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:b
 </details>
 </section>
 </div>
-<div class="row one" id="contact" hidden>
+</main>
+<div class="band" id="contact" hidden><div class="in">
 <section>
 <h2 data-t="c_h"></h2>
 <p class="mut" data-t="c_note"></p>
@@ -194,8 +201,8 @@ th,td{padding:6px 4px}table{font-size:13px}#stations td:first-child{word-break:b
 <div class="bar"><button id="c_send" data-t="c_send"></button><span id="c_out" class="mut" role="status"></span></div>
 </form>
 </section>
-</div>
-</main>
+</div></div>
+<footer><div class="in"><p>Created with love (and Claude Code) by a climber, for climbers.<br>Respect the rock, the environment, your planet and every living being.<br><b>Leave no trace and enjoy life.</b></p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
