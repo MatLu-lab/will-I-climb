@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roccia asciutta?</title>
+<meta name="description" content="Pioggia dei giorni precedenti, radar, stima satellitare e previsioni multi-modello per decidere se andare ad arrampicare o fare trekking.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#f3f6f8,#141f25);--rain:#1565ff;--ok:#0f8a4b;--warn:#c77800;--bad:#d1293d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{background:#10212b;color:#fff;padding:14px 16px}
+header .in,main{max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h2{font-size:22px;line-height:1.15;margin:0 0 8px}
+form{display:flex;flex-wrap:wrap;gap:8px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:8px 12px;background:var(--bg);color:var(--ink)}
+header input{flex:1 1 220px}
+button{background:var(--rain);color:#fff;border:0;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+#hits{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#hits button{background:#24404f;font-weight:400;font-size:14px;min-height:36px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:16px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+#mapwrap{position:relative}
+#map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.bar label{display:flex;gap:6px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;min-height:40px}
+.bar input[type=range]{flex:1 1 160px;padding:0}
+small,.mut{color:var(--mut);font-size:14px}
+section{border-top:1px solid var(--line);padding:14px 0}
+#verdict{border-radius:14px;padding:16px;color:#fff;background:var(--mut)}
+#verdict b{font-size:26px;line-height:1.1;display:block}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.figs div{background:var(--card);border-radius:10px;padding:8px}
+.figs strong{font-size:24px;display:block;line-height:1.1}
+@media(max-width:480px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#chart{display:flex;align-items:flex-end;gap:2px;height:150px;padding-top:18px}
+#chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut)}
+#chart i{display:block;width:100%;background:var(--rain);border-radius:3px 3px 0 0;min-height:1px}
+#chart .f i{background:repeating-linear-gradient(45deg,var(--rain) 0 4px,#7aa7ff 4px 8px)}
+#chart .t{outline:2px solid var(--ink);outline-offset:1px;border-radius:3px}
+#chart span{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+a{color:var(--rain)}
+details{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+.err{color:var(--bad)}
+.leaflet-container{font:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>La roccia sarà asciutta?</h1>
+<form id="f">
+<input id="q" placeholder="Falesia, paese o città (es. Arco, Finale Ligure)" aria-label="Cerca località" autocomplete="off">
+<button>Cerca</button>
+<button type="button" class="ghost" id="geo">La mia posizione</button>
+</form>
+<div id="hits"></div>
+<small style="color:#b9cbd4">Oppure tocca un punto sulla mappa.</small>
+</div></header>
+
+<main>
+<div id="mapwrap">
+<div id="map"></div>
+<div class="bar" role="group" aria-label="Livelli mappa">
+<label><input type="radio" name="lay" value="radar" checked> Radar ultime 2 ore</label>
+<label><input type="radio" name="lay" value="sat30"> Satellite ultima mezz'ora disponibile</label>
+<label><input type="radio" name="lay" value="satday"> Satellite giornaliero</label>
+<label><input type="radio" name="lay" value="none"> Nessuno</label>
+</div>
+<div class="bar"><input type="range" id="slide" min="0" max="0" value="0" aria-label="Tempo"><button type="button" id="play" class="ghost" style="color:var(--ink)">▶</button><span id="when" class="mut"></span></div>
+<small id="laynote"></small>
+</div>
+
+<div id="side">
+<p id="place" class="mut">Scegli una località per vedere la pioggia caduta e prevista.</p>
+<div class="bar">
+<label>Attività
+<select id="act"><option value="calcare">Arrampicata su calcare / granito / gneiss</option><option value="arenaria">Arrampicata su arenaria / roccia tenera</option><option value="trek">Trekking / escursionismo</option></select>
+</label>
+</div>
+<div id="verdict"><b>—</b><span id="why"></span><br><small id="src" style="color:#fff;opacity:.9"></small></div>
+<div class="figs" id="figs"></div>
+
+<section>
+<h2>Pioggia giorno per giorno</h2>
+<small>14 giorni passati, oggi (bordo) e 6 giorni di previsione (tratteggio). mm al giorno.</small>
+<div id="chart"></div>
+</section>
+
+<section>
+<h2>Cosa dicono i diversi centri meteo</h2>
+<small>Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.</small>
+<div class="scroll"><table id="models"></table></div>
+</section>
+
+<section>
+<h2>Stazioni meteo vicine (misure reali)</h2>
+<p class="mut" id="stnote">Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna e Francia: in preparazione.</p>
+<div class="scroll"><table id="stations"></table></div>
+</section>
+
+<section>
+<h2>Fonti ufficiali da consultare</h2>
+<ul>
+<li><a href="https://radar.protezionecivile.it/" target="_blank" rel="noopener">Radar Protezione Civile (Italia)</a>: mosaico radar nazionale e pluviometri.</li>
+<li><a href="https://www.meteoalarm.org/" target="_blank" rel="noopener">Meteoalarm</a>: allerte meteo ufficiali dei servizi europei.</li>
+<li><a href="https://meteohub.agenziaitaliameteo.it/app/maps/observations" target="_blank" rel="noopener">MeteoHub, Agenzia ItaliaMeteo</a>: mappa delle osservazioni delle stazioni italiane.</li>
+</ul>
+<details><summary>Da dove vengono i dati e quanto fidarsi</summary>
+<p><b>Pioggia passata e previsioni</b>: Open-Meteo. I valori dei giorni passati sono uscite di modelli numerici (analisi a breve termine), non misure di pluviometro. Sono affidabili come ordine di grandezza; temporali locali possono essere sottostimati o spostati di qualche km.</p>
+<p><b>Radar</b>: RainViewer, mosaico di radar nazionali, ultime 2 ore a passi di 10 minuti. In montagna i radar hanno coni d'ombra.</p>
+<p><b>Satellite</b>: NASA GPM IMERG via NASA GIBS, stima della pioggia da costellazione di satelliti, risoluzione circa 10 km, ritardo di alcune ore. Il livello giornaliero mostra l'intensità media del giorno.</p>
+<p><b>Stazioni (Italia)</b>: MeteoHub dell'Agenzia ItaliaMeteo, licenza CC BY: circa 4.200 pluviometri delle reti regionali di protezione civile/ARPA e della rete amatoriale MeteoNetwork, dati orari. Se una stazione con dati completi è entro 15 km, il giudizio usa la sua pioggia misurata al posto del modello; la distanza e la differenza di quota con la falesia restano un limite.</p>
+<p><b>Giudizio "asciutta/bagnata"</b>: regola empirica scritta per questa app, non un metodo validato. Non considera esposizione, vento, colature, vegetazione, quota della parete. Regole usate: vedi sotto.</p>
+<p id="rules"></p>
+</details>
+</section>
+</div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const fmt=n=>n==null||isNaN(n)?'—':(n<10?n.toFixed(1):Math.round(n)).toString();
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+
+const MODELS=[
+ ['ecmwf_ifs025','ECMWF (Centro europeo)'],
+ ['icon_seamless','ICON (DWD, Germania)'],
+ ['italia_meteo_arpae_icon_2i','ICON-2I (ItaliaMeteo / ARPAE)'],
+ ['meteofrance_seamless','Météo-France'],
+ ['ukmo_seamless','Met Office (UK)'],
+ ['gfs_seamless','GFS (NOAA, USA)']];
+
+/* ---------- mappa ---------- */
+const map=L.map('map',{zoomControl:true}).setView([45.9,10.9],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
+let marker=null,overlay=null,frames=[],timer=null,rv=null;
+const fixes={radar:'Radar: RainViewer. Dettaglio fino a zoom 7.',sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Ritardo tipico di alcune ore.',satday:'Satellite: NASA GPM IMERG, intensità media giornaliera, via NASA GIBS. Il giorno più recente può essere ancora incompleto.',none:''};
+const gibs=(layer,time)=>L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`,{maxNativeZoom:6,maxZoom:17,opacity:.75,attribution:'NASA GIBS / GPM IMERG'});
+
+async function setLayer(kind){
+ clearInterval(timer);timer=null;$('play').textContent='▶';
+ if(overlay){map.removeLayer(overlay);overlay=null}
+ $('laynote').textContent=fixes[kind];frames=[];
+ if(kind==='radar'){
+  try{
+   if(!rv)rv=await (await fetch('https://api.rainviewer.com/public/weather-maps.json')).json();
+   frames=rv.radar.past.map(f=>({label:new Date(f.time*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),make:()=>L.tileLayer(rv.host+f.path+'/256/{z}/{x}/{y}/2/1_1.png',{maxNativeZoom:7,maxZoom:17,opacity:.7,attribution:'RainViewer'})}));
+  }catch(e){$('laynote').innerHTML='<span class="err">Radar non disponibile ora.</span>'}
+ }else if(kind==='satday'){
+  for(let i=7;i>=1;i--){const d=new Date();d.setDate(d.getDate()-i);const s=ymd(d);frames.push({label:d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}),make:()=>gibs('IMERG_Precipitation_Rate',s)})}
+ }else if(kind==='sat30'){
+  frames=[{label:'ultima disponibile',make:()=>gibs('IMERG_Precipitation_Rate_30min','default')}];
+ }
+ $('slide').max=Math.max(0,frames.length-1);$('slide').value=$('slide').max;
+ $('slide').disabled=$('play').disabled=frames.length<2;
+ showFrame();
+}
+function showFrame(){
+ if(overlay){map.removeLayer(overlay);overlay=null}
+ const f=frames[+$('slide').value];
+ $('when').textContent=f?f.label:'';
+ if(f){overlay=f.make();overlay.addTo(map)}
+}
+document.querySelectorAll('input[name=lay]').forEach(r=>r.addEventListener('change',()=>setLayer(r.value)));
+$('slide').addEventListener('input',showFrame);
+$('play').addEventListener('click',()=>{
+ if(timer){clearInterval(timer);timer=null;$('play').textContent='▶';return}
+ $('play').textContent='❚❚';
+ timer=setInterval(()=>{const s=$('slide');s.value=(+s.value+1)%(frames.length);showFrame()},700);
+});
+map.on('click',e=>pick(e.latlng.lat,e.latlng.lng,'Punto sulla mappa'));
+
+/* ---------- ricerca ---------- */
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();const q=$('q').value.trim();if(!q)return;
+ $('hits').textContent='Cerco…';
+ try{
+  const r=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=it&name='+encodeURIComponent(q))).json();
+  const res=r.results||[];
+  if(!res.length){$('hits').textContent='Nessun risultato.';return}
+  $('hits').innerHTML=res.map((p,i)=>`<button type="button" data-i="${i}">${esc(p.name)}${p.admin1?', '+esc(p.admin1):''} (${esc(p.country_code||'')})</button>`).join('');
+  $('hits').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const p=res[+b.dataset.i];$('hits').textContent='';pick(p.latitude,p.longitude,p.name+(p.admin1?', '+p.admin1:''))}));
+  if(res.length===1){$('hits').textContent='';pick(res[0].latitude,res[0].longitude,res[0].name)}
+ }catch(err){$('hits').innerHTML='<span class="err">Ricerca non riuscita.</span>'}
+});
+$('geo').addEventListener('click',()=>{
+ if(!navigator.geolocation){$('hits').textContent='Posizione non disponibile qui.';return}
+ navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,'La mia posizione'),()=>$('hits').textContent='Posizione negata o non disponibile.');
+});
+$('act').addEventListener('change',()=>{store.set('act',$('act').value);if(last)judge(last)});
+if(store.get('act'))$('act').value=store.get('act');
+
+/* ---------- dati punto ---------- */
+let last=null,cur=null,stn=null;
+async function pick(lat,lon,name){
+ cur={lat,lon,name};
+ store.set('last',JSON.stringify(cur));
+ if(marker)marker.remove();
+ marker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#1565ff',fillOpacity:1}).addTo(map);
+ if(map.getZoom()<9)map.setView([lat,lon],9);
+ $('place').innerHTML=`<b>${esc(name)}</b> · ${lat.toFixed(3)}, ${lon.toFixed(3)} · carico…`;
+ try{
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
+   '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m'+
+   '&hourly=precipitation,relative_humidity_2m,soil_moisture_0_to_1cm'+
+   '&daily=precipitation_sum,precipitation_hours,precipitation_probability_max,et0_fao_evapotranspiration,temperature_2m_max,temperature_2m_min'+
+   '&past_days=14&forecast_days=7&timezone=auto';
+  const d=await (await fetch(u)).json();
+  if(d.error)throw new Error(d.reason);
+  last=d;stn=null;
+  $('place').innerHTML=`<b>${esc(name)}</b> · quota modello ${esc(Math.round(d.elevation))} m · ora locale ${esc(d.current.time.slice(11))}`;
+  judge(d);drawChart(d);
+ }catch(err){$('place').innerHTML=`<span class="err">Dati non disponibili: ${esc(err.message)}</span>`}
+ models(lat,lon);
+ stn=await stations(lat,lon);if(last)judge(last);
+}
+
+function sums(d){
+ const t=d.hourly.time,p=d.hourly.precipitation;
+ const now=d.current.time.slice(0,13);
+ let k=t.findIndex(x=>x.slice(0,13)===now);if(k<0)k=t.length-1;
+ const back=h=>{let s=0;for(let i=Math.max(0,k-h+1);i<=k;i++)s+=p[i]||0;return s};
+ const fwd=h=>{let s=0;for(let i=k+1;i<=Math.min(t.length-1,k+h);i++)s+=p[i]||0;return s};
+ let since=null;for(let i=k;i>=0;i--){if((p[i]||0)>=0.2){since=k-i;break}}
+ const di=d.daily.time.indexOf(d.current.time.slice(0,10));
+ const et2=(d.daily.et0_fao_evapotranspiration[di-1]||0)+(d.daily.et0_fao_evapotranspiration[di-2]||0);
+ return{r24:back(24),r48:back(48),r72:back(72),r7:back(168),n12:fwd(12),since,et2,rh:d.current.relative_humidity_2m,sm:d.hourly.soil_moisture_0_to_1cm[k]};
+}
+
+const RULES={
+ calcare:'Calcare/granito: "probabilmente asciutta" se nelle ultime 24 h meno di 0,5 mm e (ultima pioggia oltre 24 h fa oppure meno di 5 mm in 72 h). "Bagnata" se nelle ultime 24 h oltre 3 mm o pioggia nelle ultime 6 h. Altrimenti "da verificare".',
+ arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
+ trek:'Trekking: "sentieri fangosi probabili" se oltre 15 mm in 72 h o oltre 5 mm nelle 24 h; "terreno bagnato a tratti" se oltre 3 mm in 72 h; altrimenti "buone condizioni". Sopra una certa quota la pioggia può essere neve: controlla la temperatura.'};
+
+function judge(d){
+ const s=sums(d),a=$('act').value;
+ if(stn){s.r24=stn.r24;s.r48=stn.r48;s.r72=stn.r72;s.since=stn.since>=96?null:stn.since}
+ const since=s.since==null?999:s.since;
+ let v,c,why;
+ if(a==='calcare'){
+  if(s.r24>3||since<6){v='Probabilmente bagnata';c='var(--bad)'}
+  else if(s.r24<0.5&&(since>=24||s.r72<5)){v='Probabilmente asciutta';c='var(--ok)'}
+  else{v='Da verificare';c='var(--warn)'}
+ }else if(a==='arenaria'){
+  if(since<48||s.r72>10){v='Evita: arenaria bagnata';c='var(--bad)'}
+  else if(since<72){v='Da verificare';c='var(--warn)'}
+  else{v='Probabilmente asciutta';c='var(--ok)'}
+ }else{
+  if(s.r72>15||s.r24>5){v='Sentieri fangosi probabili';c='var(--bad)'}
+  else if(s.r72>3){v='Terreno bagnato a tratti';c='var(--warn)'}
+  else{v='Buone condizioni del terreno';c='var(--ok)'}
+ }
+ why=`Ultima pioggia ${since>=999?'oltre 14 giorni fa':since===0?'in corso o nell\'ultima ora':'circa '+since+' h fa'}.`+(s.n12>=1?` Attenzione: ${fmt(s.n12)} mm previsti nelle prossime 12 h.`:' Nessuna pioggia significativa prevista nelle prossime 12 h.');
+ $('verdict').style.background=c;
+ $('verdict').querySelector('b').textContent=v;
+ $('why').textContent=' '+why;
+ const F=[['Ultime 24 h',fmt(s.r24)+' mm'],['Ultime 48 h',fmt(s.r48)+' mm'],['Ultime 72 h',fmt(s.r72)+' mm'],['Ultimi 7 gg',fmt(s.r7)+' mm'],
+  ['Prossime 12 h',fmt(s.n12)+' mm'],['Umidità aria',s.rh+' %'],['Evaporazione 2 gg',fmt(s.et2)+' mm'],['Umidità suolo',s.sm==null?'—':Math.round(s.sm*100)+' %']];
+ $('figs').innerHTML=F.map(([l,x])=>`<div><small>${l}</small><strong>${esc(x)}</strong></div>`).join('');
+ $('rules').textContent=RULES[a];
+ $('src').textContent=stn?`Pioggia passata: MISURA REALE, stazione ${stn.name} (${netName(stn.net)}), a ${stn.d.toFixed(1)} km. Previsioni e umidità: modello.`:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.';
+ document.querySelectorAll('#figs div').forEach((e,i)=>{if(i<3)e.insertAdjacentHTML('beforeend',`<small>${stn?'stazione '+stn.d.toFixed(0)+' km':'modello'}</small>`);else e.insertAdjacentHTML('beforeend','<small>modello</small>')});
+}
+
+function drawChart(d){
+ const t=d.daily.time,p=d.daily.precipitation_sum,today=d.current.time.slice(0,10);
+ const max=Math.max(5,...p.map(x=>x||0));
+ $('chart').innerHTML=t.map((x,i)=>{const fut=x>today,tod=x===today;const dd=new Date(x+'T12:00');
+  return `<div class="${fut?'f':''}" title="${esc(x)}: ${fmt(p[i])} mm"><span>${p[i]>=1?Math.round(p[i]):''}</span><i class="${tod?'t':''}" style="height:${(p[i]||0)/max*100}%"></i><span>${dd.getDate()}</span></div>`}).join('');
+}
+
+async function models(lat,lon){
+ $('models').innerHTML='<tr><td>Carico…</td></tr>';
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_sum&forecast_days=4&timezone=auto&models=${MODELS.map(m=>m[0]).join(',')}`;
+  const d=await (await fetch(u)).json();
+  const days=d.daily.time;
+  let h='<thead><tr><th>Centro / modello</th>'+days.map(x=>`<th>${esc(new Date(x+'T12:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric'}))}</th>`).join('')+'</tr></thead><tbody>';
+  for(const [id,lab] of MODELS){const v=d.daily['precipitation_sum_'+id];if(!v||v.every(x=>x==null))continue;
+   h+=`<tr><td>${lab}</td>`+v.map(x=>`<td>${x==null?'—':fmt(x)}</td>`).join('')+'</tr>'}
+  $('models').innerHTML=h+'</tbody>';
+ }catch(e){$('models').innerHTML='<tr><td class="err">Confronto modelli non disponibile.</td></tr>'}
+}
+
+/* ---------- stazioni reali: Italia via MeteoHub ---------- */
+let ST=null;
+const NETS={mnw:'MeteoNetwork (amatoriale)','sir-toscana':'SIR Toscana','open-trentino':'Meteotrentino',arpafvg:'ARPA FVG',simnbo:'ARPAE Emilia-Romagna',simnpr:'ARPAE Emilia-Romagna',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'};
+const netName=n=>NETS[n]||(n.startsWith('dpcn-')?'Protezione civile '+n.slice(5).replace(/^./,c=>c.toUpperCase()):n);
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const utc=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
+async function stations(lat,lon){
+ const T=$('stations');
+ if(!ST){try{ST=await (await fetch('stazioni-it.json')).json()}catch(e){ST=[]}}
+ const near=ST.map(x=>({lat:x[0],lon:x[1],net:x[2],name:x[3],d:km(lat,lon,x[0],x[1])})).filter(x=>x.d<=25).sort((a,b)=>a.d-b.d).slice(0,4);
+ if(!near.length){T.innerHTML='<tr><td>Nessuna stazione disponibile entro 25 km (copertura attuale: solo Italia).</td></tr>';return null}
+ T.innerHTML='<tr><td>Carico le misure delle stazioni…</td></tr>';
+ const now=new Date(),from=new Date(now-3*864e5);
+ const q=`reftime: >=${utc(from)} 00:00,<=${utc(now)} 23:59;product:B13011;timerange:1,0,3600;level:1,0,0,0;license:CCBY_COMPLIANT`;
+ const nets=[...new Set(near.map(x=>x.net))];
+ const got={};
+ await Promise.all(nets.map(async n=>{
+  try{const r=await (await fetch('https://meteohub.agenziaitaliameteo.it/api/observations?'+new URLSearchParams({q,networks:n}))).json();
+   for(const s of r.data||[]){const k=s.stat.lat.toFixed(4)+','+s.stat.lon.toFixed(4);const p=(s.prod||[]).find(x=>x.var==='B13011');if(p)got[k]=p.val}}catch(e){}
+ }));
+ const res=near.map(x=>{
+  const v=(got[x.lat.toFixed(4)+','+x.lon.toFixed(4)]||[]).filter(o=>o.rel!==0&&o.val!=null).map(o=>({h:(now-new Date(o.ref+'Z'))/36e5,v:o.val}));
+  const sum=h=>v.filter(o=>o.h>=0&&o.h<h).reduce((a,o)=>a+o.v,0);
+  const wet=v.filter(o=>o.v>=0.2&&o.h>=0).map(o=>o.h);
+  const n72=v.filter(o=>o.h>=0&&o.h<72).length;
+  const age=v.length?Math.min(...v.map(o=>o.h)):null;
+  return{...x,ok:n72>=60&&age!=null&&age<3,r24:sum(24),r48:sum(48),r72:sum(72),since:wet.length?Math.floor(Math.min(...wet)):(v.length?96:null),age,n72};
+ });
+ T.innerHTML='<thead><tr><th>Stazione</th><th>Distanza</th><th>24 h</th><th>48 h</th><th>72 h</th><th>Ultima misura</th></tr></thead><tbody>'+res.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))}</small></td><td>${r.d.toFixed(1)} km</td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?'nessun dato':r.age<1?'meno di 1 h fa':Math.round(r.age)+' h fa'}${r.n72&&!r.ok?'<br><small>dati incompleti</small>':''}</td></tr>`).join('')+'</tbody>';
+ return res.filter(r=>r.ok&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0]||null;
+}
+
+/* ---------- avvio ---------- */
+setLayer('radar');
+let l=null;try{l=JSON.parse(store.get('last'))}catch(e){}
+if(l)pick(l.lat,l.lon,l.name);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,'La mia posizione'),()=>{});
+}
+</script>
+</body>
+</html>
