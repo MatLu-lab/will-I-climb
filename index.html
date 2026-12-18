@@ -298,7 +298,7 @@ it:{
  last_rain:'Ultima pioggia',over14:'oltre 14 giorni fa',now:'in corso o nell\'ultima ora',about:h=>'circa '+h+' h fa',
  warn12:mm=>` Attenzione: ${mm} mm previsti nelle prossime 12 h.`,no12:' Nessuna pioggia significativa prevista nelle prossime 12 h.',
  f:['Ultime 24 h','Ultime 48 h','Ultime 72 h','Ultimi 7 gg','Prossime 12 h','Umidità aria','Evaporazione 2 gg','Umidità suolo'],
- src_st:(n,net,d)=>`Pioggia passata: MISURA REALE, stazione ${n} (${net}), a ${d} km. Previsioni e umidità: modello.`,src_mod:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.',
+ src_st24:(n,net,d)=>`Ultime 24 h: MISURA REALE, stazione ${n} (${net}), a ${d} km. 48-72 h, previsioni e umidità: modello (storico della stazione ancora incompleto).`,src_st:(n,net,d)=>`Pioggia passata: MISURA REALE, stazione ${n} (${net}), a ${d} km. Previsioni e umidità: modello.`,src_mod:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.',
  w_h:'Vento',w_from:'da',w_gust:'raffiche',w_days:'massimo del giorno, km/h',t_h:'Temperatura',t_today:'oggi',t_days:'massima del giorno, °C',today:'oggi',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'misura, '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
  rules:{calcare:'Calcare/granito: "probabilmente asciutta" se nelle ultime 24 h meno di 0,5 mm e (ultima pioggia oltre 24 h fa oppure meno di 5 mm in 72 h). "Bagnata" se nelle ultime 24 h oltre 3 mm o pioggia nelle ultime 6 h. Altrimenti "da verificare".',
   arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
@@ -334,7 +334,7 @@ es:{
  last_rain:'Última lluvia',over14:'hace más de 14 días',now:'en curso o en la última hora',about:h=>'hace unas '+h+' h',
  warn12:mm=>` Atención: ${mm} mm previstos en las próximas 12 h.`,no12:' No se prevé lluvia significativa en las próximas 12 h.',
  f:['Últimas 24 h','Últimas 48 h','Últimas 72 h','Últimos 7 días','Próximas 12 h','Humedad del aire','Evaporación 2 días','Humedad del suelo'],
- src_st:(n,net,d)=>`Lluvia pasada: MEDIDA REAL, estación ${n} (${net}), a ${d} km. Previsiones y humedad: modelo.`,src_mod:'Lluvia pasada: SIMULACIÓN de modelo (Open-Meteo), ninguna estación completa a menos de 15 km.',
+ src_st24:(n,net,d)=>`Últimas 24 h: MEDIDA REAL, estación ${n} (${net}), a ${d} km. 48-72 h, previsiones y humedad: modelo (historial de la estación aún incompleto).`,src_st:(n,net,d)=>`Lluvia pasada: MEDIDA REAL, estación ${n} (${net}), a ${d} km. Previsiones y humedad: modelo.`,src_mod:'Lluvia pasada: SIMULACIÓN de modelo (Open-Meteo), ninguna estación completa a menos de 15 km.',
  w_h:'Viento',w_from:'del',w_gust:'rachas',w_days:'máximo del día, km/h',t_h:'Temperatura',t_today:'hoy',t_days:'máxima del día, °C',today:'hoy',comp:['N','NE','E','SE','S','SO','O','NO'],tag_st:d=>'medida, '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
  rules:{calcare:'Caliza/granito: "probablemente seca" si en las últimas 24 h ha caído menos de 0,5 mm y (la última lluvia fue hace más de 24 h o menos de 5 mm en 72 h). "Mojada" si en las últimas 24 h más de 3 mm o lluvia en las últimas 6 h. Si no, "por comprobar".',
   arenaria:'Arenisca/roca blanda: la roca mojada se rompe y se desgasta. "Evitar" si ha llovido (más de 0,2 mm) en las últimas 48 h, o más de 10 mm en las últimas 72 h. "Por comprobar" hasta 72 h. Es la regla prudente habitual entre escaladores de arenisca; el umbral exacto varía según la zona (comprobar las normas locales).',
@@ -370,7 +370,7 @@ en:{
  last_rain:'Last rain',over14:'more than 14 days ago',now:'ongoing or in the last hour',about:h=>'about '+h+' h ago',
  warn12:mm=>` Warning: ${mm} mm forecast in the next 12 h.`,no12:' No significant rain forecast in the next 12 h.',
  f:['Last 24 h','Last 48 h','Last 72 h','Last 7 days','Next 12 h','Air humidity','Evaporation 2 days','Soil moisture'],
- src_st:(n,net,d)=>`Past rain: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. Forecasts and humidity: model.`,src_mod:'Past rain: MODEL SIMULATION (Open-Meteo), no complete station within 15 km.',
+ src_st24:(n,net,d)=>`Last 24 h: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. 48-72 h, forecasts and humidity: model (station history still incomplete).`,src_st:(n,net,d)=>`Past rain: REAL MEASUREMENT, station ${n} (${net}), ${d} km away. Forecasts and humidity: model.`,src_mod:'Past rain: MODEL SIMULATION (Open-Meteo), no complete station within 15 km.',
  w_h:'Wind',w_from:'from',w_gust:'gusts',w_days:'daily maximum, km/h',t_h:'Temperature',t_today:'today',t_days:'daily maximum, °C',today:'today',comp:['N','NE','E','SE','S','SW','W','NW'],tag_st:d=>'measured, '+d+' km',tag_mod:'model',gh:{touch:'Use two fingers to move the map',scroll:'Use Ctrl + scroll to zoom the map',scrollMac:'Use ⌘ + scroll to zoom the map'},
  rules:{calcare:'Limestone/granite: "probably dry" if less than 0.5 mm in the last 24 h and (last rain more than 24 h ago or less than 5 mm in 72 h). "Wet" if more than 3 mm in the last 24 h or rain in the last 6 h. Otherwise "check before going".',
   arenaria:'Sandstone/soft rock: wet rock breaks and wears. "Avoid" if it rained (more than 0.2 mm) in the last 48 h, or more than 10 mm in the last 72 h. "Check" up to 72 h. This is the cautious rule common among sandstone climbers; the exact threshold varies by area (check local rules).',
@@ -516,7 +516,8 @@ function sums(d){
 
 function judge(d){
  const s=sums(d),a=$('act').value;
- if(stn){s.r24=stn.r24;s.r48=stn.r48;s.r72=stn.r72;s.since=stn.since>=96?null:stn.since}
+ if(stn&&!stn.partial){s.r24=stn.r24;s.r48=stn.r48;s.r72=stn.r72;s.since=stn.since>=96?null:stn.since}
+ else if(stn){s.r24=stn.r24;s.since=stn.since<24?stn.since:(s.since!=null&&s.since<24?24:s.since)}
  const since=s.since==null?999:s.since;
  let v,c;
  if(a==='calcare'){
@@ -537,10 +538,10 @@ function judge(d){
  $('verdict').querySelector('b').textContent=v;
  $('why').textContent=' '+why;
  const vals=[fmt(s.r24)+' mm',fmt(s.r48)+' mm',fmt(s.r72)+' mm',fmt(s.r7)+' mm',fmt(s.n12)+' mm',s.rh+' %',fmt(s.et2)+' mm',s.sm==null?'—':Math.round(s.sm*100)+' %'];
- $('figs').innerHTML=vals.map((x,i)=>`<div><small>${T.f[i]}</small><strong>${esc(x)}</strong>${i<3&&stn?`<span class="tag st">${T.tag_st(stn.d.toFixed(0))}</span>`:`<span class="tag mod">${T.tag_mod}</span>`}</div>`).join('');
+ $('figs').innerHTML=vals.map((x,i)=>`<div><small>${T.f[i]}</small><strong>${esc(x)}</strong>${(stn&&(i===0||(i<3&&!stn.partial)))?`<span class="tag st">${T.tag_st(stn.d.toFixed(0))}</span>`:`<span class="tag mod">${T.tag_mod}</span>`}</div>`).join('');
  $('figs').insertAdjacentHTML('beforeend',windSun(d));
  $('rules').textContent=T.rules[a];
- $('src').textContent=stn?T.src_st(stn.name,netName(stn.net),stn.d.toFixed(1)):T.src_mod;
+ $('src').textContent=stn?(stn.partial?T.src_st24:T.src_st)(stn.name,netName(stn.net),stn.d.toFixed(1)):T.src_mod;
 }
 
 function windSun(d){
@@ -592,7 +593,7 @@ async function stationsFile(key,lat,lon){
  const F=FILES[key];
  if(!F.data){try{F.data=await (await fetch('data/'+key+'.json',{cache:'no-cache'})).json()}catch(e){F.data={stations:[]}}}
  const D0=F.data,lag=D0.updated?(Date.now()-new Date(D0.updated))/36e5:99,max=D0.maxage||3;
- return (D0.stations||[]).map(x=>({name:x.n,net:F.net,lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<max}));
+ return (D0.stations||[]).map(x=>({name:x.n,net:F.net,lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72,n24:x.n24})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<max,ok24:x.n24>=20&&x.age<max}));
 }
 async function stationsIT(lat,lon){
  if(!ST){try{ST=await (await fetch('stazioni-it.json')).json()}catch(e){ST=[]}}
@@ -609,9 +610,9 @@ async function stationsIT(lat,lon){
   const v=(got[x.lat.toFixed(4)+','+x.lon.toFixed(4)]||[]).filter(o=>o.rel!==0&&o.val!=null).map(o=>({h:(now-new Date(o.ref+'Z'))/36e5,v:o.val}));
   const sum=h=>v.filter(o=>o.h>=0&&o.h<h).reduce((a,o)=>a+o.v,0);
   const wet=v.filter(o=>o.v>=0.2&&o.h>=0).map(o=>o.h);
-  const n72=v.filter(o=>o.h>=0&&o.h<72).length;
+  const n72=v.filter(o=>o.h>=0&&o.h<72).length,n24=v.filter(o=>o.h>=0&&o.h<24).length;
   const age=v.length?Math.min(...v.map(o=>o.h)):null;
-  return{...x,ok:n72>=60&&age!=null&&age<3,r24:sum(24),r48:sum(48),r72:sum(72),since:wet.length?Math.min(...wet):(v.length?96:null),age,n72};
+  return{...x,ok:n72>=60&&age!=null&&age<3,ok24:n24>=20&&age!=null&&age<3,n24,r24:sum(24),r48:sum(48),r72:sum(72),since:wet.length?Math.min(...wet):(v.length?96:null),age,n72};
  });
 }
 async function stations(lat,lon){
@@ -621,7 +622,9 @@ async function stations(lat,lon){
  if(!all.length){TB.innerHTML='<tr><td>'+T.st_none+'</td></tr>';return null}
  all.forEach(r=>{if(r.since!=null)r.since=Math.floor(r.since)});
  TB.innerHTML='<thead><tr>'+T.st_head.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))} · <b>${r.d.toFixed(1)} km</b></small></td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?T.st_nodata:r.age<1?T.st_lt1:T.st_ago(Math.round(r.age))}${r.n72&&!r.ok?'<br><small>'+T.st_incomplete+'</small>':''}</td></tr>`).join('')+'</tbody>';
- return all.filter(r=>r.ok&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0]||null;
+ const pick=f=>all.filter(r=>f(r)&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0];
+ const full=pick(r=>r.ok);if(full)return full;
+ const part=pick(r=>r.ok24);return part?{...part,partial:true}:null;
 }
 
 /* ---------- contatti (Formspree) ---------- */

@@ -55,4 +55,5 @@ def summarise(intervals, now):
     return {"r24": s(24), "r48": s(48), "r72": s(72),
             "since": round(max(0, min(wet)), 1) if wet else None,
             "age": round(max(0, min(a for a, d, mm in rows)), 1),
+            "n24": round(sum(min(d, max(0, 24 - a)) for a, d, mm in rows if a < 24)),
             "n72": round(sum(min(d, max(0, 72 - a)) for a, d, mm in rows if a < 72))}
