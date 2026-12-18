@@ -697,20 +697,31 @@ function windSun(d){
 /* ---------- località vicina (posizione o punto sulla mappa) ---------- */
 const rCache={};
 const isGeneric=n=>Object.values(D).some(x=>x.myloc===n||x.mappoint===n);
-const nearH=c=>c&&c.near?` <span class="near">· ${T.near} ${esc(c.near)}</span>`:'<span class="near"></span>';
+const nearT=n=>' · '+(n.d!=null&&n.d>5?esc(n.town)+' &gt; '+Math.round(n.d)+' km':T.near+' '+esc(n.town))+(n.area?' ('+esc(n.area)+')':'');
+const nearH=c=>`<span class="near">${c&&c.near?nearT(c.near):''}</span>`;
 async function reverse(c){
  if(!isGeneric(c.name))return;
  const k=c.lat.toFixed(3)+','+c.lon.toFixed(3);
  try{
-  if(!(k in rCache))rCache[k]=fetch('https://photon.komoot.io/reverse?'+new URLSearchParams({lat:c.lat.toFixed(5),lon:c.lon.toFixed(5),limit:1,lang:lang==='en'?'en':'default'})).then(r=>r.ok?r.json():null).then(j=>{
-   const p=j&&j.features&&j.features[0]&&j.features[0].properties;if(!p)return null;
-   const town=p.city||(['city','town','village','hamlet'].includes(p.osm_value)?p.name:'')||p.locality||p.district||p.name;
-   const area=p.county&&p.county!==town?p.county:(p.state&&p.state!==town?p.state:'');
-   return town?town+(area?', '+area:''):null}).catch(()=>{delete rCache[k];return null});
+  if(!(k in rCache))rCache[k]=(async()=>{
+   const P='https://photon.komoot.io/reverse?',base={lat:c.lat.toFixed(5),lon:c.lon.toFixed(5),lang:lang==='en'?'en':'default'};
+   const area=(p,t)=>p.county&&p.county!==t?p.county:(p.state&&p.state!==t?p.state:'');
+   // 1) paese abitato più vicino (città, town, village) entro 30 km
+   const q=new URLSearchParams({...base,limit:5,radius:30});['city','town','village'].forEach(v=>q.append('osm_tag','place:'+v));
+   const j=await fetch(P+q).then(r=>r.ok?r.json():null);
+   let best=null;
+   for(const f of (j&&j.features)||[]){const [lo,la]=f.geometry.coordinates,dk=km(c.lat,c.lon,la,lo);if(!best||dk<best.d)best={p:f.properties,d:dk}}
+   if(best)return{town:best.p.name,area:area(best.p,best.p.name),d:best.d};
+   // 2) riserva: comune/località in cui cade il punto
+   const j2=await fetch(P+new URLSearchParams({...base,limit:1})).then(r=>r.ok?r.json():null);
+   const p=j2&&j2.features&&j2.features[0]&&j2.features[0].properties;if(!p)return null;
+   const town=p.city||p.locality||p.district||p.name;
+   return town?{town,area:area(p,town),d:null}:null;
+  })().catch(()=>{delete rCache[k];return null});
   const n=await rCache[k];
   if(!n||cur!==c)return;
   c.near=n;
-  document.querySelectorAll('.near').forEach(e=>e.innerHTML=` · ${T.near} ${esc(n)}`);
+  document.querySelectorAll('.near').forEach(e=>e.innerHTML=nearT(n));
  }catch(e){}
 }
 
