@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dati-stazioni
+  group: stazioni-au-ar
   cancel-in-progress: false
 
 jobs:

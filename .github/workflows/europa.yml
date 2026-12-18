@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: dati-stazioni
+  group: europa
   cancel-in-progress: false
 
 jobs:
