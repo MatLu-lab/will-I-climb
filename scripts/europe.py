@@ -3,6 +3,7 @@ Uso: python3 scripts/europe.py ch at se fi dk be cz pt ie   (un codice paese per
 Per ogni paese scrive data/<cc>.json (formato letto da stationsFile nel sito), data/<cc>-status.json
 e uno storico orario data/<cc>-hist.json, così le fonti che pubblicano solo le ultime ore
 arrivano comunque a 72 h complete dopo qualche giorno."""
+import time
 import csv, io, json, re, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
@@ -341,11 +342,17 @@ def src_us(hist):
                 names[f["properties"]["sid"]] = f["properties"].get("sname") or f["properties"]["sid"]
         except Exception:
             pass
-        try:
-            txt = get("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?" + urllib.parse.urlencode({
-                "network": net, "data": "p01m", "sts": a, "ets": b, "tz": "Etc/UTC", "format": "onlycomma", "latlon": "yes",
-                "missing": "empty", "trace": "0.0001", "report_type": "3"}), timeout=180).decode()
-        except Exception:
+        txt = None
+        for k in range(3):  # IEM a volte risponde 503 sotto carico: riprova
+            try:
+                txt = get("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?" + urllib.parse.urlencode({
+                    "network": net, "data": "p01m", "sts": a, "ets": b, "tz": "Etc/UTC", "format": "onlycomma", "latlon": "yes",
+                    "missing": "empty", "trace": "0.0001", "report_type": "3"}), timeout=180).decode()
+                break
+            except Exception as e:
+                print("US", sta, "tentativo", k + 1, e)
+                time.sleep(10 * (k + 1))
+        if txt is None:
             return {}, {}
         s2, o2 = {}, {}
         for r in csv.DictReader(io.StringIO(txt)):
@@ -357,7 +364,7 @@ def src_us(hist):
             o2.setdefault(sid, []).append((t, 60, max(0.0, float(r["p01m"]))))
         return s2, o2
 
-    for s2, o2 in par(one, US_STATES, 6):
+    for s2, o2 in par(one, US_STATES, 4):
         st.update(s2)
         obs.update(o2)
     return st, obs
