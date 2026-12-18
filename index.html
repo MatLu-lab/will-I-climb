@@ -184,6 +184,55 @@ main{padding-top:8px}
 #hits .msg{padding:10px 14px;font-size:14px;color:#5a6870}
 #hits .msg.err{color:#c0392b}
 #map{z-index:0;isolation:isolate}
+.ych{padding:20px 0 0 34px;margin-top:4px}
+.ych .plot{position:relative;height:140px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--mut)}
+.ych em{position:absolute;left:0;right:0;border-top:1px dashed var(--line);font-style:normal;pointer-events:none}
+.ych em span{position:absolute;right:100%;margin-right:6px;transform:translateY(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.ych .c{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;z-index:1;border-radius:4px 4px 0 0}
+.ych .c b{font-size:11px;font-weight:600;color:var(--mut);line-height:1.2}
+.ych i{display:block;width:100%;background:var(--rain);border-radius:3px 3px 0 0;min-height:2px}
+.ych i.z{background:var(--line)}
+.ych .f i:not(.z){background:repeating-linear-gradient(45deg,var(--rain) 0 4px,var(--rain2) 4px 8px)}
+.ych .c.t{background:light-dark(#e8efff,#18263d)}
+.ych .xax{display:flex;gap:2px;margin-top:3px}
+.ych .xax span{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.ych .xax .t{color:var(--ink);font-weight:800}
+.ych .plot{height:170px}
+.ych .c i{width:72%}
+.ych .c s{position:absolute;bottom:0;right:2px;width:22%;background:var(--accent,#ffd23f);border:1px solid var(--ol,#1f4d3a);border-radius:2px 2px 0 0;text-decoration:none;min-height:2px}
+.ych .c u{position:absolute;left:4%;right:4%;border-top:3px solid var(--ink);text-decoration:none;z-index:2}
+.ych .an{display:flex;gap:2px;margin-top:2px}
+.ych .an span{flex:1;text-align:center;font-size:11px;font-weight:700}
+.ych .an .p{color:var(--rain)}.ych .an .m{color:var(--warn)}
+.ych .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:var(--mut)}
+.ych .leg i,.ych .leg s,.ych .leg u{display:inline-block;width:14px;height:10px;vertical-align:middle;margin-right:4px;text-decoration:none}
+.ych .leg i{background:var(--rain)}.ych .leg s{background:var(--accent,#ffd23f);border:1px solid var(--ol,#1f4d3a)}.ych .leg u{height:0;border-top:3px solid var(--ink)}
+@media(max-width:600px){.ych .c b{font-size:9px}.ych .xax span,.ych .an span{font-size:9px}}
+.sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:10px;background:var(--sband);color:#fff;font-weight:700;text-decoration:none;min-height:44px}
+.sbtn:hover{filter:brightness(1.15)}
+body.stats main>.row:not(#stats){display:none}
+#stats[hidden]{display:none}
+#stats h2{margin-top:26px}#stats h2:first-of-type{margin-top:6px}
+#sback{font-weight:600;color:var(--sep)}
+.per label:has(input:checked){background:var(--sband);color:#fff;border-color:var(--sband)}
+.per select{min-height:36px;padding:2px 8px;font-size:15px}
+.ych .c.st i{background:var(--line)}
+.ych .yl{position:absolute;left:0;bottom:-18px;font-size:11px;color:var(--ink);font-weight:700;white-space:nowrap}
+.ych.dense .plot{gap:1px}.ych.dense .c i{width:100%}.ych.dense .c{border-left:0}.ych .c.jan{box-shadow:-1px 0 0 var(--mut)}
+.ych.dense .xax{height:16px}
+.ych svg.tr{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+#stab{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;width:100%;min-width:720px}
+#stab th,#stab td{padding:4px 5px;text-align:right;border-bottom:1px solid var(--line)}
+#stab th:first-child,#stab td:first-child{text-align:left;font-weight:700}
+#stab thead th{position:sticky;top:0;background:var(--page);font-weight:600;color:var(--mut)}
+#stab tfoot td{font-weight:700;border-top:2px solid var(--sep)}
+#stab td.pz{font-style:italic;color:var(--mut)}
+#stab td.tt{font-weight:700;border-left:2px solid var(--line)}
+.scroll{overflow-x:auto}
+.sleg{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:6px 0}
+.sleg span{display:inline-block;width:26px;height:12px;border-radius:2px}
+#trtxt{font-size:15px;margin:10px 0 0}
+#trtxt b{font-weight:700}
 </style>
 </head>
 <body>
@@ -227,6 +276,7 @@ main{padding-top:8px}
 <h2 data-t="h_days"></h2>
 <small data-t="days_note"></small>
 <div id="chart"></div>
+<a href="#statistiche" class="sbtn" id="sbtn"><span data-t="st_btn"></span> →</a>
 </section>
 </div>
 </div>
@@ -241,6 +291,34 @@ main{padding-top:8px}
 <h2 data-t="h_st"></h2>
 <p class="mut" data-t="st_note"></p>
 <div class="scroll"><table id="stations"></table></div>
+</section>
+</div>
+
+<div class="row one" id="stats" hidden>
+<section>
+<a href="#" id="sback" data-t="s_back"></a>
+<h2 data-t="st_btn"></h2>
+<p id="splace" class="mut" data-t="s_choose"></p>
+<small data-t="s_note"></small>
+<div class="bar per" role="group" data-ta="s_per">
+<label><input type="radio" name="per" value="7"> <span data-t="p7"></span></label>
+<label><input type="radio" name="per" value="14"> <span data-t="p14"></span></label>
+<label><input type="radio" name="per" value="30" checked> <span data-t="p30"></span></label>
+<label><input type="radio" name="per" value="365"> <span data-t="p365"></span></label>
+<label><input type="radio" name="per" value="y"> <span data-t="pyrs"></span> <select id="nyrs"><option>2</option><option>3</option><option selected>5</option><option>10</option><option>20</option><option>30</option></select> <span data-t="yrs"></span></label>
+</div>
+<div id="schart" class="ych"></div>
+<div class="figs" id="sfigs"></div>
+<p class="mut" id="snote"></p>
+<h2 data-t="h_tab"></h2>
+<small data-t="tab_note"></small>
+<div class="sleg"><em data-t="t_dry" style="font-style:normal"></em><span style="background:rgba(168,103,12,.55)"></span><span style="background:rgba(168,103,12,.25)"></span><span style="background:transparent;border:1px solid var(--line)"></span><span style="background:rgba(31,127,196,.25)"></span><span style="background:rgba(31,127,196,.55)"></span><em data-t="t_wet" style="font-style:normal"></em></div>
+<div class="scroll"><table id="stab"></table></div>
+<h2 data-t="h_trend"></h2>
+<small data-t="trend_note"></small>
+<div class="bar"><label class="actsel" style="color:inherit;margin:0"><select id="tmon" style="color:inherit;border-color:var(--line)"></select></label></div>
+<div id="strend" class="ych"></div>
+<p id="trtxt"></p>
 </section>
 </div>
 
@@ -319,7 +397,7 @@ it:{
  models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Germania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Cerco stazioni vicine…',st_none:'Nessuna stazione disponibile entro 25 km. Copertura attuale: Italia, Spagna, Australia, Argentina.',
  st_head:['Stazione · distanza','24 h','48 h','72 h','Ultima misura'],st_nodata:'nessun dato',st_lt1:'< 1 h fa',st_ago:h=>h+' h fa',st_incomplete:'dati incompleti',
- nets:{aemet:'AEMET (Spagna)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile',c_btn:"Contatti<span class=lg>&nbsp;/ suggerimenti</span>",c_h:"Contatti e suggerimenti",c_note:"Chiedi nuove zone, segnala un errore o proponi un miglioramento. L'email è facoltativa: serve solo se vuoi una risposta.",c_name:"Nome (facoltativo)",c_mail:"La tua email (facoltativa)",c_msg:"Messaggio",c_send:"Invia",c_sending:"Invio…",c_ok:"Grazie, messaggio inviato.",c_err:"Invio non riuscito, riprova più tardi."
+ nets:{aemet:'AEMET (Spagna)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile',st_btn:"Altre statistiche e distribuzioni",s_back:"← Torna alle condizioni di oggi",s_choose:"Cerca una località (o usa la tua posizione) per vedere le statistiche.",s_note:"Dati dalla rianalisi ERA5 (modello, griglia di circa 25-30 km, tramite Open-Meteo): non sono misure di stazione e in montagna la pioggia può essere sottostimata o sovrastimata. Gli ultimi giorni, non ancora in ERA5, vengono dal modello di previsione (tratteggio).",s_per:"Periodo",p7:"1 settimana",p14:"2 settimane",p30:"1 mese",p365:"1 anno",pyrs:"Ultimi",yrs:"anni",sf:["Totale del periodo","Normale 1991-2020","Giorni con pioggia ≥ 1 mm","Giorno più piovoso"],s_vs:"rispetto alla normale",s_nd:"normale",s_avg:"media annua",h_tab:"Pioggia mensile per anno (mm)",tab_note:"Colore: confronto con la media 1991-2020 dello stesso mese. Ultima colonna: giorni con almeno 1 mm. L'anno in corso è parziale.",t_dry:"più secco",t_wet:"più piovoso",t_year:"Anno",t_tot:"Totale",t_days:"Giorni",t_norm:"Media 1991-2020",h_trend:"Sta piovendo di più o di meno?",trend_note:"Totale di ogni anno completo dal 1991 con retta di tendenza (minimi quadrati). La pioggia varia molto da un anno all'altro: una tendenza conta solo se è statisticamente significativa. Puoi guardare l'anno intero o un solo mese.",t_all:"Tutto l'anno",tr:(y0,y1,a,p)=>`Tendenza ${y0}–${y1}: <b>${a} mm per decennio</b> (${p} della media).`,tr_sig:" Statisticamente significativa (p < 0,05 circa).",tr_ns:" <b>Non significativa</b>: le differenze tra un anno e l'altro sono più grandi della tendenza, quindi questi dati non dicono che stia piovendo di più o di meno.",tr_10:(y0,y1,p)=>` Media ${y0}–${y1}: ${p} rispetto alla media 1991-2020.`,tr_line:"tendenza",y_model:"modello (mm)",y_norm:"media 1991-2020",y_st:"stazione reale archiviata",y_load:"Carico lo storico…",y_err:"Storico non disponibile ora.",y_partial:"parziale",y_stnote:"Barra gialla: {n}, archiviata dal 18/12/2026 (giorni UTC).",y_nost:"Archivio delle stazioni reali attivo dal 18/12/2026: i dati della stazione più vicina compariranno qui (barra gialla) giorno dopo giorno.",c_btn:"Contatti<span class=lg>&nbsp;/ suggerimenti</span>",c_h:"Contatti e suggerimenti",c_note:"Chiedi nuove zone, segnala un errore o proponi un miglioramento. L'email è facoltativa: serve solo se vuoi una risposta.",c_name:"Nome (facoltativo)",c_mail:"La tua email (facoltativa)",c_msg:"Messaggio",c_send:"Invia",c_sending:"Invio…",c_ok:"Grazie, messaggio inviato.",c_err:"Invio non riuscito, riprova più tardi."
 },
 es:{
  title:'Will I Climb?',h1:'Will I Climb?',sub:'La lluvia de los últimos días, para decidir si ir a escalar.',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
@@ -356,7 +434,7 @@ es:{
  models:{ecmwf_ifs025:'ECMWF (Centro europeo)',icon_seamless:'ICON (DWD, Alemania)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (Reino Unido)',gfs_seamless:'GFS (NOAA, EE. UU.)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Buscando estaciones cercanas…',st_none:'No hay estaciones disponibles a menos de 25 km. Cobertura actual: Italia, España, Australia, Argentina.',
  st_head:['Estación · distancia','24 h','48 h','72 h','Última medida'],st_nodata:'sin datos',st_lt1:'hace < 1 h',st_ago:h=>'hace '+h+' h',st_incomplete:'datos incompletos',
- nets:{aemet:'AEMET (España)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (aficionados)',agrmet:'Agrometeo',spdsra:'Red regional',locali:'Red local',urbane:'Red urbana'},dpc:'Protección Civil',c_btn:"Contacto<span class=lg>&nbsp;/ sugerencias</span>",c_h:"Contacto y sugerencias",c_note:"Pide nuevas zonas, señala un error o propón una mejora. El email es opcional: solo sirve si quieres respuesta.",c_name:"Nombre (opcional)",c_mail:"Tu email (opcional)",c_msg:"Mensaje",c_send:"Enviar",c_sending:"Enviando…",c_ok:"Gracias, mensaje enviado.",c_err:"No se ha podido enviar, inténtalo más tarde."
+ nets:{aemet:'AEMET (España)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (aficionados)',agrmet:'Agrometeo',spdsra:'Red regional',locali:'Red local',urbane:'Red urbana'},dpc:'Protección Civil',st_btn:"Más estadísticas y distribuciones",s_back:"← Volver a las condiciones de hoy",s_choose:"Busca un lugar (o usa tu ubicación) para ver las estadísticas.",s_note:"Datos del reanálisis ERA5 (modelo, rejilla de unos 25-30 km, vía Open-Meteo): no son medidas de estación y en montaña la lluvia puede quedar subestimada o sobrestimada. Los últimos días, aún no en ERA5, vienen del modelo de previsión (rayado).",s_per:"Periodo",p7:"1 semana",p14:"2 semanas",p30:"1 mes",p365:"1 año",pyrs:"Últimos",yrs:"años",sf:["Total del periodo","Normal 1991-2020","Días con lluvia ≥ 1 mm","Día más lluvioso"],s_vs:"respecto a la normal",s_nd:"normal",s_avg:"media anual",h_tab:"Lluvia mensual por año (mm)",tab_note:"Color: comparación con la media 1991-2020 del mismo mes. Última columna: días con al menos 1 mm. El año en curso es parcial.",t_dry:"más seco",t_wet:"más lluvioso",t_year:"Año",t_tot:"Total",t_days:"Días",t_norm:"Media 1991-2020",h_trend:"¿Llueve más o menos?",trend_note:"Total de cada año completo desde 1991 con recta de tendencia (mínimos cuadrados). La lluvia varía mucho de un año a otro: una tendencia solo cuenta si es estadísticamente significativa. Puedes ver el año entero o un solo mes.",t_all:"Todo el año",tr:(y0,y1,a,p)=>`Tendencia ${y0}–${y1}: <b>${a} mm por década</b> (${p} de la media).`,tr_sig:" Estadísticamente significativa (p < 0,05 aprox.).",tr_ns:" <b>No significativa</b>: las diferencias entre un año y otro son mayores que la tendencia, así que estos datos no dicen que llueva más o menos.",tr_10:(y0,y1,p)=>` Media ${y0}–${y1}: ${p} respecto a la media 1991-2020.`,tr_line:"tendencia",y_model:"modelo (mm)",y_norm:"media 1991-2020",y_st:"estación real archivada",y_load:"Cargando el histórico…",y_err:"Histórico no disponible ahora.",y_partial:"parcial",y_stnote:"Barra amarilla: {n}, archivada desde el 18/12/2026 (días UTC).",y_nost:"Archivo de estaciones reales activo desde el 18/12/2026: los datos de la estación más cercana aparecerán aquí (barra amarilla) día a día.",c_btn:"Contacto<span class=lg>&nbsp;/ sugerencias</span>",c_h:"Contacto y sugerencias",c_note:"Pide nuevas zonas, señala un error o propón una mejora. El email es opcional: solo sirve si quieres respuesta.",c_name:"Nombre (opcional)",c_mail:"Tu email (opcional)",c_msg:"Mensaje",c_send:"Enviar",c_sending:"Enviando…",c_ok:"Gracias, mensaje enviado.",c_err:"No se ha podido enviar, inténtalo más tarde."
 },
 en:{
  title:'Will I Climb?',h1:'Will I Climb?',sub:'Recent rain, to decide whether to go climbing.',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
@@ -393,7 +471,7 @@ en:{
  models:{ecmwf_ifs025:'ECMWF (European centre)',icon_seamless:'ICON (DWD, Germany)',italia_meteo_arpae_icon_2i:'ICON-2I (ItaliaMeteo / ARPAE)',meteofrance_seamless:'Météo-France',ukmo_seamless:'Met Office (UK)',gfs_seamless:'GFS (NOAA, USA)',bom_access_global:'ACCESS-G (BoM, Australia)'},
  st_search:'Looking for nearby stations…',st_none:'No station available within 25 km. Current coverage: Italy, Spain, Australia, Argentina.',
  st_head:['Station · distance','24 h','48 h','72 h','Last reading'],st_nodata:'no data',st_lt1:'< 1 h ago',st_ago:h=>h+' h ago',st_incomplete:'incomplete data',
- nets:{aemet:'AEMET (Spain)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amateur)',agrmet:'Agrometeo',spdsra:'Regional network',locali:'Local network',urbane:'Urban network'},dpc:'Civil Protection',c_btn:"Contact<span class=lg>&nbsp;/ suggestions</span>",c_h:"Contact and suggestions",c_note:"Ask for new areas, report a mistake or suggest an improvement. Email is optional: only needed if you want a reply.",c_name:"Name (optional)",c_mail:"Your email (optional)",c_msg:"Message",c_send:"Send",c_sending:"Sending…",c_ok:"Thanks, message sent.",c_err:"Sending failed, please try again later."
+ nets:{aemet:'AEMET (Spain)',bom:'Bureau of Meteorology (Australia)',smn:'SMN (Argentina)',mnw:'MeteoNetwork (amateur)',agrmet:'Agrometeo',spdsra:'Regional network',locali:'Local network',urbane:'Urban network'},dpc:'Civil Protection',st_btn:"More statistics and distributions",s_back:"← Back to today's conditions",s_choose:"Search for a place (or use your location) to see the statistics.",s_note:"Data from the ERA5 reanalysis (model, grid of about 25-30 km, via Open-Meteo): not station measurements, and in the mountains rain can be under- or overestimated. The latest days, not yet in ERA5, come from the forecast model (hatched).",s_per:"Period",p7:"1 week",p14:"2 weeks",p30:"1 month",p365:"1 year",pyrs:"Last",yrs:"years",sf:["Period total","1991-2020 normal","Days with rain ≥ 1 mm","Wettest day"],s_vs:"compared with normal",s_nd:"normal",s_avg:"yearly average",h_tab:"Monthly rain by year (mm)",tab_note:"Colour: comparison with the 1991-2020 average for the same month. Last column: days with at least 1 mm. The current year is partial.",t_dry:"drier",t_wet:"wetter",t_year:"Year",t_tot:"Total",t_days:"Days",t_norm:"1991-2020 average",h_trend:"Is it raining more or less?",trend_note:"Total of each complete year since 1991 with a trend line (least squares). Rain varies a lot from year to year: a trend only matters if it is statistically significant. You can look at the whole year or a single month.",t_all:"Whole year",tr:(y0,y1,a,p)=>`Trend ${y0}–${y1}: <b>${a} mm per decade</b> (${p} of the average).`,tr_sig:" Statistically significant (p < 0.05 approx.).",tr_ns:" <b>Not significant</b>: year-to-year differences are larger than the trend, so these data do not show that it is raining more or less.",tr_10:(y0,y1,p)=>` ${y0}–${y1} average: ${p} compared with 1991-2020.`,tr_line:"trend",y_model:"model (mm)",y_norm:"1991-2020 average",y_st:"archived real station",y_load:"Loading history…",y_err:"History not available right now.",y_partial:"partial",y_stnote:"Yellow bar: {n}, archived since 18/12/2026 (UTC days).",y_nost:"Real-station archive active since 18/12/2026: data from the nearest station will appear here (yellow bar) day by day.",c_btn:"Contact<span class=lg>&nbsp;/ suggestions</span>",c_h:"Contact and suggestions",c_note:"Ask for new areas, report a mistake or suggest an improvement. Email is optional: only needed if you want a reply.",c_name:"Name (optional)",c_mail:"Your email (optional)",c_msg:"Message",c_send:"Send",c_sending:"Sending…",c_ok:"Thanks, message sent.",c_err:"Sending failed, please try again later."
 }
 };
 const NETS0={'sir-toscana':'SIR Toscana','open-trentino':'Meteotrentino',arpafvg:'ARPA FVG',simnbo:'ARPAE Emilia-Romagna',simnpr:'ARPAE Emilia-Romagna'};
@@ -548,12 +626,12 @@ async function pick(lat,lon,name){
   if(d.error)throw new Error(d.reason);
   last=d;stn=null;
   $('place').innerHTML=`<b>${esc(name)}</b> · ${T.modelalt} ${esc(Math.round(d.elevation))} m · ${T.localtime} ${esc(d.current.time.slice(11))}`;
-  judge(d);drawChart(d);
+  d._k=lat.toFixed(2)+','+lon.toFixed(2);judge(d);drawChart(d);stats();
  }catch(err){$('place').innerHTML=`<span class="err">${T.nodata}: ${esc(err.message)}</span>`}
  models(lat,lon);
  const s=await stations(lat,lon);
  if(my!==seq)return;
- stn=s;if(last)judge(last);
+ stn=s;if(last)judge(last);sStation();
 }
 
 function sums(d){
@@ -614,6 +692,155 @@ function windSun(d){
  return wind+tmp;
 }
 
+/* ---------- pagina statistiche ---------- */
+const isStats=()=>location.hash==='#statistiche';
+function route(){
+ if(location.hash==='#contact')return;
+ const on=isStats();
+ if(on===document.body.classList.contains('stats'))return;
+ document.body.classList.toggle('stats',on);$('stats').hidden=!on;
+ if(on){window.scrollTo(0,0);stats()}else setTimeout(()=>map.invalidateSize(),0);
+}
+window.addEventListener('hashchange',route);
+$('sback').addEventListener('click',e=>{e.preventDefault();if(history.state&&history.state.fromMain)history.back();else{location.hash='';}});
+$('sbtn').addEventListener('click',e=>{e.preventDefault();history.pushState({fromMain:1},'','#statistiche');route()});
+window.addEventListener('popstate',route);
+const sCache={},aCache={};let sv=null,sk=null;
+const ARCH='https://archive-api.open-meteo.com/v1/archive?daily=precipitation_sum&models=era5&timezone=auto&start_date=1991-01-01';
+const monName=m=>new Date(2000,m,1).toLocaleDateString(LOC,{month:'short'}).replace('.','');
+const pct=x=>(x>0?'+':'')+Math.round(x)+' %';
+async function stats(){
+ if(!isStats())return;
+ if(!cur){$('splace').textContent=T.s_choose;return}
+ const c=cur,key=c.lat.toFixed(2)+','+c.lon.toFixed(2);
+ $('splace').innerHTML=`<b>${esc(c.name)}</b> · ${c.lat.toFixed(3)}, ${c.lon.toFixed(3)}`;
+ if(sk===key&&sv&&sv.fill===!!(last&&last._k===key)){drawStats();drawTable();drawTrend();return}
+ $('schart').innerHTML='<p class="mut">'+T.y_load+'</p>';
+ try{
+  if(!sCache[key])sCache[key]=fetch(ARCH+'&latitude='+c.lat+'&longitude='+c.lon+'&end_date='+ymd(new Date())).then(r=>r.json()).then(j=>{if(!j.daily)throw 0;return j.daily}).catch(e=>{delete sCache[key];throw e});
+  const r=await sCache[key];
+  if(cur!==c)return;
+  const fc={},hasF=!!(last&&last._k===key);
+  if(hasF)last.daily.time.forEach((t,i)=>fc[t]=last.daily.precipitation_sum[i]);
+  const today=hasF?last.current.time.slice(0,10):ymd(new Date());
+  const t=[],p=[],f=[];
+  r.time.forEach((d,i)=>{if(d>today)return;let v=r.precipitation_sum[i],fi=false;if(v==null&&fc[d]!=null){v=fc[d];fi=true}t.push(d);p.push(v);f.push(fi)});
+  // climatologia 1991-2020: per giorno dell'anno e per mese
+  const doy={},mon=Array(12).fill(0),monD=Array(12).fill(0);
+  t.forEach((d,i)=>{if(d>'2020-12-31'||p[i]==null)return;const k=d.slice(5);doy[k]=(doy[k]||0)+p[i]/30;const m=+d.slice(5,7)-1;mon[m]+=p[i]/30;if(p[i]>=1)monD[m]+=1/30});
+  doy['02-29']=(doy['02-28']+doy['03-01'])/2;
+  sv={t,p,f,today,doy,mon,monD,fill:hasF,st:{}};sk=key;
+  drawStats();drawTable();drawTrend();sStation();
+ }catch(e){if(cur===c)$('schart').innerHTML='<p class="err">'+T.y_err+'</p>'}
+}
+function per(){return document.querySelector('input[name=per]:checked').value}
+function series(){
+ // restituisce le barre del periodo scelto
+ const P=per(),{t,p,f,today,doy,mon}=sv,n=t.length;
+ if(P!=='365'&&P!=='y'){
+  const k=+P,out=[];
+  for(let i=Math.max(0,n-k);i<n;i++)out.push({key:t[i],v:p[i],nv:doy[t[i].slice(5)]||0,f:f[i],lab:String(+t[i].slice(8)),cur:t[i]===today,day:true});
+  return out;
+ }
+ const nm=P==='365'?12:12*(+$('nyrs').value),M={};
+ t.forEach((d,i)=>{const k=d.slice(0,7);(M[k]=M[k]||{v:0,f:false,dd:[]});if(p[i]!=null)M[k].v+=p[i];if(f[i])M[k].f=true;M[k].dd.push(i)});
+ const y=+today.slice(0,4),m=+today.slice(5,7)-1,out=[];
+ for(let j=nm-1;j>=0;j--){const dt=new Date(y,m-j,1),k=dt.getFullYear()+'-'+pad(dt.getMonth()+1),x=M[k];if(!x)continue;
+  out.push({key:k,v:x.v,nv:mon[dt.getMonth()],f:x.f,dd:x.dd,lab:monName(dt.getMonth()),yr:dt.getMonth()===0||j===nm-1?String(dt.getFullYear()):'',cur:j===0})}
+ return out;
+}
+function drawStats(){
+ if(!sv)return;
+ const S=series(),dense=S.length>24,day=S[0]&&S[0].day,P=per();
+ // stazione
+ S.forEach(x=>{x.st=null;x.sn=0;
+  if(day){const v=sv.st[x.key];if(v!=null){x.st=v;x.sn=1}}
+  else if(S.length<=12)for(const d of x.dd){const v=sv.st[sv.t[d]];if(v!=null){x.st=(x.st||0)+v;x.sn++}}});
+ const mx=Math.max(1,...S.map(x=>Math.max(x.v||0,x.nv,x.st||0)));
+ const top=[5,10,20,30,50,80,100,150,200,300,400,500,800,1000,1500].find(v=>v>=mx)||Math.ceil(mx/500)*500;
+ const grid=[0,.5,1].map(q=>`<em style="bottom:${q*100}%"><span>${q?Math.round(top*q)+(q===1?' mm':''):'0'}</span></em>`).join('');
+ const cols=S.map(x=>{const v=x.v||0;
+  return `<div class="c${x.f?' f':''}${x.cur&&day?' t':''}${dense&&x.yr?' jan':''}" title="${esc(x.key)}: ${fmt(x.v)} mm · ${esc(T.y_norm)} ${fmt(x.nv)} mm${x.st!=null?' · '+esc(T.y_st)+' '+fmt(x.st)+' mm':''}">${dense?'':`<b>${day&&v<1?'':Math.round(v)}</b>`}<i class="${v<0.1?'z':''}" style="height:${v<0.1?'':v/top*100+'%'}"></i>${x.st!=null?`<s style="height:${x.st/top*100}%"></s>`:''}${day&&S.length>14?'':`<u style="bottom:${x.nv/top*100}%"></u>`}${dense&&x.yr?`<span class="yl">${x.yr}</span>`:''}</div>`}).join('');
+ const xs=dense?'':S.map((x,i)=>`<span class="${x.cur?'t':''}">${esc(day&&S.length>14&&i%2&&!x.cur?'':x.lab)}</span>`).join('');
+ const an=(!day&&!dense)?`<div class="an">${S.map(x=>{if(x.cur)return `<span>${T.y_partial}</span>`;const a=x.nv>1?Math.round((x.v/x.nv-1)*100):null;return `<span class="${a>0?'p':'m'}">${a==null?'':(a>0?'+':'')+a+'%'}</span>`}).join('')}</div>`:'';
+ const yrs=(!day&&!dense)?`<div class="xax">${S.map(x=>`<span>${x.yr?esc(x.yr):''}</span>`).join('')}</div>`:'';
+ $('schart').className='ych'+(dense?' dense':'');
+ $('schart').innerHTML=`<div class="plot">${grid}${cols}</div><div class="xax">${xs}</div>${yrs}${an}<div class="leg"><span><i></i>${T.y_model}</span>${day&&S.length>14?'':`<span><u></u>${T.y_norm}</span>`}<span><s></s>${T.y_st}</span></div>`;
+ // cifre
+ const idx=day?S.map(x=>sv.t.indexOf(x.key)):S.flatMap(x=>x.dd);
+ let tot=0,nt=0,wd=0,nwd=0,mxv=-1,mxd='';
+ idx.forEach(i=>{const v=sv.p[i],k=sv.t[i];if(v!=null){tot+=v;if(v>=1)wd++;if(v>mxv){mxv=v;mxd=k}}nt+=sv.doy[k.slice(5)]||0});
+ if(!day){nwd=S.reduce((a,x)=>a+(x.cur?0:sv.monD[+x.key.slice(5,7)-1]),0);const lastM=S[S.length-1];if(lastM&&lastM.cur){const k0=lastM.key;nwd+=sv.monD[+k0.slice(5,7)-1]*lastM.dd.length/new Date(+k0.slice(0,4),+k0.slice(5,7),0).getDate()}}
+ const nyr=P==='y'?+$('nyrs').value:0;
+ const figs=[
+  [fmt(tot)+' mm',nyr?`${T.s_avg} ${fmt(tot/(idx.length/365.25))} mm`:''],
+  [fmt(nt)+' mm',nt>0?`${pct((tot/nt-1)*100)} ${T.s_vs}`:''],
+  [String(wd),!day?`${T.s_nd} ${Math.round(nwd)}`:''],
+  [mxv<0?'—':fmt(mxv)+' mm',mxd?new Date(mxd+'T12:00').toLocaleDateString(LOC,{day:'numeric',month:'short',year:'numeric'}):'']];
+ $('sfigs').innerHTML=figs.map((x,i)=>`<div><small>${T.sf[i]}</small><strong>${esc(x[0])}</strong><small>${esc(x[1])}</small><span class="tag mod">${T.tag_mod}</span></div>`).join('');
+}
+function drawTable(){
+ if(!sv)return;
+ const {t,p,mon,today}=sv,Y={};
+ t.forEach((d,i)=>{const y=d.slice(0,4),m=+d.slice(5,7)-1;(Y[y]=Y[y]||{m:Array(12).fill(null),n:0,tot:0});if(p[i]==null)return;Y[y].m[m]=(Y[y].m[m]||0)+p[i];Y[y].tot+=p[i];if(p[i]>=1)Y[y].n++});
+ const ny=mon.reduce((a,b)=>a+b,0),nd=sv.monD.reduce((a,b)=>a+b,0);
+ const col=(v,n)=>{if(v==null||n<1)return '';const r=Math.log2(Math.max(v,.1)/n),a=Math.min(Math.abs(r),1.5)/1.5*.6;if(Math.abs(r)<.15)return '';return `background:rgba(${r>0?'31,127,196':'168,103,12'},${a.toFixed(2)})`};
+ const cy=today.slice(0,4),cm=+today.slice(5,7)-1;
+ const head=`<thead><tr><th>${T.t_year}</th>${[...Array(12).keys()].map(m=>`<th>${esc(monName(m))}</th>`).join('')}<th>${T.t_tot}</th><th>${T.t_days}</th></tr></thead>`;
+ const rows=Object.keys(Y).sort().reverse().map(y=>{const r=Y[y],part=y===cy;
+  return `<tr><td>${y}</td>${r.m.map((v,m)=>part&&m>cm?'<td></td>':`<td class="${part&&m===cm?'pz':''}" style="${part&&m===cm?'':col(v,mon[m])}" title="${esc(monName(m))} ${y}: ${fmt(v)} mm · ${esc(T.y_norm)} ${fmt(mon[m])} mm">${v==null?'—':Math.round(v)}</td>`).join('')}<td class="tt${part?' pz':''}" style="${part?'':col(r.tot,ny)}">${Math.round(r.tot)}</td><td class="${part?'pz':''}">${r.n}</td></tr>`}).join('');
+ const foot=`<tfoot><tr><td>${T.t_norm}</td>${mon.map(v=>`<td>${Math.round(v)}</td>`).join('')}<td class="tt">${Math.round(ny)}</td><td>${Math.round(nd)}</td></tr></tfoot>`;
+ $('stab').innerHTML=head+'<tbody>'+rows+'</tbody>'+foot;
+}
+function drawTrend(){
+ if(!sv)return;
+ const sel=$('tmon'),mv=sel.value===''?'a':sel.value;
+ sel.innerHTML=`<option value="a">${T.t_all}</option>`+[...Array(12).keys()].map(m=>`<option value="${m}">${esc(new Date(2000,m,1).toLocaleDateString(LOC,{month:'long'}))}</option>`).join('');sel.value=mv;
+ const {t,p,today}=sv,cy=+today.slice(0,4),cm=+today.slice(5,7)-1,Y={};
+ t.forEach((d,i)=>{const y=+d.slice(0,4),m=+d.slice(5,7)-1;if(p[i]==null)return;if(mv!=='a'&&m!==+mv)return;Y[y]=(Y[y]||0)+p[i]});
+ const last=mv==='a'?cy-1:(+mv<cm?cy:cy-1);
+ const ys=[],vs=[];for(let y=1991;y<=last;y++)if(Y[y]!=null){ys.push(y);vs.push(Y[y])}
+ const n=ys.length;if(n<10){$('strend').innerHTML='';$('trtxt').textContent='';return}
+ const mx=ys.reduce((a,b)=>a+b,0)/n,my=vs.reduce((a,b)=>a+b,0)/n;
+ let sxx=0,sxy=0;ys.forEach((x,i)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(vs[i]-my)});
+ const b=sxy/sxx,a=my-b*mx;let sse=0;ys.forEach((x,i)=>sse+=(vs[i]-a-b*x)**2);
+ const se=Math.sqrt(sse/(n-2)/sxx),tt=Math.abs(b/se),crit=n>=32?2.04:n>=22?2.08:2.2;
+ const norm=ys.filter(y=>y<=2020).reduce((s,y,i)=>s+Y[y],0)/ys.filter(y=>y<=2020).length;
+ const top=[20,50,100,150,200,300,500,800,1000,1500,2000,3000].find(v=>v>=Math.max(...vs))||Math.ceil(Math.max(...vs)/1000)*1000;
+ const grid=[0,.5,1].map(q=>`<em style="bottom:${q*100}%"><span>${q?Math.round(top*q)+(q===1?' mm':''):'0'}</span></em>`).join('');
+ const cols=ys.map((y,i)=>`<div class="c" title="${y}: ${fmt(vs[i])} mm"><i style="height:${vs[i]/top*100}%"></i></div>`).join('');
+ const y0=a+b*ys[0],y1=a+b*ys[n-1],H=v=>100-v/top*100,X=i=>(i+.5)/n*100;
+ const svg=`<svg class="tr" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${X(0)}" y1="${H(y0)}" x2="${X(n-1)}" y2="${H(y1)}" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><line x1="0" y1="${H(norm)}" x2="100" y2="${H(norm)}" stroke="var(--ink)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`;
+ const xs=ys.map((y,i)=>`<span>${i%5===0||i===n-1?y:''}</span>`).join('');
+ $('strend').className='ych dense';
+ $('strend').innerHTML=`<div class="plot">${grid}${cols}${svg}</div><div class="xax">${xs}</div><div class="leg"><span><i></i>${T.y_model}</span><span><u></u>${T.y_norm}</span><span><u style="border-color:var(--bad);border-top-style:dashed"></u>${T.tr_line}</span></div>`;
+ const k=Math.max(ys[0],ys[n-1]-9),l10=ys.filter(y=>y>=k),m10=l10.reduce((s,y)=>s+Y[y],0)/l10.length;
+ const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(Math.abs(v)<10?1:0).replace('.',lang==='en'?'.':',');
+ $('trtxt').innerHTML=T.tr(ys[0],ys[n-1],sgn(b*10),pct(b*10/norm*100))+(tt>=crit?T.tr_sig:T.tr_ns)+T.tr_10(k,ys[n-1],pct((m10/norm-1)*100));
+}
+async function sStation(){
+ if(!sv)return;
+ const st=stn,snap=sv;snap.st={};
+ if(!st){$('snote').textContent=T.y_nost;drawStats();return}
+ const C={aemet:'es',bom:'au',smn:'ar'}[st.net],dir=C||'it/'+st.net,id=C?String(st.id):st.lat.toFixed(4)+','+st.lon.toFixed(4);
+ const months=[...new Set(snap.t.slice(-400).map(d=>d.slice(0,7)).filter(k=>k>='2026-12'))];
+ await Promise.all(months.map(async k=>{
+  const u='data/archive/'+dir+'/'+k+'.json';
+  if(!(u in aCache))aCache[u]=fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const a=await aCache[u];if(!a)return;const i=a.ids.indexOf(id);if(i<0)return;
+  for(const [d,row] of Object.entries(a.days))if(row[i]!=null)snap.st[d]=row[i];
+ }));
+ if(snap!==sv||st!==stn)return;
+ const ks=Object.keys(snap.st).sort();
+ $('snote').textContent=ks.length?T.y_stnote.replace('{n}',st.name+' ('+netName(st.net)+', '+st.d.toFixed(1)+' km)')+' '+ks.slice(-7).map(d=>d.slice(5)+': '+fmt(snap.st[d])+' mm').join(' · '):T.y_nost;
+ drawStats();
+}
+document.querySelectorAll('input[name=per]').forEach(e=>e.addEventListener('change',()=>{store.set('per',e.value);drawStats()}));
+$('nyrs').addEventListener('change',()=>{store.set('nyrs',$('nyrs').value);document.querySelector('input[name=per][value=y]').checked=true;store.set('per','y');drawStats()});
+$('tmon').addEventListener('change',drawTrend);
+if(store.get('nyrs'))$('nyrs').value=store.get('nyrs');
+{const pv=store.get('per'),el=pv&&document.querySelector(`input[name=per][value="${pv}"]`);if(el)el.checked=true}
+
 function drawChart(d){
  const t=d.daily.time,p=d.daily.precipitation_sum,today=d.current.time.slice(0,10);
  const mx=Math.max(...p.map(x=>x||0));
@@ -647,7 +874,7 @@ async function stationsFile(key,lat,lon){
  const F=FILES[key];
  if(!F.data){try{F.data=await (await fetch('data/'+key+'.json',{cache:'no-cache'})).json()}catch(e){F.data={stations:[]}}}
  const D0=F.data,lag=D0.updated?(Date.now()-new Date(D0.updated))/36e5:99,max=D0.maxage||3;
- return (D0.stations||[]).map(x=>({name:x.n,net:F.net,lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72,n24:x.n24})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<max,ok24:x.n24>=20&&x.age<max}));
+ return (D0.stations||[]).map(x=>({id:x.id,name:x.n,net:F.net,lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72,n24:x.n24})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<max,ok24:x.n24>=20&&x.age<max}));
 }
 async function stationsIT(lat,lon){
  if(!ST){try{ST=await (await fetch('stazioni-it.json')).json()}catch(e){ST=[]}}
@@ -697,7 +924,7 @@ if(FORMSPREE_ID){
 }
 
 /* ---------- avvio ---------- */
-setLayer('radar');
+setLayer('radar');route();
 let l=null;try{l=JSON.parse(store.get('last'))}catch(e){}
 if(l)pick(l.lat,l.lon,l.name);else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>pick(p.coords.latitude,p.coords.longitude,T.myloc),()=>{});
 }
