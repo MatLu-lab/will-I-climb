@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sep:light-dark(#1f4d3a,#3a4d58);--page:light-dark(#f7f4e6,#0d1418);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#ffffff,#141f25);--rain:#1f7fc4;--rain2:#8cc6ec;--ok:#2e7d55;--warn:#a8670c;--bad:#c2414b}
+:root{color-scheme:light dark;--sep:light-dark(#1f4d3a,#3a4d58);--page:light-dark(#f7f4e6,#0d1418);--contact-bg:light-dark(#eaf0f3,#18252c);--bg:light-dark(#ffffff,#0d1418);--ink:light-dark(#10212b,#e6eef2);--mut:light-dark(#566872,#93a7b1);--line:light-dark(#dde4e8,#22313a);--card:light-dark(#ffffff,#141f25);--rain:#1f7fc4;--rain2:#8cc6ec;--ok:#2e7d55;--warn:#c45c00;--bad:#c2414b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 header .in,main{max-width:1240px;margin:auto}
@@ -234,6 +234,7 @@ body.stats main>.row:not(#stats){display:none}
 .actsel select{min-height:32px;padding:2px 10px;font-size:13px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #tmon{min-height:36px;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(max-width:900px){#actw{order:3;justify-self:start}main{padding-top:8px}main>.row:first-child{padding-top:0}#place{margin:0 0 16px}}
+#verdict .vnote{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#fff;opacity:.8}
 </style>
 </head>
 <body>
@@ -284,7 +285,7 @@ body.stats main>.row:not(#stats){display:none}
 <small id="laynote"></small>
 </div>
 <div id="side">
-<div id="verdict"><b>—</b><span id="why"></span><br><small id="src" style="color:#fff;opacity:.9"></small></div>
+<div id="verdict"><b>—</b><span id="why"></span><br><small id="src" style="color:#fff;opacity:.9"></small><small class="vnote" data-t="v_note"></small></div>
 <label class="actsel" id="actw"><span data-t="activity"></span><select id="act"><option value="calcare" data-t="a_lime"></option><option value="arenaria" data-t="a_sand"></option><option value="trek" data-t="a_trek"></option></select></label>
 <div class="figs" id="figs"></div>
 <section>
@@ -397,7 +398,7 @@ it:{
 <p>Se una stazione con dati completi è entro 15 km, il giudizio usa la sua pioggia misurata al posto del modello; la distanza e la differenza di quota con la falesia restano un limite.</p>
 <p><b>Giudizio "asciutta/bagnata"</b>: regola empirica scritta per questa app, non un metodo validato. Non considera esposizione, vento, colature, vegetazione, quota della parete. Regole usate:</p>`,
  n_radar:'Radar pioggia (precipitazioni in atto), RainViewer. Dettaglio fino a zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Ritardo tipico di alcune ore.',n_satday:'Satellite: NASA GPM IMERG, intensità media giornaliera, via NASA GIBS. Il giorno più recente può essere ancora incompleto.',
- radar_err:'Radar pioggia non disponibile ora.',latest:'ultima disponibile',mappoint:'Punto sulla mappa',near:'vicino a',searching:'Cerco…',noresult:'Nessun risultato.',searchfail:'Ricerca non riuscita.',
+ radar_err:'Radar pioggia non disponibile ora.',latest:'ultima disponibile',mappoint:'Punto sulla mappa',v_note:'(Stime non verificate: dipendono da orientamento e inclinazione della parete, esposizione al vento e altri fattori atmosferici.)',near:'vicino a',searching:'Cerco…',noresult:'Nessun risultato.',searchfail:'Ricerca non riuscita.',
  nogeo:'Posizione non disponibile qui.',geodenied:'Posizione negata o non disponibile.',loading:'carico…',modelalt:'quota modello',localtime:'ora locale',nodata:'Dati non disponibili',
  v_wet:'Probabilmente bagnata',v_dry:'Probabilmente asciutta',v_check:'Da verificare',v_avoid:'Evita: arenaria bagnata',v_mud:'Sentieri fangosi probabili',v_patchy:'Terreno bagnato a tratti',v_good:'Buone condizioni del terreno',
  last_rain:'Ultima pioggia',over14:'oltre 14 giorni fa',now:'in corso o nell\'ultima ora',about:h=>'circa '+h+' h fa',
@@ -434,7 +435,7 @@ es:{
 <p>Si hay una estación con datos completos a menos de 15 km, la valoración usa su lluvia medida en lugar del modelo; la distancia y la diferencia de altitud con la pared siguen siendo un límite.</p>
 <p><b>Valoración "seca/mojada"</b>: regla empírica escrita para esta app, no un método validado. No tiene en cuenta orientación, viento, rezumes, vegetación ni altitud de la pared. Reglas usadas:</p>`,
  n_radar:'Radar de lluvia (precipitación en curso), RainViewer. Detalle hasta zoom 7.',n_sat30:'Satélite: NASA GPM IMERG (30 min), vía NASA GIBS. Retraso típico de algunas horas.',n_satday:'Satélite: NASA GPM IMERG, intensidad media diaria, vía NASA GIBS. El día más reciente puede estar aún incompleto.',
- radar_err:'Radar de lluvia no disponible ahora.',latest:'última disponible',mappoint:'Punto en el mapa',near:'cerca de',searching:'Buscando…',noresult:'Sin resultados.',searchfail:'La búsqueda ha fallado.',
+ radar_err:'Radar de lluvia no disponible ahora.',latest:'última disponible',mappoint:'Punto en el mapa',v_note:'(Estimaciones no verificadas: dependen de la orientación e inclinación de la pared, la exposición al viento y otros factores atmosféricos.)',near:'cerca de',searching:'Buscando…',noresult:'Sin resultados.',searchfail:'La búsqueda ha fallado.',
  nogeo:'Ubicación no disponible aquí.',geodenied:'Ubicación denegada o no disponible.',loading:'cargando…',modelalt:'altitud del modelo',localtime:'hora local',nodata:'Datos no disponibles',
  v_wet:'Probablemente mojada',v_dry:'Probablemente seca',v_check:'Por comprobar',v_avoid:'Evitar: arenisca mojada',v_mud:'Senderos probablemente embarrados',v_patchy:'Terreno mojado por tramos',v_good:'Buen estado del terreno',
  last_rain:'Última lluvia',over14:'hace más de 14 días',now:'en curso o en la última hora',about:h=>'hace unas '+h+' h',
@@ -471,7 +472,7 @@ en:{
 <p>If a station with complete data is within 15 km, the verdict uses its measured rain instead of the model; distance and altitude difference to the crag remain a limit.</p>
 <p><b>"Dry/wet" verdict</b>: a rule of thumb written for this app, not a validated method. It ignores aspect, wind, seepage, vegetation and crag altitude. Rules used:</p>`,
  n_radar:'Rain radar (current precipitation), RainViewer. Detail up to zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Typical delay of a few hours.',n_satday:'Satellite: NASA GPM IMERG, daily mean intensity, via NASA GIBS. The most recent day may still be incomplete.',
- radar_err:'Rain radar not available right now.',latest:'latest available',mappoint:'Point on the map',near:'near',searching:'Searching…',noresult:'No results.',searchfail:'Search failed.',
+ radar_err:'Rain radar not available right now.',latest:'latest available',mappoint:'Point on the map',v_note:'(Unverified estimates: they depend on the aspect and angle of the wall, exposure to wind and other weather factors.)',near:'near',searching:'Searching…',noresult:'No results.',searchfail:'Search failed.',
  nogeo:'Location not available here.',geodenied:'Location denied or unavailable.',loading:'loading…',modelalt:'model altitude',localtime:'local time',nodata:'Data not available',
  v_wet:'Probably wet',v_dry:'Probably dry',v_check:'Check before going',v_avoid:'Avoid: wet sandstone',v_mud:'Muddy trails likely',v_patchy:'Wet ground in places',v_good:'Good ground conditions',
  last_rain:'Last rain',over14:'more than 14 days ago',now:'ongoing or in the last hour',about:h=>'about '+h+' h ago',
