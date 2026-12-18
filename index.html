@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roccia asciutta?</title>
+<title>Will I Climb?</title>
 <meta name="description" content="Pioggia dei giorni precedenti, radar, stima satellitare e previsioni multi-modello per decidere se andare ad arrampicare o fare trekking.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +32,7 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:1px solid var(--line);padding-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
+@media(max-width:600px){#map{height:42vh;min-height:260px}}
 .bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
 .bar label{display:flex;gap:6px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;min-height:40px}
 .bar input[type=range]{flex:1 1 160px;padding:0}
@@ -138,11 +140,12 @@ summary{cursor:pointer;font-weight:600}
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
 <script>
 {
 const D={
 it:{
- title:'Roccia asciutta?',h1:'La roccia sarà asciutta?',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
+ title:'Will I Climb?',h1:'Will I Climb?',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
  layers:'Livelli mappa',l_radar:'Radar pioggia, ultime 2 ore',l_sat30:'Pioggia da satellite, ultima mezz\'ora disponibile',l_satday:'Pioggia da satellite, giorno per giorno',l_none:'Nessuno',time:'Tempo',
  choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
  h_days:'Pioggia giorno per giorno',days_note:'14 giorni passati, oggi (bordo) e 6 giorni di previsione (tratteggio). mm al giorno.',
@@ -165,7 +168,7 @@ it:{
  warn12:mm=>` Attenzione: ${mm} mm previsti nelle prossime 12 h.`,no12:' Nessuna pioggia significativa prevista nelle prossime 12 h.',
  f:['Ultime 24 h','Ultime 48 h','Ultime 72 h','Ultimi 7 gg','Prossime 12 h','Umidità aria','Evaporazione 2 gg','Umidità suolo'],
  src_st:(n,net,d)=>`Pioggia passata: MISURA REALE, stazione ${n} (${net}), a ${d} km. Previsioni e umidità: modello.`,src_mod:'Pioggia passata: SIMULAZIONE da modello (Open-Meteo), nessuna stazione completa entro 15 km.',
- tag_st:d=>'stazione '+d+' km',tag_mod:'modello',
+ tag_st:d=>'stazione '+d+' km',tag_mod:'modello',gh:{touch:'Usa due dita per spostare la mappa',scroll:'Usa Ctrl + rotellina per lo zoom della mappa',scrollMac:'Usa ⌘ + rotellina per lo zoom della mappa'},
  rules:{calcare:'Calcare/granito: "probabilmente asciutta" se nelle ultime 24 h meno di 0,5 mm e (ultima pioggia oltre 24 h fa oppure meno di 5 mm in 72 h). "Bagnata" se nelle ultime 24 h oltre 3 mm o pioggia nelle ultime 6 h. Altrimenti "da verificare".',
   arenaria:'Arenaria/roccia tenera: la roccia bagnata si rompe e si consuma. "Evita" se ha piovuto (oltre 0,2 mm) nelle ultime 48 h, o oltre 10 mm nelle ultime 72 h. "Da verificare" fino a 72 h. È la regola prudente diffusa tra arrampicatori su arenaria; la soglia esatta varia per zona (da controllare con le regole locali).',
   trek:'Trekking: "sentieri fangosi probabili" se oltre 15 mm in 72 h o oltre 5 mm nelle 24 h; "terreno bagnato a tratti" se oltre 3 mm in 72 h; altrimenti "buone condizioni". Sopra una certa quota la pioggia può essere neve: controlla la temperatura.'},
@@ -176,7 +179,7 @@ it:{
  nets:{aemet:'AEMET (Spagna)',mnw:'MeteoNetwork (amatoriale)',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'},dpc:'Protezione civile'
 },
 es:{
- title:'¿Roca seca?',h1:'¿Estará seca la roca?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
+ title:'Will I Climb?',h1:'Will I Climb?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
  layers:'Capas del mapa',l_radar:'Radar de lluvia, últimas 2 horas',l_sat30:'Lluvia por satélite, última media hora disponible',l_satday:'Lluvia por satélite, día a día',l_none:'Ninguna',time:'Tiempo',
  choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
  h_days:'Lluvia día a día',days_note:'14 días pasados, hoy (borde) y 6 días de previsión (rayado). mm por día.',
@@ -199,7 +202,7 @@ es:{
  warn12:mm=>` Atención: ${mm} mm previstos en las próximas 12 h.`,no12:' No se prevé lluvia significativa en las próximas 12 h.',
  f:['Últimas 24 h','Últimas 48 h','Últimas 72 h','Últimos 7 días','Próximas 12 h','Humedad del aire','Evaporación 2 días','Humedad del suelo'],
  src_st:(n,net,d)=>`Lluvia pasada: MEDIDA REAL, estación ${n} (${net}), a ${d} km. Previsiones y humedad: modelo.`,src_mod:'Lluvia pasada: SIMULACIÓN de modelo (Open-Meteo), ninguna estación completa a menos de 15 km.',
- tag_st:d=>'estación '+d+' km',tag_mod:'modelo',
+ tag_st:d=>'estación '+d+' km',tag_mod:'modelo',gh:{touch:'Usa dos dedos para mover el mapa',scroll:'Usa Ctrl + rueda para hacer zoom en el mapa',scrollMac:'Usa ⌘ + rueda para hacer zoom en el mapa'},
  rules:{calcare:'Caliza/granito: "probablemente seca" si en las últimas 24 h ha caído menos de 0,5 mm y (la última lluvia fue hace más de 24 h o menos de 5 mm en 72 h). "Mojada" si en las últimas 24 h más de 3 mm o lluvia en las últimas 6 h. Si no, "por comprobar".',
   arenaria:'Arenisca/roca blanda: la roca mojada se rompe y se desgasta. "Evitar" si ha llovido (más de 0,2 mm) en las últimas 48 h, o más de 10 mm en las últimas 72 h. "Por comprobar" hasta 72 h. Es la regla prudente habitual entre escaladores de arenisca; el umbral exacto varía según la zona (comprobar las normas locales).',
   trek:'Senderismo: "senderos probablemente embarrados" si más de 15 mm en 72 h o más de 5 mm en 24 h; "terreno mojado por tramos" si más de 3 mm en 72 h; si no, "buen estado". Por encima de cierta altitud la lluvia puede ser nieve: revisa la temperatura.'},
@@ -231,6 +234,7 @@ function applyLang(){
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{
  if(b.dataset.lang===lang)return;
  lang=b.dataset.lang;store.set('lang',lang);applyLang();
+ if(map.gestureHandling){map.options.gestureHandlingOptions.text=T.gh;map.gestureHandling.disable();map.gestureHandling.enable()}
  setLayer(document.querySelector('input[name=lay]:checked').value);
  $('hits').textContent='';
  if(cur)pick(cur.lat,cur.lon,cur.name===D.it.mappoint||cur.name===D.es.mappoint?T.mappoint:cur.name===D.it.myloc||cur.name===D.es.myloc?T.myloc:cur.name);
@@ -240,7 +244,7 @@ applyLang();
 const MODELS=['ecmwf_ifs025','icon_seamless','italia_meteo_arpae_icon_2i','meteofrance_seamless','ukmo_seamless','gfs_seamless'];
 
 /* ---------- mappa ---------- */
-const map=L.map('map',{zoomControl:true}).setView(lang==='es'?[41.3,1.0]:[45.9,10.9],7);
+const map=L.map('map',{zoomControl:true,gestureHandling:true,gestureHandlingOptions:{text:T.gh,duration:1200}}).setView(lang==='es'?[41.3,1.0]:[45.9,10.9],7);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenStreetMap'}).addTo(map);
 let marker=null,overlay=null,frames=[],timer=null,rv=null;
 const gibs=(layer,time)=>L.tileLayer(`https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/${time}/GoogleMapsCompatible_Level6/{z}/{y}/{x}.png`,{maxNativeZoom:6,maxZoom:17,opacity:.75,attribution:'NASA GIBS / GPM IMERG'});

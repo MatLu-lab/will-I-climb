@@ -1,4 +1,4 @@
-# Roccia asciutta?
+# Will I Climb?
 
 Pioggia caduta nei giorni precedenti, radar, stima satellitare e previsioni multi-modello per decidere se andare ad arrampicare o fare trekking.
 
