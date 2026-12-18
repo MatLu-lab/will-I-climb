@@ -137,7 +137,7 @@ summary{cursor:pointer;font-weight:600}
 const D={
 it:{
  title:'Roccia asciutta?',h1:'La roccia sarà asciutta?',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
- layers:'Livelli mappa',l_radar:'Radar ultime 2 ore',l_sat30:'Satellite ultima mezz\'ora disponibile',l_satday:'Satellite giornaliero',l_none:'Nessuno',time:'Tempo',
+ layers:'Livelli mappa',l_radar:'Radar pioggia, ultime 2 ore',l_sat30:'Pioggia da satellite, ultima mezz\'ora disponibile',l_satday:'Pioggia da satellite, giorno per giorno',l_none:'Nessuno',time:'Tempo',
  choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Arrampicata su calcare / granito / gneiss',a_sand:'Arrampicata su arenaria / roccia tenera',a_trek:'Trekking / escursionismo',
  h_days:'Pioggia giorno per giorno',days_note:'14 giorni passati, oggi (bordo) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
@@ -151,8 +151,8 @@ it:{
 <p><b>Stazioni (Italia)</b>: MeteoHub dell'Agenzia ItaliaMeteo, licenza CC BY: circa 4.200 pluviometri delle reti regionali di protezione civile/ARPA e della rete amatoriale MeteoNetwork, dati orari.</p>
 <p>Se una stazione con dati completi è entro 15 km, il giudizio usa la sua pioggia misurata al posto del modello; la distanza e la differenza di quota con la falesia restano un limite.</p>
 <p><b>Giudizio "asciutta/bagnata"</b>: regola empirica scritta per questa app, non un metodo validato. Non considera esposizione, vento, colature, vegetazione, quota della parete. Regole usate:</p>`,
- n_radar:'Radar: RainViewer. Dettaglio fino a zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Ritardo tipico di alcune ore.',n_satday:'Satellite: NASA GPM IMERG, intensità media giornaliera, via NASA GIBS. Il giorno più recente può essere ancora incompleto.',
- radar_err:'Radar non disponibile ora.',latest:'ultima disponibile',mappoint:'Punto sulla mappa',searching:'Cerco…',noresult:'Nessun risultato.',searchfail:'Ricerca non riuscita.',
+ n_radar:'Radar pioggia (precipitazioni in atto), RainViewer. Dettaglio fino a zoom 7.',n_sat30:'Satellite: NASA GPM IMERG (30 min), via NASA GIBS. Ritardo tipico di alcune ore.',n_satday:'Satellite: NASA GPM IMERG, intensità media giornaliera, via NASA GIBS. Il giorno più recente può essere ancora incompleto.',
+ radar_err:'Radar pioggia non disponibile ora.',latest:'ultima disponibile',mappoint:'Punto sulla mappa',searching:'Cerco…',noresult:'Nessun risultato.',searchfail:'Ricerca non riuscita.',
  nogeo:'Posizione non disponibile qui.',geodenied:'Posizione negata o non disponibile.',loading:'carico…',modelalt:'quota modello',localtime:'ora locale',nodata:'Dati non disponibili',
  v_wet:'Probabilmente bagnata',v_dry:'Probabilmente asciutta',v_check:'Da verificare',v_avoid:'Evita: arenaria bagnata',v_mud:'Sentieri fangosi probabili',v_patchy:'Terreno bagnato a tratti',v_good:'Buone condizioni del terreno',
  last_rain:'Ultima pioggia',over14:'oltre 14 giorni fa',now:'in corso o nell\'ultima ora',about:h=>'circa '+h+' h fa',
@@ -171,7 +171,7 @@ it:{
 },
 es:{
  title:'¿Roca seca?',h1:'¿Estará seca la roca?',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
- layers:'Capas del mapa',l_radar:'Radar últimas 2 horas',l_sat30:'Satélite última media hora disponible',l_satday:'Satélite diario',l_none:'Ninguna',time:'Tiempo',
+ layers:'Capas del mapa',l_radar:'Radar de lluvia, últimas 2 horas',l_sat30:'Lluvia por satélite, última media hora disponible',l_satday:'Lluvia por satélite, día a día',l_none:'Ninguna',time:'Tiempo',
  choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Escalada en caliza / granito / gneis',a_sand:'Escalada en arenisca / roca blanda',a_trek:'Senderismo / trekking',
  h_days:'Lluvia día a día',days_note:'14 días pasados, hoy (borde) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
@@ -185,8 +185,8 @@ es:{
 <p><b>Estaciones (Italia)</b>: MeteoHub de la Agenzia ItaliaMeteo, licencia CC BY: unos 4.200 pluviómetros de las redes regionales de protección civil/ARPA y de la red aficionada MeteoNetwork, datos horarios.</p>
 <p>Si hay una estación con datos completos a menos de 15 km, la valoración usa su lluvia medida en lugar del modelo; la distancia y la diferencia de altitud con la pared siguen siendo un límite.</p>
 <p><b>Valoración "seca/mojada"</b>: regla empírica escrita para esta app, no un método validado. No tiene en cuenta orientación, viento, rezumes, vegetación ni altitud de la pared. Reglas usadas:</p>`,
- n_radar:'Radar: RainViewer. Detalle hasta zoom 7.',n_sat30:'Satélite: NASA GPM IMERG (30 min), vía NASA GIBS. Retraso típico de algunas horas.',n_satday:'Satélite: NASA GPM IMERG, intensidad media diaria, vía NASA GIBS. El día más reciente puede estar aún incompleto.',
- radar_err:'Radar no disponible ahora.',latest:'última disponible',mappoint:'Punto en el mapa',searching:'Buscando…',noresult:'Sin resultados.',searchfail:'La búsqueda ha fallado.',
+ n_radar:'Radar de lluvia (precipitación en curso), RainViewer. Detalle hasta zoom 7.',n_sat30:'Satélite: NASA GPM IMERG (30 min), vía NASA GIBS. Retraso típico de algunas horas.',n_satday:'Satélite: NASA GPM IMERG, intensidad media diaria, vía NASA GIBS. El día más reciente puede estar aún incompleto.',
+ radar_err:'Radar de lluvia no disponible ahora.',latest:'última disponible',mappoint:'Punto en el mapa',searching:'Buscando…',noresult:'Sin resultados.',searchfail:'La búsqueda ha fallado.',
  nogeo:'Ubicación no disponible aquí.',geodenied:'Ubicación denegada o no disponible.',loading:'cargando…',modelalt:'altitud del modelo',localtime:'hora local',nodata:'Datos no disponibles',
  v_wet:'Probablemente mojada',v_dry:'Probablemente seca',v_check:'Por comprobar',v_avoid:'Evitar: arenisca mojada',v_mud:'Senderos probablemente embarrados',v_patchy:'Terreno mojado por tramos',v_good:'Buen estado del terreno',
  last_rain:'Última lluvia',over14:'hace más de 14 días',now:'en curso o en la última hora',about:h=>'hace unas '+h+' h',
