@@ -3,7 +3,7 @@ estrae la pioggia (gruppi 6RRRt) e scrive data/ar.json.
 Storico in data/ar-hist.json, esito in data/ar-status.json."""
 import json, os, re, sys
 from datetime import datetime, timezone, timedelta
-from common import get, load, save, iso, summarise
+from common import get, load, save, iso, summarise, ar_intervals
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HIST, OUT, STATUS = "data/ar-hist.json", "data/ar.json", "data/ar-status.json"
@@ -59,14 +59,7 @@ try:
     out = []
     for sid, obs in hist.items():
         lat, lon, alt, name = st[sid]
-        acc, taken = [], []
-        # periodi non sovrapposti, preferendo i più brevi
-        cand = sorted(((datetime.strptime(k, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc), d, mm) for k, (d, mm) in obs.items()), key=lambda x: x[1])
-        for end, d, mm in cand:
-            start = end - timedelta(hours=d)
-            if all(end <= s0 or start >= e0 for s0, e0 in taken):
-                taken.append((start, end))
-                acc.append((end, d, mm))
+        acc = ar_intervals(obs)
         s = summarise(acc, now)
         if s:
             out.append({"id": sid, "n": name, "lat": lat, "lon": lon, "alt": alt, **s})

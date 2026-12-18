@@ -78,7 +78,8 @@ try:
                     "r24": s(24), "r48": s(48), "r72": s(72),
                     "since": round(min(wet), 1) if wet else None,
                     "age": round(min(a for a, _ in hrs), 1),
-                    "n72": sum(1 for a, _ in hrs if 0 <= a < 72)})
+                    "n72": sum(1 for a, _ in hrs if 0 <= a < 72),
+                    "n24": sum(1 for a, _ in hrs if 0 <= a < 24)})
     save(OUT, {"updated": status["updated"], "source": "AEMET OpenData", "stations": out})
     status.update(ok=True, rows=len(rows), stations=len(out))
 except Exception as e:

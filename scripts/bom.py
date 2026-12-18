@@ -3,7 +3,7 @@
 e scrive data/au.json. Storico in data/au-hist.json, esito in data/au-status.json."""
 import sys, xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
-from common import get, load, save, iso, parse, summarise
+from common import get, load, save, iso, summarise, au_intervals
 
 STATES = "NVQSWTD"  # NSW/ACT, VIC, QLD, SA, WA, TAS, NT
 URL = "https://reg.bom.gov.au/fwo/ID{}60920.xml"
@@ -50,20 +50,7 @@ save(HIST, hist)
 
 out = []
 for sid, (lat, lon, alt, name) in hist["st"].items():
-    snaps = sorted(hist["snap"].get(sid, {}).items())
-    days = hist["day"].get(sid, {})
-    iv = []
-    for (ta, (sa, va)), (tb, (sb, vb)) in zip(snaps, snaps[1:]):
-        a, b = parse(ta), parse(tb)
-        if sa == sb:
-            inc = vb - va
-        elif sb in days:  # la finestra delle 9 si è chiusa: completa con il totale 24 h
-            inc = max(0.0, days[sb] - va) + vb
-        else:
-            continue
-        if inc < 0:
-            continue
-        iv.append((b, (b - a).total_seconds() / 3600, round(inc, 1)))
+    iv = au_intervals(hist, sid)
     s = summarise(iv, now)
     if s:
         out.append({"id": sid, "n": name, "lat": lat, "lon": lon, "alt": alt, **s})

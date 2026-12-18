@@ -57,3 +57,38 @@ def summarise(intervals, now):
             "age": round(max(0, min(a for a, d, mm in rows)), 1),
             "n24": round(sum(min(d, max(0, 24 - a)) for a, d, mm in rows if a < 24)),
             "n72": round(sum(min(d, max(0, 72 - a)) for a, d, mm in rows if a < 72))}
+
+
+def au_intervals(hist, sid):
+    """Australia: intervalli (fine, ore, mm) ricostruiti dalle istantanee del cumulato 'dalle 9'."""
+    snaps = sorted(hist["snap"].get(sid, {}).items())
+    days = hist["day"].get(sid, {})
+    iv = []
+    for (ta, (sa, va)), (tb, (sb, vb)) in zip(snaps, snaps[1:]):
+        a, b = parse(ta), parse(tb)
+        if sa == sb:
+            inc = vb - va
+        elif sb in days:
+            inc = max(0.0, days[sb] - va) + vb
+        else:
+            continue
+        if inc >= 0:
+            iv.append((b, (b - a).total_seconds() / 3600, round(inc, 1)))
+    return iv
+
+
+def ar_intervals(obs):
+    """Argentina: periodi SYNOP non sovrapposti, preferendo i più brevi."""
+    from datetime import timedelta
+    acc, taken = [], []
+    for end, d, mm in sorted(((parse(k), d, mm) for k, (d, mm) in obs.items()), key=lambda x: x[1]):
+        start = end - timedelta(hours=d)
+        if all(end <= s0 or start >= e0 for s0, e0 in taken):
+            taken.append((start, end))
+            acc.append((end, d, mm))
+    return acc
+
+
+def es_intervals(obs):
+    """Spagna: valori orari, chiave = ora di fine (YYYY-MM-DDTHH)."""
+    return [(parse(k + ":00:00"), 1.0, v) for k, v in obs.items()]
