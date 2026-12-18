@@ -106,7 +106,7 @@ summary{cursor:pointer;font-weight:600}
 
 <section>
 <h2>Stazioni meteo vicine (misure reali)</h2>
-<p class="mut" id="stnote">Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna e Francia: in preparazione.</p>
+<p class="mut" id="stnote">Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, aggiornata ogni ora. Francia: in preparazione.</p>
 <div class="scroll"><table id="stations"></table></div>
 </section>
 
@@ -121,6 +121,7 @@ summary{cursor:pointer;font-weight:600}
 <p><b>Pioggia passata e previsioni</b>: Open-Meteo. I valori dei giorni passati sono uscite di modelli numerici (analisi a breve termine), non misure di pluviometro. Sono affidabili come ordine di grandezza; temporali locali possono essere sottostimati o spostati di qualche km.</p>
 <p><b>Radar</b>: RainViewer, mosaico di radar nazionali, ultime 2 ore a passi di 10 minuti. In montagna i radar hanno coni d'ombra.</p>
 <p><b>Satellite</b>: NASA GPM IMERG via NASA GIBS, stima della pioggia da costellazione di satelliti, risoluzione circa 10 km, ritardo di alcune ore. Il livello giornaliero mostra l'intensità media del giorno.</p>
+<p><b>Stazioni (Spagna)</b>: AEMET OpenData, circa 900 stazioni automatiche, scaricate ogni ora da un processo automatico; AEMET fornisce solo le ultime 24 h, quindi lo storico di 72 h si accumula nei primi giorni di funzionamento.</p>
 <p><b>Stazioni (Italia)</b>: MeteoHub dell'Agenzia ItaliaMeteo, licenza CC BY: circa 4.200 pluviometri delle reti regionali di protezione civile/ARPA e della rete amatoriale MeteoNetwork, dati orari. Se una stazione con dati completi è entro 15 km, il giudizio usa la sua pioggia misurata al posto del modello; la distanza e la differenza di quota con la falesia restano un limite.</p>
 <p><b>Giudizio "asciutta/bagnata"</b>: regola empirica scritta per questa app, non un metodo validato. Non considera esposizione, vento, colature, vegetazione, quota della parete. Regole usate: vedi sotto.</p>
 <p id="rules"></p>
@@ -301,34 +302,44 @@ async function models(lat,lon){
 
 /* ---------- stazioni reali: Italia via MeteoHub ---------- */
 let ST=null;
-const NETS={mnw:'MeteoNetwork (amatoriale)','sir-toscana':'SIR Toscana','open-trentino':'Meteotrentino',arpafvg:'ARPA FVG',simnbo:'ARPAE Emilia-Romagna',simnpr:'ARPAE Emilia-Romagna',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'};
+const NETS={aemet:'AEMET (Spagna)',mnw:'MeteoNetwork (amatoriale)','sir-toscana':'SIR Toscana','open-trentino':'Meteotrentino',arpafvg:'ARPA FVG',simnbo:'ARPAE Emilia-Romagna',simnpr:'ARPAE Emilia-Romagna',agrmet:'Agrometeo',spdsra:'Rete regionale',locali:'Rete locale',urbane:'Rete urbana'};
 const netName=n=>NETS[n]||(n.startsWith('dpcn-')?'Protezione civile '+n.slice(5).replace(/^./,c=>c.toUpperCase()):n);
 const km=(a,b,c,d)=>{const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 const utc=d=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
-async function stations(lat,lon){
- const T=$('stations');
+let ES=null;
+async function stationsES(lat,lon){
+ if(!ES){try{ES=await (await fetch('data/es.json',{cache:'no-cache'})).json()}catch(e){ES={stations:[]}}}
+ const lag=ES.updated?(Date.now()-new Date(ES.updated))/36e5:99;
+ return (ES.stations||[]).map(x=>({name:x.n,net:'aemet',lat:x.lat,lon:x.lon,d:km(lat,lon,x.lat,x.lon),r24:x.r24,r48:x.r48,r72:x.r72,since:x.since==null?96:x.since+lag,age:x.age+lag,n72:x.n72})).filter(x=>x.d<=25).map(x=>({...x,ok:x.n72>=60&&x.age<3}));
+}
+async function stationsIT(lat,lon){
  if(!ST){try{ST=await (await fetch('stazioni-it.json')).json()}catch(e){ST=[]}}
  const near=ST.map(x=>({lat:x[0],lon:x[1],net:x[2],name:x[3],d:km(lat,lon,x[0],x[1])})).filter(x=>x.d<=25).sort((a,b)=>a.d-b.d).slice(0,4);
- if(!near.length){T.innerHTML='<tr><td>Nessuna stazione disponibile entro 25 km (copertura attuale: solo Italia).</td></tr>';return null}
- T.innerHTML='<tr><td>Carico le misure delle stazioni…</td></tr>';
+ if(!near.length)return[];
  const now=new Date(),from=new Date(now-3*864e5);
  const q=`reftime: >=${utc(from)} 00:00,<=${utc(now)} 23:59;product:B13011;timerange:1,0,3600;level:1,0,0,0;license:CCBY_COMPLIANT`;
- const nets=[...new Set(near.map(x=>x.net))];
  const got={};
- await Promise.all(nets.map(async n=>{
+ await Promise.all([...new Set(near.map(x=>x.net))].map(async n=>{
   try{const r=await (await fetch('https://meteohub.agenziaitaliameteo.it/api/observations?'+new URLSearchParams({q,networks:n}))).json();
    for(const s of r.data||[]){const k=s.stat.lat.toFixed(4)+','+s.stat.lon.toFixed(4);const p=(s.prod||[]).find(x=>x.var==='B13011');if(p)got[k]=p.val}}catch(e){}
  }));
- const res=near.map(x=>{
+ return near.map(x=>{
   const v=(got[x.lat.toFixed(4)+','+x.lon.toFixed(4)]||[]).filter(o=>o.rel!==0&&o.val!=null).map(o=>({h:(now-new Date(o.ref+'Z'))/36e5,v:o.val}));
   const sum=h=>v.filter(o=>o.h>=0&&o.h<h).reduce((a,o)=>a+o.v,0);
   const wet=v.filter(o=>o.v>=0.2&&o.h>=0).map(o=>o.h);
   const n72=v.filter(o=>o.h>=0&&o.h<72).length;
   const age=v.length?Math.min(...v.map(o=>o.h)):null;
-  return{...x,ok:n72>=60&&age!=null&&age<3,r24:sum(24),r48:sum(48),r72:sum(72),since:wet.length?Math.floor(Math.min(...wet)):(v.length?96:null),age,n72};
+  return{...x,ok:n72>=60&&age!=null&&age<3,r24:sum(24),r48:sum(48),r72:sum(72),since:wet.length?Math.min(...wet):(v.length?96:null),age,n72};
  });
- T.innerHTML='<thead><tr><th>Stazione</th><th>Distanza</th><th>24 h</th><th>48 h</th><th>72 h</th><th>Ultima misura</th></tr></thead><tbody>'+res.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))}</small></td><td>${r.d.toFixed(1)} km</td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?'nessun dato':r.age<1?'meno di 1 h fa':Math.round(r.age)+' h fa'}${r.n72&&!r.ok?'<br><small>dati incompleti</small>':''}</td></tr>`).join('')+'</tbody>';
- return res.filter(r=>r.ok&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0]||null;
+}
+async function stations(lat,lon){
+ const T=$('stations');
+ T.innerHTML='<tr><td>Cerco stazioni vicine…</td></tr>';
+ const all=(await Promise.all([stationsIT(lat,lon),stationsES(lat,lon)])).flat().sort((a,b)=>a.d-b.d).slice(0,5);
+ if(!all.length){T.innerHTML='<tr><td>Nessuna stazione disponibile entro 25 km. Copertura attuale: Italia e Spagna; Francia in preparazione.</td></tr>';return null}
+ all.forEach(r=>{if(r.since!=null)r.since=Math.floor(r.since)});
+ T.innerHTML='<thead><tr><th>Stazione</th><th>Distanza</th><th>24 h</th><th>48 h</th><th>72 h</th><th>Ultima misura</th></tr></thead><tbody>'+all.map(r=>`<tr><td>${esc(r.name||'—')}<br><small>${esc(netName(r.net))}</small></td><td>${r.d.toFixed(1)} km</td><td>${r.n72?fmt(r.r24):'—'}</td><td>${r.n72?fmt(r.r48):'—'}</td><td>${r.n72?fmt(r.r72):'—'}</td><td>${r.age==null?'nessun dato':r.age<1?'meno di 1 h fa':Math.round(r.age)+' h fa'}${r.n72&&!r.ok?'<br><small>dati incompleti</small>':''}</td></tr>`).join('')+'</tbody>';
+ return all.filter(r=>r.ok&&r.d<=15).sort((a,b)=>(a.net==='mnw')-(b.net==='mnw')||a.d-b.d)[0]||null;
 }
 
 /* ---------- avvio ---------- */
