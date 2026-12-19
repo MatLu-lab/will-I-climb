@@ -29,7 +29,7 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px}
 .row.one{grid-template-columns:minmax(0,1fr);border-bottom:0}
 .row>section{border-top:0;padding-top:0}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:2px solid var(--sep);padding-top:20px;margin-top:20px}
-#side,#mapwrap{display:contents}#place{order:1;margin:0 0 6px}#verdict{order:3}#figs{order:4}#mapwrap>*{order:5}#mapwrap>#place{order:1}#map{margin-top:20px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
+#side,#mapwrap{display:contents}#place{order:1;margin:0 0 6px}#verdict{order:3}#beta{order:3}#figs{order:4}#mapwrap>*{order:5}#mapwrap>#place{order:1}#map{margin-top:20px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
 @media(max-width:600px){#map{height:42vh;min-height:260px}}
@@ -234,6 +234,7 @@ body.stats main>.row:not(#stats){display:none}
 .actsel select{min-height:32px;padding:2px 10px;font-size:13px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #tmon{min-height:36px;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media(max-width:900px){#actw{order:3;justify-self:start}main{padding-top:8px}main>.row:first-child{padding-top:0}#place{margin:0 0 16px}}
+#beta{margin:8px 0 0;padding:8px 12px;border:1px dashed #1f4d3a;border-radius:8px;background:#fff;font-size:14px;line-height:1.4}#beta .lv{font-weight:700}#beta small{display:block;margin-top:4px;font-size:12px;opacity:.8}
 #verdict .vnote{display:block;margin-top:6px;font-size:12px;line-height:1.35;color:#fff;opacity:.8}
 #verdict{position:relative}#verdict b{padding-right:40px}
 .vinfo{position:absolute;top:10px;right:10px;width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;border:2px solid rgba(255,255,255,.85);font:italic 700 17px/1 Georgia,serif;cursor:pointer}
@@ -295,8 +296,9 @@ body.stats main>.row:not(#stats){display:none}
 </div>
 <div id="side">
 <div id="verdict"><button type="button" class="vinfo" popovertarget="vpop" data-ta="i_aria">i</button><b>—</b><span id="why"></span><br><small id="src" style="color:#fff;opacity:.9"></small><small class="vnote" data-t="v_note"></small></div>
+<div id="beta" hidden></div>
 <div id="vpop" popover><button type="button" class="vclose" popovertarget="vpop" popovertargetaction="hide" data-ta="i_close">×</button><div data-t="i_body"></div></div>
-<label class="actsel" id="actw"><span data-t="activity"></span><select id="act"><option value="calcare" data-t="a_lime"></option><option value="arenaria" data-t="a_sand"></option><option value="trek" data-t="a_trek"></option></select></label>
+<label class="actsel" id="actw"><span data-t="activity"></span><select id="act"><option value="calcare" data-t="a_lime"></option><option value="granito" data-t="a_gran"></option><option value="arenaria" data-t="a_sand"></option><option value="trek" data-t="a_trek"></option></select></label>
 <div class="figs" id="figs"></div>
 <section>
 <h2 data-t="h_days"></h2>
@@ -399,7 +401,7 @@ const D={
 it:{
  gen_h:'Informazioni generali sul sito', title:'Will I Climb?',h1:'Will I Climb?',sub:'Il registro della pioggia dei giorni passati, per sapere se puoi scalare oppure no.',qph:'Falesia, paese o città (es. Arco, Finale Ligure)',qaria:'Cerca località',search:'Cerca',myloc:'La mia posizione',tapmap:'Oppure tocca un punto sulla mappa.',
  layers:'Livelli mappa',l_title:'Radar pioggia',lg_radar:'<b>Radar</b>: pioggia rilevata da terra, la più precisa.',lg_sat:'<b>Satellite</b>: stima dallo spazio (NASA IMERG), meno precisa ma copre anche dove non ci sono radar.',l_radar:'Ultime 2 ore',l_sat30:'Ultima mezz\'ora',l_satday:'Giorno per giorno',l_none:'Nessuno',time:'Ora',
- choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Calcare, granito, gneiss',a_sand:'Arenaria, roccia tenera',a_trek:'Trekking',
+ choose:'Scegli una località per vedere la pioggia caduta e prevista.',activity:'Attività',a_lime:'Calcare',a_gran:'Granito, gneiss',b_title:'Parete (fase beta)',b_lv:['asciutta','umida','bagnata'],b_res:n=>'acqua residua stimata '+n+'%',b_by:x=>'asciutta verso '+x,b_not3:'non asciutta entro 3 giorni',b_note:n=>'Stima per una parete media, da tarare: acqua trattenuta dalla roccia (calcare 1 mm, granito 0,5 mm, arenaria 4 mm) che evapora ora per ora con sole, temperatura, umidità e vento. Parete al sole (esposta a '+(n?'sud':'nord')+') più asciutta, parete in ombra più umida. Le colate dalle fessure possono durare giorni dopo piogge forti.',a_sand:'Arenaria, roccia tenera',a_trek:'Trekking',
  h_days:'Pioggia giorno per giorno',days_note:'Dati da modello (Open-Meteo), non da stazione. 14 giorni passati, oggi (evidenziato) e 6 giorni di previsione (tratteggio). mm al giorno.',
  h_models:'Cosa dicono i diversi centri meteo',models_note:'Pioggia prevista (mm) dai modelli dei principali servizi meteorologici, stesso punto.',
  h_st:'Stazioni meteo vicine (misure reali)',st_note:'Italia: pluviometri delle reti regionali e MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), aggiornati ogni ora. Spagna: rete AEMET, ogni ora. Australia: Bureau of Meteorology, ogni ora. Argentina: stazioni sinottiche SMN, ogni 6 ore. Regno Unito: Environment Agency (Inghilterra), ogni 15 min, e SEPA (Scozia), ogni ora. Germania: Deutscher Wetterdienst, ogni 10 min. Altri paesi europei e USA: servizi meteo nazionali (open data), scaricati ogni ora.',
@@ -438,7 +440,7 @@ it:{
 es:{
  gen_h:'Información general sobre la web', title:'Will I Climb?',h1:'Will I Climb?',sub:'El historial de lluvia de los últimos días, para saber si puedes escalar o no.',qph:'Escuela, pueblo o ciudad (p. ej. Siurana, Margalef)',qaria:'Buscar lugar',search:'Buscar',myloc:'Mi ubicación',tapmap:'O toca un punto en el mapa.',
  layers:'Capas del mapa',l_title:'Radar de lluvia',lg_radar:'<b>Radar</b>: lluvia detectada desde tierra, la más precisa.',lg_sat:'<b>Satélite</b>: estimación desde el espacio (NASA IMERG), menos precisa pero cubre también donde no hay radares.',l_radar:'Últimas 2 horas',l_sat30:'Última media hora',l_satday:'Día a día',l_none:'Ninguna',time:'Hora',
- choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Caliza, granito, gneis',a_sand:'Arenisca, roca blanda',a_trek:'Senderismo',
+ choose:'Elige un lugar para ver la lluvia caída y prevista.',activity:'Actividad',a_lime:'Caliza',a_gran:'Granito, gneis',b_title:'Pared (fase beta)',b_lv:['seca','húmeda','mojada'],b_res:n=>'agua residual estimada '+n+' %',b_by:x=>'seca hacia el '+x,b_not3:'no se seca en 3 días',b_note:n=>'Estimación para una pared media, por calibrar: agua retenida por la roca (caliza 1 mm, granito 0,5 mm, arenisca 4 mm) que se evapora hora a hora según sol, temperatura, humedad y viento. Una pared al sol (orientada al '+(n?'sur':'norte')+') se seca antes; una a la sombra, más tarde. Los rezumes de las fisuras pueden durar días tras lluvias fuertes.',a_sand:'Arenisca, roca blanda',a_trek:'Senderismo',
  h_days:'Lluvia día a día',days_note:'Datos de modelo (Open-Meteo), no de estación. 14 días pasados, hoy (resaltado) y 6 días de previsión (rayado). mm por día.',
  h_models:'Qué dicen los distintos centros meteorológicos',models_note:'Lluvia prevista (mm) por los modelos de los principales servicios meteorológicos, mismo punto.',
  h_st:'Estaciones meteorológicas cercanas (medidas reales)',st_note:'Italia: pluviómetros de las redes regionales y MeteoNetwork vía MeteoHub (Agenzia ItaliaMeteo), actualizados cada hora. España: red de AEMET, cada hora. Australia: Bureau of Meteorology, cada hora. Argentina: estaciones sinópticas del SMN, cada 6 horas. Reino Unido: Environment Agency (Inglaterra), cada 15 min, y SEPA (Escocia), cada hora. Alemania: Deutscher Wetterdienst, cada 10 min. Otros países europeos y EE. UU.: servicios meteorológicos nacionales (datos abiertos), descargados cada hora.',
@@ -477,7 +479,7 @@ es:{
 en:{
  gen_h:'General information about the site', title:'Will I Climb?',h1:'Will I Climb?',sub:'A log of the rain over the past days, to know whether you can climb or not.',qph:'Crag, town or city (e.g. Blue Mountains, Arapiles)',qaria:'Search place',search:'Search',myloc:'My location',tapmap:'Or tap a point on the map.',
  layers:'Map layers',l_title:'Rain radar',lg_radar:'<b>Radar</b>: rain detected from the ground, the most accurate.',lg_sat:'<b>Satellite</b>: estimate from space (NASA IMERG), less accurate but also covers areas without radar.',l_radar:'Last 2 hours',l_sat30:'Latest half hour',l_satday:'Day by day',l_none:'None',time:'Time',
- choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Limestone, granite, gneiss',a_sand:'Sandstone, soft rock',a_trek:'Hiking',
+ choose:'Choose a place to see past and forecast rain.',activity:'Activity',a_lime:'Limestone',a_gran:'Granite, gneiss',b_title:'Wall (beta)',b_lv:['dry','damp','wet'],b_res:n=>'estimated water left '+n+'%',b_by:x=>'dry by '+x,b_not3:'not dry within 3 days',b_note:n=>'Estimate for an average wall, still to be calibrated: water held by the rock (limestone 1 mm, granite 0.5 mm, sandstone 4 mm) evaporating hour by hour with sun, temperature, humidity and wind. A sunny wall ('+(n?'south':'north')+'-facing) dries sooner, a shady one later. Seepage from cracks can last for days after heavy rain.',a_sand:'Sandstone, soft rock',a_trek:'Hiking',
  h_days:'Rain day by day',days_note:'Model data (Open-Meteo), not from a station. Past 14 days, today (highlighted) and 6 forecast days (hatched). mm per day.',
  h_models:'What the weather centres say',models_note:'Forecast rain (mm) from the models of the main weather services, same point.',
  h_st:'Nearby weather stations (real measurements)',st_note:'Italy: regional rain gauges and MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), hourly. Spain: AEMET network, hourly. Australia: Bureau of Meteorology, hourly. Argentina: SMN synoptic stations, every 6 hours. United Kingdom: Environment Agency (England), every 15 min, and SEPA (Scotland), hourly. Germany: Deutscher Wetterdienst, every 10 min. Other European countries and the USA: national weather services (open data), downloaded hourly.',
@@ -516,7 +518,7 @@ en:{
 fr:{
  gen_h:'Informations générales sur le site', title:'Will I Climb?',h1:'Will I Climb?',sub:'L\'historique des pluies des derniers jours, pour savoir si le rocher est sec et si vous pouvez grimper.',qph:'Falaise, village ou ville (ex. Céüse, Fontainebleau)',qaria:'Rechercher un lieu',search:'Rechercher',myloc:'Ma position',tapmap:'Ou touchez un point sur la carte.',
  layers:'Couches de la carte',l_title:'Radar de pluie',lg_radar:'<b>Radar</b> : pluie détectée depuis le sol, la plus précise.',lg_sat:'<b>Satellite</b> : estimation depuis l\'espace (NASA IMERG), moins précise mais couvre aussi les zones sans radar.',l_radar:'2 dernières heures',l_sat30:'Dernière demi-heure',l_satday:'Jour par jour',l_none:'Aucune',time:'Heure',
- choose:'Choisissez un lieu pour voir les pluies passées et prévues.',activity:'Activité',a_lime:'Calcaire, granite, gneiss',a_sand:'Grès, rocher tendre',a_trek:'Randonnée',
+ choose:'Choisissez un lieu pour voir les pluies passées et prévues.',activity:'Activité',a_lime:'Calcaire',a_gran:'Granite, gneiss',b_title:'Paroi (bêta)',b_lv:['sèche','humide','mouillée'],b_res:n=>'eau résiduelle estimée '+n+' %',b_by:x=>'sèche vers '+x,b_not3:'pas sèche avant 3 jours',b_note:n=>'Estimation pour une paroi moyenne, encore à caler : eau retenue par le rocher (calcaire 1 mm, granite 0,5 mm, grès 4 mm) qui s’évapore heure par heure selon le soleil, la température, l’humidité et le vent. Une paroi au soleil (exposée '+(n?'sud':'nord')+') sèche plus vite, une paroi à l’ombre plus lentement. Les suintements des fissures peuvent durer des jours après de fortes pluies.',a_sand:'Grès, rocher tendre',a_trek:'Randonnée',
  h_days:'Pluie jour par jour',days_note:'Données de modèle (Open-Meteo), pas de station. 14 jours passés, aujourd\'hui (en surbrillance) et 6 jours de prévision (hachurés). mm par jour.',
  h_models:'Ce que prévoient les modèles météo',models_note:'Pluie prévue (mm) par les modèles des principaux services météo, même point.',
  h_st:'Stations météo proches (mesures réelles)',st_note:'Italie : pluviomètres régionaux et MeteoNetwork via MeteoHub (Agenzia ItaliaMeteo), horaires. Espagne : réseau AEMET, horaire. Australie : Bureau of Meteorology, horaire. Argentine : stations synoptiques du SMN, toutes les 6 heures. Royaume-Uni : Environment Agency (Angleterre), toutes les 15 min, et SEPA (Écosse), horaire. Allemagne : Deutscher Wetterdienst, toutes les 10 min. Autres pays européens et USA : services météo nationaux (open data), téléchargés toutes les heures.',
@@ -555,7 +557,7 @@ fr:{
 de:{
  gen_h:'Allgemeine Informationen zur Seite', title:'Will I Climb?',h1:'Will I Climb?',sub:'Die Niederschläge der letzten Tage, damit du weißt, ob der Fels trocken ist und du klettern kannst.',qph:'Klettergebiet, Ort oder Stadt (z. B. Frankenjura, Elbsandstein)',qaria:'Ort suchen',search:'Suchen',myloc:'Mein Standort',tapmap:'Oder tippe auf einen Punkt der Karte.',
  layers:'Kartenebenen',l_title:'Niederschlagsradar',lg_radar:'<b>Radar</b>: vom Boden gemessener Niederschlag, am genauesten.',lg_sat:'<b>Satellit</b>: Schätzung aus dem All (NASA IMERG), ungenauer, deckt aber auch Gebiete ohne Radar ab.',l_radar:'Letzte 2 Stunden',l_sat30:'Letzte halbe Stunde',l_satday:'Tag für Tag',l_none:'Keine',time:'Uhrzeit',
- choose:'Wähle einen Ort, um vergangene und erwartete Niederschläge zu sehen.',activity:'Aktivität',a_lime:'Kalk, Granit, Gneis',a_sand:'Sandstein, weiches Gestein',a_trek:'Wandern',
+ choose:'Wähle einen Ort, um vergangene und erwartete Niederschläge zu sehen.',activity:'Aktivität',a_lime:'Kalk',a_gran:'Granit, Gneis',b_title:'Wand (Beta)',b_lv:['trocken','feucht','nass'],b_res:n=>'geschätztes Restwasser '+n+' %',b_by:x=>'trocken gegen '+x,b_not3:'nicht trocken innerhalb von 3 Tagen',b_note:n=>'Schätzung für eine durchschnittliche Wand, noch zu kalibrieren: vom Fels gehaltenes Wasser (Kalk 1 mm, Granit 0,5 mm, Sandstein 4 mm), das stündlich je nach Sonne, Temperatur, Luftfeuchte und Wind verdunstet. Eine sonnige Wand ('+(n?'Süd':'Nord')+'seite) trocknet schneller, eine schattige langsamer. Sickerwasser aus Rissen kann nach starkem Regen tagelang bleiben.',a_sand:'Sandstein, weiches Gestein',a_trek:'Wandern',
  h_days:'Niederschlag Tag für Tag',days_note:'Modelldaten (Open-Meteo), keine Stationsmessung. 14 vergangene Tage, heute (hervorgehoben) und 6 Vorhersagetage (schraffiert). mm pro Tag.',
  h_models:'Was die Wettermodelle vorhersagen',models_note:'Vorhergesagter Niederschlag (mm) der Modelle der wichtigsten Wetterdienste, gleicher Punkt.',
  h_st:'Wetterstationen in der Nähe (echte Messungen)',st_note:'Italien: regionale Niederschlagsmesser und MeteoNetwork über MeteoHub (Agenzia ItaliaMeteo), stündlich. Spanien: AEMET-Messnetz, stündlich. Australien: Bureau of Meteorology, stündlich. Argentinien: synoptische Stationen des SMN, alle 6 Stunden. Vereinigtes Königreich: Environment Agency (England), alle 15 min, und SEPA (Schottland), stündlich. Deutschland: Deutscher Wetterdienst, alle 10 min. Weitere europäische Länder und USA: nationale Wetterdienste (Open Data), stündlich abgerufen.',
@@ -738,7 +740,7 @@ async function pick(lat,lon,name){
  try{
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
    '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m'+
-   '&hourly=precipitation,relative_humidity_2m,soil_moisture_0_to_1cm'+
+   '&hourly=precipitation,relative_humidity_2m,soil_moisture_0_to_1cm,et0_fao_evapotranspiration'+
    '&daily=precipitation_sum,precipitation_hours,precipitation_probability_max,et0_fao_evapotranspiration,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code'+
    '&past_days=14&forecast_days=7&timezone=auto';
   const d=await (await fetch(u)).json();
@@ -772,7 +774,7 @@ function judge(d){
  else if(stn){const m24=s.r24;for(const k of['r48','r72','r7'])s[k]=stn.r24+Math.max(0,s[k]-m24);s.r24=stn.r24;s.since=stn.since<24?stn.since:(s.since!=null&&s.since<24?24:s.since)}
  const since=s.since==null?999:s.since;
  let v,c;
- if(a==='calcare'){
+ if(a==='calcare'||a==='granito'){
   if(s.r24>3||since<6){v=T.v_wet;c='var(--bad)'}
   else if(s.r24<0.5&&(since>=24||s.r72<5)){v=T.v_dry;c='var(--ok)'}
   else{v=T.v_check;c='var(--warn)'}
@@ -792,8 +794,30 @@ function judge(d){
  const vals=[fmt(s.r24)+' mm',fmt(s.r48)+' mm',fmt(s.r72)+' mm',fmt(s.r7)+' mm',fmt(s.n12)+' mm',s.rh+' %',fmt(s.et2)+' mm',s.sm==null?'—':Math.round(s.sm*100)+' %'];
  $('figs').innerHTML=vals.map((x,i)=>`<div><small>${T.f[i]}</small><strong>${esc(x)}</strong>${(stn&&(i===0||(i<3&&!stn.partial)))?`<span class="tag st">${T.tag_st(stn.d.toFixed(0))}</span>`:`<span class="tag mod">${T.tag_mod}</span>`}</div>`).join('');
  $('figs').insertAdjacentHTML('beforeend',windSun(d));
- $('rules').textContent=T.rules[a];
+ $('rules').textContent=T.rules[a==='granito'?'calcare':a];
+ wallBox(d,a);
  $('src').textContent=stn?(stn.partial?T.src_st24:T.src_st)(stn.name,netName(stn.net),stn.d.toFixed(1)):T.src_mod;
+}
+
+// Indice "Parete (fase beta)": serbatoio d'acqua della roccia, riempito dalla pioggia oraria e svuotato dall'ET0 oraria.
+// Capacità [mm], soglia di rallentamento [mm], fattore di evaporazione sotto la soglia: stime da tarare.
+const WALL={calcare:[1,.5,1],granito:[.5,.25,1],arenaria:[4,2,.35]};
+function wallBox(d,a){
+ const box=$('beta'),R=WALL[a],e=d.hourly.et0_fao_evapotranspiration;
+ if(!R||!e){box.hidden=true;return}
+ const [C,h,slow]=R,t=d.hourly.time,p=d.hourly.precipitation.map(x=>x||0);
+ const now=d.current.time.slice(0,13);let k=t.findIndex(x=>x.slice(0,13)===now);if(k<0)k=t.length-1;
+ const scale=(i0,i1,target)=>{i0=Math.max(0,i0);let m=0;for(let i=i0;i<=i1;i++)m+=p[i];
+  if(m>0.05){const f=target/m;for(let i=i0;i<=i1;i++)p[i]*=f}else if(target>0){for(let i=i0;i<=i1;i++)p[i]=target/(i1-i0+1)}};
+ if(stn){scale(k-23,k,stn.r24);if(!stn.partial)scale(k-71,k-24,Math.max(0,stn.r72-stn.r24))}
+ let W=0,wk=0,dry=null;
+ for(let j=Math.max(0,k-168);j<=Math.min(t.length-1,k+72);j++){
+  W=Math.min(C,W+p[j]);W=Math.max(0,W-(W>h?1:slow)*(e[j]||0));
+  if(j===k)wk=W;else if(j>k&&dry==null&&W/C<.15)dry=j}
+ const f=wk/C,i=f<.15?0:f<.6?1:2,col=['var(--ok)','var(--warn)','var(--bad)'][i];
+ const when=i===0?'':' · '+(dry!=null?T.b_by(new Date(t[dry].slice(0,10)+'T12:00').toLocaleDateString(LOC,{weekday:'short'})+' '+t[dry].slice(11,16)):T.b_not3);
+ box.innerHTML=`<b>${T.b_title}</b>: <span class="lv" style="color:${col}">${T.b_lv[i]}</span> · ${T.b_res(Math.round(f*100))}${when}<small>${T.b_note(d.latitude>=0)}</small>`;
+ box.hidden=false;
 }
 
 function windSun(d){
