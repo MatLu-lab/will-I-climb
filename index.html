@@ -206,7 +206,7 @@ main{padding-top:8px}
 @media(max-width:600px){.ych .c b{font-size:9px}.ych .xax span,.ych .an span{font-size:9px}}
 .sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 16px;border-radius:10px;background:var(--sband);color:#fff;font-weight:700;text-decoration:none;min-height:44px}
 .sbtn:hover{filter:brightness(1.15)}
-body.stats main>.row:not(#stats){display:none}body.how main>.row:not(#how){display:none}#how[hidden]{display:none}main>.row:has(.sec){align-items:start}.sec{background:none;padding:0;margin:0;border-radius:0}.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.sec>summary::-webkit-details-marker{display:none}.sec>summary h2{margin:0}.sec>summary::after{content:"▾";font-size:20px;color:var(--sep);transition:transform .2s}.sec[open]>summary::after{transform:rotate(180deg)}.sec[open]>summary{margin-bottom:8px}#how h3{margin:22px 0 6px;color:var(--sep);font-size:18px}#how h2{margin-top:10px}.hback{font-weight:600;color:var(--sep)}
+body.stats main>.row:not(#stats){display:none}body.how main>.row:not(#how){display:none}#how[hidden]{display:none}main>.row:has(.sec){align-items:start}.sec{background:none;padding:0;margin:0;border-radius:0}.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}.sec>summary::-webkit-details-marker{display:none}.sec>summary h2{margin:0}.sec>summary::after{content:"▾";font-size:20px;color:var(--sep);transition:transform .2s}.sec[open]>summary::after{transform:rotate(180deg)}.sec[open]>summary{margin-bottom:8px}#how .hsec{margin-top:22px}#how .hsec h3{margin:0}#how h3{margin:22px 0 6px;color:var(--sep);font-size:18px}#how h2{margin-top:10px}.hback{font-weight:600;color:var(--sep)}
 #menu{position:relative;margin:0;padding:0;background:none;border-radius:0}#menu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px}#menu>summary::-webkit-details-marker{display:none}#menu>summary::after{content:"▾";font-size:.85em}#menu nav{position:absolute;right:0;top:calc(100% + 4px);z-index:1200;background:#fff;border:1px solid #c9d2d8;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.15);padding:6px 0;min-width:210px;display:flex;flex-direction:column}#menu nav a{padding:9px 14px;color:#14202a;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}#menu nav a:hover{background:#f2f4f6}#menu nav a[hidden]{display:none}
 #vmore{margin:6px 0 0;padding-left:18px;font-size:14px}#vmore li{margin:3px 0}#vmore li:first-child{font-weight:600}
 #stats[hidden]{display:none}
@@ -374,9 +374,9 @@ body.stats main>.row:not(#stats){display:none}body.how main>.row:not(#how){displ
 <h2 data-t="how_h"></h2>
 <h3 data-t="m_h"></h3><p id="mnote"></p><p data-t="b_rules"></p>
 <h3 data-t="cf_h"></h3><div data-t="b_confx"></div>
-<h3 data-t="trust"></h3><div data-t="trust_body"></div>
+<details class="sec hsec"><summary><h3 data-t="trust"></h3></summary><div data-t="trust_body"></div></details>
 <h3 data-t="r_h"></h3><p data-t="r_intro"></p><ul id="rules"></ul>
-<h3 data-t="cov_h"></h3><div class="covb" data-t="cov_body"></div>
+<details class="sec hsec"><summary><h3 data-t="cov_h"></h3></summary><div class="covb" data-t="cov_body"></div></details>
 <h3 data-t="h_src"></h3>
 <ul>
 <li><a href="https://radar.protezionecivile.it/" target="_blank" rel="noopener" data-t="lk_dpc"></a><span data-t="lk_dpc_d"></span></li>
