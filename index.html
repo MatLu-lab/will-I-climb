@@ -865,7 +865,7 @@ async function pick(lat,lon,name,town,keepQ){
   if(my!==seq)return;
   if(d.error)throw new Error(d.reason);
   last=d;stn=null;
-  $('place').innerHTML=PIN+`<b>${esc(name)}</b>${nearH(cur)} · ${elevQ!=null?T.userAlt:T.modelalt} ${esc(Math.round(d.elevation))} m · ${T.localtime} ${esc(d.current.time.slice(11))}`+(()=>{const i=d.daily.time.indexOf(d.current.time.slice(0,10));return i<0||!d.daily.sunrise?'':` · ${T.sunr} ${esc(d.daily.sunrise[i].slice(11))} · ${T.suns} ${esc(d.daily.sunset[i].slice(11))}`})();
+  $('place').innerHTML=PIN+`<b>${esc(name)}</b>${nearH(cur)} · ${T.localtime} ${esc(d.current.time.slice(11))}`+(()=>{const i=d.daily.time.indexOf(d.current.time.slice(0,10));return i<0||!d.daily.sunrise?'':` · ${T.sunr} ${esc(d.daily.sunrise[i].slice(11))} · ${T.suns} ${esc(d.daily.sunset[i].slice(11))}`})()+` · ${elevQ!=null?T.userAlt:T.modelalt} ${esc(Math.round(d.elevation))} m`;
   d._k=lat.toFixed(2)+','+lon.toFixed(2);judge(d);drawChart(d);stats();
  }catch(err){$('place').innerHTML=`<span class="err">${T.nodata}: ${esc(err.message)}</span>`}
  models(lat,lon);
