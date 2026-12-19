@@ -163,7 +163,7 @@ footer{background:var(--foot);color:#fff}
 footer b{color:#fff}
 main{padding-top:8px}
 @media(max-width:600px){header.brand .in{grid-template-columns:1fr auto 1fr;column-gap:6px}.logo{width:53px;height:46px}header.brand h1{font-size:27px;--o:1.6px}.tline,.sub{grid-column:1/-1}.sub{font-size:13px}header.brand .logo,header.brand .tools{grid-row:1}header.brand .tools{flex-direction:column;align-items:flex-start;gap:4px}header.brand #menu>summary,header.brand #lang{min-height:24px;padding:1px 7px;font-size:11px;border-radius:6px}header.brand h1{font-size:30px}header.brand .tools{width:auto;flex-wrap:nowrap}}
-#place{margin:8px 0 0;font-size:16px;line-height:1.4}#place b{font-size:20px;color:var(--ink)}
+#place{margin:8px 0 0;font-size:17px;line-height:1.4}#place b{font-size:24px;color:var(--ink)}#place .pin{width:20px;height:26px;vertical-align:-3px;margin-right:6px;overflow:visible}#place .pin path{fill:var(--title);stroke:var(--ol);stroke-width:2.2;stroke-linejoin:round}#place .pin circle{fill:var(--ol)}
 .tsvg{display:block;height:clamp(40px,6vw,68px);width:auto;margin:auto;overflow:visible}
 .t-sh,.t-ol{fill:var(--ol);stroke:var(--ol);stroke-width:56;stroke-linejoin:round}
 .t-fi{fill:var(--title)}
@@ -854,7 +854,7 @@ async function pick(lat,lon,name,town,keepQ){
  if(marker)marker.remove();
  marker=L.circleMarker([lat,lon],{radius:9,color:'#fff',weight:3,fillColor:'#1f7fc4',fillOpacity:1}).addTo(map);
  if(map.getZoom()<9)map.setView([lat,lon],9);
- $('place').innerHTML=`<b>${esc(name)}</b>${nearH(cur)} · ${lat.toFixed(3)}, ${lon.toFixed(3)} · ${T.loading}`;
+ $('place').innerHTML=PIN+`<b>${esc(name)}</b>${nearH(cur)} · ${lat.toFixed(3)}, ${lon.toFixed(3)} · ${T.loading}`;
  try{
   const u='https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+
    '&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m'+
@@ -865,7 +865,7 @@ async function pick(lat,lon,name,town,keepQ){
   if(my!==seq)return;
   if(d.error)throw new Error(d.reason);
   last=d;stn=null;
-  $('place').innerHTML=`<b>${esc(name)}</b>${nearH(cur)} · ${elevQ!=null?T.userAlt:T.modelalt} ${esc(Math.round(d.elevation))} m · ${T.localtime} ${esc(d.current.time.slice(11))}`+(()=>{const i=d.daily.time.indexOf(d.current.time.slice(0,10));return i<0||!d.daily.sunrise?'':` · ${T.sunr} ${esc(d.daily.sunrise[i].slice(11))} · ${T.suns} ${esc(d.daily.sunset[i].slice(11))}`})();
+  $('place').innerHTML=PIN+`<b>${esc(name)}</b>${nearH(cur)} · ${elevQ!=null?T.userAlt:T.modelalt} ${esc(Math.round(d.elevation))} m · ${T.localtime} ${esc(d.current.time.slice(11))}`+(()=>{const i=d.daily.time.indexOf(d.current.time.slice(0,10));return i<0||!d.daily.sunrise?'':` · ${T.sunr} ${esc(d.daily.sunrise[i].slice(11))} · ${T.suns} ${esc(d.daily.sunset[i].slice(11))}`})();
   d._k=lat.toFixed(2)+','+lon.toFixed(2);judge(d);drawChart(d);stats();
  }catch(err){$('place').innerHTML=`<span class="err">${T.nodata}: ${esc(err.message)}</span>`}
  models(lat,lon);
@@ -1044,6 +1044,7 @@ function windSun(d){
 const rCache={};
 const isGeneric=n=>Object.values(D).some(x=>x.myloc===n||x.mappoint===n);
 const nearT=n=>' · '+(n.d!=null&&n.d>5?esc(n.town)+' &gt; '+Math.round(n.d)+' km':T.near+' '+esc(n.town))+(n.area?' ('+esc(n.area)+')':'');
+const PIN='<svg class="pin" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1.5C5.3 1.5 1.5 5.2 1.5 9.8c0 6.2 8.5 14.7 8.5 14.7s8.5-8.5 8.5-14.7C18.5 5.2 14.7 1.5 10 1.5z"/><circle cx="10" cy="9.6" r="3.2"/></svg>';
 const nearH=c=>`<span class="near">${c&&c.near?nearT(c.near):''}</span>`;
 async function reverse(c){
  if(!isGeneric(c.name))return;
