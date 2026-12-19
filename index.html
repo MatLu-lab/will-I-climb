@@ -231,11 +231,11 @@ body.stats main>.row:not(#stats){display:none}
 #trtxt b{font-weight:700}
 .hlink{display:block;color:inherit;text-decoration:none}
 .actsel[hidden]{display:none}
-#actw{min-width:0;max-width:100%}#aspw{margin:0 0 10px;max-width:100%;min-width:0}#aspw .asph{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
+#actw{min-width:0;max-width:100%}#aspw{margin:0 0 10px;max-width:100%;min-width:0}.pickh{display:block;font-size:17px;font-weight:700;color:#1f4d3a;margin:0 0 6px;padding-left:8px;border-left:4px solid #ffd23f;line-height:1.2}
 .aspsc{display:flex;gap:6px;overflow-x:auto;max-width:calc(100vw - 32px);scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding:2px 0 6px;scrollbar-width:thin}
 .aspsc button{flex:0 0 auto;min-height:36px;padding:4px 10px 4px 8px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center;scroll-snap-align:start}
 .aspsc button[aria-checked=true]{background:#1f4d3a;color:#fff;border-color:#1f4d3a}.aspsc svg{width:20px;height:20px;flex:0 0 auto}
-#actpick{position:relative}#actbtn{min-height:32px;padding:2px 12px;font-size:13px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#actbtn:after{content:" ▾"}
+#actpick{position:relative;margin:12px 0 0}#actbtn{min-height:38px;padding:4px 14px;font-size:15px;font-weight:600;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}#actbtn:after{content:" ▾"}
 #actlist{position:absolute;top:100%;left:0;z-index:1200;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:6px;max-height:65vh;overflow:auto;min-width:250px}
 #actlist .ag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--rain);padding:8px 10px 2px}#actlist .ag:first-child{padding-top:2px}
 #actlist .ao{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font-size:13px;font-weight:500;min-height:34px;padding:4px 10px;border-radius:8px}#actlist .ao[aria-selected=true]{background:#1f4d3a;color:#fff}#actlist hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
@@ -306,11 +306,11 @@ body.stats main>.row:not(#stats){display:none}
 <small id="laynote"></small>
 </div>
 <div id="side">
-<div id="aspw" hidden><span class="asph" data-t="aspect"></span><div id="asp" class="aspsc" role="radiogroup"></div></div>
+<div id="aspw" hidden><span class="pickh" data-t="aspect"></span><div id="asp" class="aspsc" role="radiogroup"></div></div>
 <div id="verdict"><button type="button" class="vinfo" popovertarget="vpop" data-ta="i_aria">i</button><b>—</b><span id="why"></span><small id="vconf" hidden></small><small id="vrain" hidden></small><details class="vdet"><summary data-t="b_more"></summary><p id="vmore"></p><small id="src" style="color:#fff;opacity:.9"></small><small class="vnote" data-t="v_note"></small><a href="#modello" id="mlink" data-t="m_link" hidden></a></details></div>
 
 <div id="vpop" popover><button type="button" class="vclose" popovertarget="vpop" popovertargetaction="hide" data-ta="i_close">×</button><div data-t="i_body"></div></div>
-<div id="actw"><div class="actsel" id="actpick"><span data-t="activity"></span><button type="button" id="actbtn" aria-haspopup="listbox" aria-expanded="false"></button><div id="actlist" role="listbox" hidden></div><select id="act" hidden><optgroup data-tl="g_a"><option value="calcare" data-t="a_lime"></option><option value="granito" data-t="a_gran"></option><option value="quarzite" data-t="a_qtz"></option><option value="basalto" data-t="a_bas"></option></optgroup><optgroup data-tl="g_b"><option value="calcarenite" data-t="a_calc"></option><option value="conglom" data-t="a_cong"></option></optgroup><optgroup data-tl="g_c"><option value="arenaria" data-t="a_sand"></option><option value="tufo" data-t="a_tuff"></option></optgroup><option value="trek" data-t="a_trek"></option></select></div></div>
+<div id="actw"><div id="actpick"><span class="pickh" data-t="activity"></span><button type="button" id="actbtn" aria-haspopup="listbox" aria-expanded="false"></button><div id="actlist" role="listbox" hidden></div><select id="act" hidden><optgroup data-tl="g_a"><option value="calcare" data-t="a_lime"></option><option value="granito" data-t="a_gran"></option><option value="quarzite" data-t="a_qtz"></option><option value="basalto" data-t="a_bas"></option></optgroup><optgroup data-tl="g_b"><option value="calcarenite" data-t="a_calc"></option><option value="conglom" data-t="a_cong"></option></optgroup><optgroup data-tl="g_c"><option value="arenaria" data-t="a_sand"></option><option value="tufo" data-t="a_tuff"></option></optgroup><option value="trek" data-t="a_trek"></option></select></div></div>
 <div class="figs" id="figs"></div>
 <section>
 <h2 data-t="h_days"></h2>
@@ -815,7 +815,7 @@ function judge(d){
  }
  let why=`${T.last_rain} ${since>=999?T.over14:since===0?T.now:T.about(since)}.`+(s.n12>=1?T.warn12(fmt(s.n12)):T.no12);
  const W=wallModel(d,a),vOld=v;let conf=null,wet5=false;
- if(W){const g=T.b_go[W.soft?1:0][W.i];const gp=g.split(/\s*:\s*/);v=T.b_wall[W.i]+': '+gp[0].charAt(0).toLowerCase()+gp[0].slice(1);c=W.col;
+ if(W){const g=T.b_go[W.soft?1:0][W.i];const gp=g.split(/\s*:\s*/);v=T.b_wall[W.i]+(lang==='fr'?' : ':': ')+gp[0].charAt(0).toLowerCase()+gp[0].slice(1);c=W.col;
   // Sicurezza 1-5: euristica mia, da rivedere con le osservazioni (modello non tarato: si parte da 2).
   const thr=W.soft?.05:.15,near=Math.abs(W.f-thr)<.1||Math.abs(W.f-.6)<.1,clear=(W.f<.02&&since>=48)||(W.f>.9&&since<3);
   const south=d.latitude<0,sunny=(()=>{const H=d.hourly,t0=k0(d);let n=0,cc=0;for(let j=t0;j<Math.min(H.time.length,t0+12);j++){const h=+H.time[j].slice(11,13);if(h>=9&&h<=16){n++;cc+=H.cloud_cover[j]||0}}return n&&cc/n<40})();
