@@ -7,33 +7,14 @@ solo se le misure coprono almeno 20 ore. Scrive:
   data/archive/de/<AAAA-MM>.json             (Germania, DWD)
 Formato: {"ids": [...], "days": {"AAAA-MM-GG": [mm o null, nell'ordine di ids]}}
 Esito in data/archive-status.json."""
-import json, os, sys, urllib.parse
+import json, sys, urllib.parse
 from datetime import datetime, timezone, timedelta
-from common import get, load, save, iso, au_intervals, ar_intervals, es_intervals
+from common import get, load, save, iso, archive_put as put, au_intervals, ar_intervals, es_intervals
 
 now = datetime.now(timezone.utc)
 today = now.replace(hour=0, minute=0, second=0, microsecond=0)
 DAYS = [today - timedelta(days=k) for k in (3, 2, 1)]
 status = {"updated": iso(now), "days": [d.strftime("%Y-%m-%d") for d in DAYS]}
-
-
-def put(path, day, values):
-    """values: {id: mm}. Aggiunge/aggiorna il giorno nel file mensile."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    a = load(path, {"ids": [], "days": {}})
-    pos = {k: i for i, k in enumerate(a["ids"])}
-    for k in values:
-        if k not in pos:
-            pos[k] = len(a["ids"])
-            a["ids"].append(k)
-    for d in a["days"].values():  # allinea le righe alla nuova lunghezza
-        d.extend([None] * (len(a["ids"]) - len(d)))
-    row = a["days"].get(day) or [None] * len(a["ids"])
-    for k, v in values.items():
-        row[pos[k]] = v
-    a["days"][day] = row
-    a["days"] = dict(sorted(a["days"].items()))
-    save(path, a)
 
 
 def daily(intervals, day):
@@ -48,8 +29,7 @@ def from_hist(country, path, to_iv):
     if not hist:
         status[country] = "storico mancante"
         return
-    obs = hist["obs"] if country == "es" else hist if country == "ar" else hist
-    ids = list(hist["st"]) if country == "au" else list(obs)
+    ids = list(hist["st"]) if country == "au" else list(hist["obs"]) if country == "es" else list(hist)
     n = 0
     for day in DAYS:
         vals = {}

@@ -3,8 +3,7 @@ Uso: python3 scripts/europe.py ch at se fi dk be cz pt ie   (un codice paese per
 Per ogni paese scrive data/<cc>.json (formato letto da stationsFile nel sito), data/<cc>-status.json
 e uno storico orario data/<cc>-hist.json, così le fonti che pubblicano solo le ultime ore
 arrivano comunque a 72 h complete dopo qualche giorno."""
-import time
-import csv, io, json, re, sys, urllib.parse
+import csv, io, json, re, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from common import get, load, save, iso, summarise
@@ -373,8 +372,8 @@ def src_us(hist):
 SOURCES = {"ch": ("MeteoSvizzera", src_ch), "at": ("GeoSphere Austria", src_at), "se": ("SMHI", src_se), "fi": ("FMI", src_fi),
            "dk": ("DMI", src_dk), "be": ("IRM/KMI", src_be), "cz": ("ČHMÚ", src_cz), "pt": ("IPMA", src_pt), "ie": ("Met Éireann", src_ie),
            "si": ("ARSO", src_si), "pl": ("IMGW-PIB", src_pl), "us": ("NOAA ASOS via Iowa Environmental Mesonet", src_us)}
-FINE = {"si", "pl"}
-NOHIST = {"at", "dk", "fi", "be", "us"}  # danno già 72 h a ogni giro: niente file di storico  # fonti con solo l'ultimo valore: storico a 10 minuti
+FINE = {"si", "pl"}  # fonti con solo l'ultimo valore: campioni a 10 minuti nello storico
+NOHIST = {"at", "dk", "fi", "be", "us"}  # danno già 72 h a ogni giro: niente file di storico
 
 
 def run(cc):
@@ -457,7 +456,6 @@ def run(cc):
 if __name__ == "__main__":
     args = sys.argv[1:]
     if args and args[0] == "--loop":  # campionamento: ripete per N minuti, ogni 5 minuti
-        import time
         minutes = int(args[1])
         stop = time.time() + minutes * 60
         while True:

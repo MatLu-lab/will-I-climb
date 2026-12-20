@@ -1,5 +1,5 @@
 """Funzioni comuni agli script che scaricano le stazioni."""
-import json, time, urllib.request, urllib.error
+import json, os, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 UA = "Mozilla/5.0 (compatible; will-i-climb/1.0; +https://matlu-lab.github.io/will-I-climb/)"
@@ -33,6 +33,26 @@ def load(path, default):
 def save(path, obj):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def archive_put(path, day, values):
+    """Archivio giornaliero: values = {id: mm}. Aggiunge/aggiorna il giorno nel file mensile
+    {"ids": [...], "days": {"AAAA-MM-GG": [mm o null, nell'ordine di ids]}}."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    a = load(path, {"ids": [], "days": {}})
+    pos = {k: i for i, k in enumerate(a["ids"])}
+    for k in values:
+        if k not in pos:
+            pos[k] = len(a["ids"])
+            a["ids"].append(k)
+    for d in a["days"].values():  # allinea le righe alla nuova lunghezza
+        d.extend([None] * (len(a["ids"]) - len(d)))
+    row = a["days"].get(day) or [None] * len(a["ids"])
+    for k, v in values.items():
+        row[pos[k]] = v
+    a["days"][day] = row
+    a["days"] = dict(sorted(a["days"].items()))
+    save(path, a)
 
 
 def iso(t):
