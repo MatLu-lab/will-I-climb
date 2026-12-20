@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: stazioni-au-ar
@@ -21,6 +23,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Dati attuali
+        run: scripts/dati.sh prendi
       - name: Australia (Bureau of Meteorology)
         continue-on-error: true
         run: python3 scripts/bom.py
@@ -35,11 +39,9 @@ jobs:
         run: python3 scripts/dwd.py
       - name: Salva i dati
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet && exit 0
-          git commit -m "Aggiorna dati stazioni (AU, AR, UK, DE)"
-          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
-          exit 1
+        run: scripts/dati.sh salva "Aggiorna dati stazioni (AU, AR, UK, DE)" 'data/au*.json' 'data/ar*.json' 'data/uk*.json' 'data/de*.json' data/archive/uk
+
+  pubblica:
+    needs: stazioni
+    if: always()
+    uses: ./.github/workflows/pubblica.yml

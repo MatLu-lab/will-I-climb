@@ -1,0 +1,40 @@
+name: Pubblica il sito
+
+# Pubblica su GitHub Pages il codice di main più i dati delle stazioni del branch "dati".
+# Parte a ogni modifica di main e dopo ogni aggiornamento dei dati (richiamato dagli altri workflow).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Dati attuali
+        run: scripts/dati.sh prendi
+      - name: Prepara il sito
+        run: |
+          mkdir _site
+          cp index.html stazioni-it.json .nojekyll _site/
+          rsync -a --exclude '*-hist.json' data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

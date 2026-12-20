@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: europa
@@ -18,16 +20,16 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
+      - name: Dati attuali
+        run: scripts/dati.sh prendi
       - name: Svizzera, Austria, Svezia, Finlandia, Danimarca, Belgio, Rep. Ceca, Portogallo, Irlanda, USA
         continue-on-error: true
         run: python3 scripts/europe.py ch at se fi dk be cz pt ie us
       - name: Salva i dati
         if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898599+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          git diff --cached --quiet && exit 0
-          git commit -m "Aggiorna dati stazioni Europa e USA"
-          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
-          exit 1
+        run: scripts/dati.sh salva "Aggiorna dati stazioni Europa e USA" 'data/ch*.json' 'data/at*.json' 'data/se*.json' 'data/fi*.json' 'data/dk*.json' 'data/be*.json' 'data/cz*.json' 'data/pt*.json' 'data/ie*.json' 'data/us*.json'
+
+  pubblica:
+    needs: europa
+    if: always()
+    uses: ./.github/workflows/pubblica.yml
