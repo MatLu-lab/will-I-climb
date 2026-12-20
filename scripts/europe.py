@@ -373,12 +373,13 @@ SOURCES = {"ch": ("MeteoSvizzera", src_ch), "at": ("GeoSphere Austria", src_at),
            "dk": ("DMI", src_dk), "be": ("IRM/KMI", src_be), "cz": ("ČHMÚ", src_cz), "pt": ("IPMA", src_pt), "ie": ("Met Éireann", src_ie),
            "si": ("ARSO", src_si), "pl": ("IMGW-PIB", src_pl), "us": ("NOAA ASOS via Iowa Environmental Mesonet", src_us)}
 FINE = {"si", "pl"}  # fonti con solo l'ultimo valore: campioni a 10 minuti nello storico
+NOHIST = {"at", "dk", "fi", "be", "us"}  # danno già 72 h a ogni giro: niente file di storico
 
 
 def run(cc):
     name, fn = SOURCES[cc]
     status = {"updated": iso(now)}
-    hist = load("data/%s-hist.json" % cc, {"st": {}, "o": {}})
+    hist = {"st": {}, "o": {}} if cc in NOHIST else load("data/%s-hist.json" % cc, {"st": {}, "o": {}})
     try:
         st, obs = fn(hist)
     except Exception as e:
@@ -432,7 +433,8 @@ def run(cc):
         hist["o"][sid] = {k: v for k, v in hist["o"][sid].items() if int(k) > cut}
         if not hist["o"][sid]:
             del hist["o"][sid]
-    save("data/%s-hist.json" % cc, hist)
+    if cc not in NOHIST:
+        save("data/%s-hist.json" % cc, hist)
     out = []
     for sid in set(hist["o"]) | set(recent):
         hh = {**hist["o"].get(sid, {}), **recent.get(sid, {})}

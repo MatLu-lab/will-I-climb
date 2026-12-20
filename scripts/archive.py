@@ -3,7 +3,7 @@ Per ogni giorno UTC già concluso (gli ultimi 3) calcola il totale di ogni stazi
 solo se le misure coprono almeno 20 ore. Scrive:
   data/archive/<paese>/<AAAA-MM>.json        (es, au, ar)
   data/archive/it/<rete>/<AAAA-MM>.json      (Italia, una cartella per rete)
-  data/archive/uk/<AAAA-MM>.json             (Regno Unito: qui solo sepa<ts_id>; ea<n> da uk_ea.py)
+  data/archive/uk/<AAAA-MM>.json             (Regno Unito: id ea<n> / sepa<ts_id>)
   data/archive/de/<AAAA-MM>.json             (Germania, DWD)
 Formato: {"ids": [...], "days": {"AAAA-MM-GG": [mm o null, nell'ordine di ids]}}
 Esito in data/archive-status.json."""
@@ -76,13 +76,38 @@ for day in DAYS:
         status["it_" + day.strftime("%m%d")] = "%s: %s" % (type(e).__name__, e)
 status["it"] = it_n
 
-# Regno Unito: solo SEPA (Scozia, totali orari), id sepa<ts_id>. L'Inghilterra (ea<notation>) la archivia scripts/uk_ea.py a ogni giro
+# Regno Unito: Environment Agency (Inghilterra, 15 min) e SEPA (Scozia, totali orari). Id come nel sito: ea<notation>, sepa<ts_id>
 uk_n = 0
 def put_uk(day, vals):
     global uk_n
     if vals:
         put("data/archive/uk/%s.json" % day.strftime("%Y-%m"), day.strftime("%Y-%m-%d"), vals)
         uk_n += len(vals)
+for day in DAYS:
+    try:
+        d0 = day.strftime("%Y-%m-%d")
+        items, off = [], 0
+        while off < 300000:  # il servizio restituisce al massimo 10 000 righe per richiesta
+            page = json.loads(get("https://environment.data.gov.uk/flood-monitoring/data/readings?" + urllib.parse.urlencode({"parameter": "rainfall", "date": d0, "_limit": 10000, "_offset": off}), timeout=180)).get("items", [])
+            items += page
+            if len(page) < 10000:
+                break
+            off += 10000
+        acc = {}
+        for r in items:
+            v = r.get("value")
+            if not isinstance(v, (int, float)) or v < 0 or v > 200:
+                continue
+            sid = r["measure"].rsplit("/", 1)[-1].split("-rainfall")[0]
+            t = r["dateTime"]
+            if not t.startswith(d0):
+                continue
+            a = acc.setdefault(sid, [0.0, set()])
+            a[0] += v
+            a[1].add(t[11:13])
+        put_uk(day, {"ea" + k: round(a[0], 1) for k, a in acc.items() if len(a[1]) >= 20})
+    except Exception as e:
+        status["uk_ea_" + day.strftime("%m%d")] = "%s: %s" % (type(e).__name__, e)
 try:
     K = "https://timeseries.sepa.org.uk/KiWIS/KiWIS?service=kisters&type=queryServices&datasource=0&format=json&"
     lst = json.loads(get(K + "request=getTimeseriesList&parametertype_name=Precip&ts_name=Hour.Total&returnfields=ts_id", timeout=120))
@@ -123,12 +148,23 @@ try:
 except Exception as e:
     status["de"] = "%s: %s" % (type(e).__name__, e)
 
-# Altri paesi (scripts/europe.py): ore concluse dallo storico orario
+# Altri paesi (scripts/europe.py): ore concluse dallo storico, oppure riscaricate per le fonti senza storico
 try:
     import europe
     for cc in europe.SOURCES:
         try:
-            hours = load("data/%s-hist.json" % cc, {"o": {}})["o"]
+            if cc in europe.NOHIST:
+                _, obs = europe.SOURCES[cc][1]({"o": {}})
+                hours = {}
+                for sid, rows in obs.items():
+                    hh = hours.setdefault(sid, {})
+                    for end, dur, mm in rows:
+                        h = str(-(-int(end.timestamp()) // 3600))
+                        a = hh.setdefault(h, [0.0, 0])
+                        a[0] += mm
+                        a[1] = min(60, a[1] + dur)
+            else:
+                hours = load("data/%s-hist.json" % cc, {"o": {}})["o"]
             n = 0
             for day in DAYS:
                 h0 = int(day.timestamp() // 3600)
