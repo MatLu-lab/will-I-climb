@@ -29,7 +29,7 @@ main{max-width:1240px;margin:auto;padding:0 16px 24px}
 .row.one{grid-template-columns:minmax(0,1fr);border-bottom:0}
 .row>section{border-top:0;padding-top:0}
 @media(max-width:900px){.row{grid-template-columns:minmax(0,1fr);gap:0}.row>section+section{border-top:2px solid var(--sep);padding-top:20px;margin-top:20px}
-#side,#mapwrap{display:contents}#place{order:1;margin:0 0 6px}#aspw{order:3}#verdict{order:3}#figs{order:4}#mapwrap>*{order:5}#mapwrap>#place{order:1}#mapwrap>#townhint{order:1}#adv{order:3}#map{margin-top:20px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
+#side,#mapwrap,#colL{display:contents}#place{order:1;margin:0 0 6px}#aspw{order:3}#verdict{order:3}#figs{order:4}#mapwrap>*{order:5}#mapwrap>#place{order:1}#mapwrap>#townhint{order:1}#adv{order:3}#map{margin-top:20px}#side>section{order:6;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}}
 #mapwrap{position:relative}
 #map{height:min(68vh,620px);min-height:360px;border-radius:14px;background:var(--card)}
 @media(max-width:600px){#map{height:42vh;min-height:260px}}
@@ -322,12 +322,7 @@ header.brand .tools{grid-row:1;align-self:center}}
 #verdict:has(#vnowl[hidden]) .vmod{display:none}
 /* computer: mappa a sinistra, scelta roccia + giudizio a destra; sotto pioggia giorno per giorno (sinistra) e riquadri (destra) */
 @media(min-width:901px){
-main>.row:first-child{grid-template-rows:auto auto auto auto 1fr auto;align-items:start}
-main>.row:first-child #side{display:contents}
-#mapwrap{grid-column:1;grid-row:1/6}
-#actw{grid-column:2;grid-row:1}#aspw{grid-column:2;grid-row:2}#adv{grid-column:2;grid-row:3}#verdict{grid-column:2;grid-row:4}
-#side>#figs{grid-column:2;grid-row:5/7;margin-top:16px}
-#side>section{grid-column:1;grid-row:6;margin-top:16px}
+#colL>#figs{margin-top:16px}
 #figs .wide{grid-column:1/-1}
 main>.row:nth-child(2){grid-template-columns:minmax(0,1fr);gap:12px}
 }
@@ -366,6 +361,7 @@ main>.row:nth-child(2){grid-template-columns:minmax(0,1fr);gap:12px}
 
 <main>
 <div class="row">
+<div id="colL">
 <div id="mapwrap">
 <p id="place" class="mut" data-t="choose"></p><a href="#map" id="townhint" hidden></a>
 <div id="map"></div>
@@ -380,6 +376,8 @@ main>.row:nth-child(2){grid-template-columns:minmax(0,1fr);gap:12px}
 <div class="legend"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="1.5" y="8" width="21" height="8" rx="1.5"/><path d="M5.5 8v3M9 8v4.5M12.5 8v3M16 8v4.5M19.5 8v3"/></g></svg><span data-t="lg_radar"></span></span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-35 12 12)"><rect x="9" y="9" width="6" height="6" transform="rotate(45 12 12)"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="17.5" y="9.5" width="5" height="5"/><path d="M6.5 12h1.8M15.7 12h1.8M12 16.2v3.3M9.5 21.5h5"/></g></svg><span data-t="lg_sat"></span></span></div>
 <small id="laynote"></small>
 </div>
+<div class="figs" id="figs"></div>
+</div>
 <div id="side">
 <div id="actw"><div id="actpick"><span class="pickh" data-t="activity"></span><button type="button" id="actbtn" aria-haspopup="listbox" aria-expanded="false"></button><div id="actlist" role="listbox" hidden></div><div id="geosug" hidden></div><select id="act" hidden><optgroup data-tl="g_a"><option value="calcare" data-t="a_lime"></option><option value="granito" data-t="a_gran"></option><option value="quarzite" data-t="a_qtz"></option><option value="basalto" data-t="a_bas"></option></optgroup><optgroup data-tl="g_b"><option value="calcarenite" data-t="a_calc"></option><option value="conglom" data-t="a_cong"></option></optgroup><optgroup data-tl="g_c"><option value="arenaria" data-t="a_sand"></option><option value="tufo" data-t="a_tuff"></option></optgroup><option value="trek" data-t="a_trek"></option></select></div></div>
 <div id="aspw" hidden><span class="pickh" data-t="aspect"></span><div id="asp" class="aspsc" role="radiogroup"></div></div>
@@ -387,7 +385,6 @@ main>.row:nth-child(2){grid-template-columns:minmax(0,1fr);gap:12px}
 <div id="verdict"><button type="button" class="vinfo" popovertarget="vpop" data-ta="i_aria">i</button><small class="vmod" data-t="v_src"></small><small class="vlab" id="vnowl" hidden></small><b>—</b><span id="why"></span><small id="vconf" hidden></small><small id="vsnow" hidden></small><div id="vtom" hidden></div><small id="vrain" hidden></small><div id="vacts"><button type="button" id="vshare" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span></span></button><a href="#contact" id="vfb" hidden data-t="fb_link"></a></div><details class="vdet"><summary data-t="b_more"></summary><ul id="vmore"></ul><a href="#come-funziona" id="mlink" data-t="m_link"></a></details></div>
 
 <div id="vpop" popover><button type="button" class="vclose" popovertarget="vpop" popovertargetaction="hide" data-ta="i_close">×</button><div data-t="i_body"></div></div>
-<div class="figs" id="figs"></div>
 <section>
 <h2 data-t="h_days"></h2>
 <div id="chtop"></div>
