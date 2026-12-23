@@ -152,6 +152,8 @@ except Exception as e:
 try:
     import europe
     for cc in europe.SOURCES:
+        if cc in europe.SUSPENDED:
+            continue
         try:
             if cc in europe.NOHIST:
                 _, obs = europe.SOURCES[cc][1]({"o": {}})

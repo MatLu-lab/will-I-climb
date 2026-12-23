@@ -1,10 +1,11 @@
 name: Campionamento Slovenia e Polonia
 
 # ARSO e IMGW pubblicano solo l'ultimo valore a 10 minuti: il job resta attivo ~55 minuti
-# e legge i dati ogni 5 minuti, poi salva. Parte ogni ora.
+# e legge i dati ogni 5 minuti, poi salva.
+# SOSPESO il 23/12/2026: usava il 70% dei minuti di Actions. Per riattivarlo: rimettere
+# schedule con cron "2 * * * *", togliere si e pl da SUSPENDED in scripts/europe.py e
+# rimettere i due paesi in FILES e nei testi di index.html.
 on:
-  schedule:
-    - cron: "2 * * * *"
   workflow_dispatch:
 
 permissions:
