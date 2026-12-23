@@ -375,6 +375,8 @@ SOURCES = {"ch": ("MeteoSvizzera", src_ch), "at": ("GeoSphere Austria", src_at),
 FINE = {"si", "pl"}  # fonti con solo l'ultimo valore: campioni a 10 minuti nello storico
 NOHIST = {"at", "dk", "fi", "be", "us"}  # danno già 72 h a ogni giro: niente file di storico
 
+SUSPENDED = {"si", "pl"}  # sospese il 23/12/2026 (vedi .github/workflows/campionamento.yml)
+
 
 def run(cc):
     name, fn = SOURCES[cc]
@@ -466,5 +468,5 @@ if __name__ == "__main__":
                 break
             time.sleep(300)
         sys.exit(0)
-    ok = [run(c) for c in (args or list(SOURCES))]
+    ok = [run(c) for c in (args or [c for c in SOURCES if c not in SUSPENDED])]
     sys.exit(0 if any(ok) else 1)
