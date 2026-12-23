@@ -1376,7 +1376,7 @@ async function advCrags(){const k=siteKey();if(!cur||advK===k)return;advK=k;cons
   let el=[];try{const z=await (await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${L.map(x=>x.lat.toFixed(5)).join(',')}&longitude=${L.map(x=>x.lon.toFixed(5)).join(',')}`)).json();el=z.elevation||[]}catch(_){}
   if(advK!==k)return;
   e.innerHTML=L.map((x,i)=>`<div class="cr"><span><b>${esc(x.n)}</b> · ${x.d<1?Math.round(x.d*1000)+' m':x.d.toFixed(1)+' km'}${el[i]!=null?' · '+T.adv_alt+' '+Math.round(el[i])+' m':''}</span>${x.d<0.15?'<small>✓</small>':`<button type="button" data-i="${i}">${T.adv_use}</button>`}</div>`).join('');
-  e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const x=L[+b.dataset.i];map.setView([x.lat,x.lon],Math.max(map.getZoom(),13));pick(x.lat,x.lon,x.n)}}
+  e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const x=L[+b.dataset.i];$('adv').open=false;map.setView([x.lat,x.lon],Math.max(map.getZoom(),13));pick(x.lat,x.lon,x.n)}}
  catch(_){e.textContent=T.adv_err;advK=null}}
 function advShow(d){$('adv').hidden=!cur;if(!cur)return;
  $('advq').value=elevQ!=null?elevQ:'';$('advq').placeholder=Math.round(d?d.elevation:0);$('advqx').hidden=elevQ==null;
