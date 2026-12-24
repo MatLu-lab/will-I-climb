@@ -2,7 +2,7 @@
 import json, os, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 
-UA = "Mozilla/5.0 (compatible; will-i-climb/1.0; +https://matlu-lab.github.io/will-I-climb/)"
+UA = "Mozilla/5.0 (compatible; will-i-climb/1.0; +https://williclimb.com/)"
 
 
 def get(url, tries=4, timeout=60):

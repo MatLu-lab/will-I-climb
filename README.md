@@ -1,6 +1,9 @@
-# Will I Climb?
+# Will I Climb? (raccolta dati)
 
-Pioggia caduta nei giorni precedenti, radar, stima satellitare e previsioni multi-modello per decidere se andare ad arrampicare o fare trekking.
+Raccoglie la pioggia misurata dalle stazioni meteo pubbliche per [williclimb.com](https://williclimb.com/).
 
-Fonti: Open-Meteo (CC BY 4.0), MeteoHub – Agenzia ItaliaMeteo (CC BY), RainViewer, NASA GIBS / GPM IMERG, OpenStreetMap.
-Il giudizio "asciutta/bagnata" è una regola empirica, non un metodo validato.
+- `scripts/`: scaricano i dati delle reti nazionali.
+- `data/`: totali per stazione, aggiornati ogni ora, e archivio giornaliero in `data/archive/`.
+- `index.html`: rimanda dal vecchio indirizzo a williclimb.com.
+
+Il sito legge `data/` da GitHub Pages: non rendere privato questo repository e non disattivare Pages.
