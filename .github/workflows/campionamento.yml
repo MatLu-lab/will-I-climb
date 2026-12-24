@@ -4,7 +4,7 @@ name: Campionamento Slovenia e Polonia
 # e legge i dati ogni 5 minuti, poi salva.
 # SOSPESO il 23/12/2026: usava il 70% dei minuti di Actions. Per riattivarlo: rimettere
 # schedule con cron "2 * * * *", togliere si e pl da SUSPENDED in scripts/europe.py e
-# rimettere i due paesi in FILES e nei testi di index.html.
+# rimettere i due paesi in FILES e nei testi del sito (repository privato).
 on:
   workflow_dispatch:
 
