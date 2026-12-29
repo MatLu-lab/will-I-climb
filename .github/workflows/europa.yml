@@ -18,11 +18,9 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - name: Svizzera, Austria, Svezia, Finlandia, Danimarca, Belgio, Rep. Ceca, Portogallo, Irlanda, USA, Francia
+      - name: Svizzera, Austria, Svezia, Finlandia, Danimarca, Belgio, Rep. Ceca, Portogallo, Irlanda, USA
         continue-on-error: true
-        env:
-          METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
-        run: python3 scripts/europe.py ch at se fi dk be cz pt ie us fr
+        run: python3 scripts/europe.py ch at se fi dk be cz pt ie us
       - name: Salva i dati
         if: always()
         run: |
