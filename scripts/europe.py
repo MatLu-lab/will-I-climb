@@ -1,9 +1,9 @@
-"""Stazioni pluviometriche europee con dati aperti senza chiave.
-Uso: python3 scripts/europe.py ch at se fi dk be cz pt ie   (un codice paese per fonte)
+"""Stazioni pluviometriche europee con dati aperti: senza chiave, tranne la Francia (secret METEOFRANCE_API_KEY).
+Uso: python3 scripts/europe.py ch at se fi dk be cz pt ie fr   (un codice paese per fonte)
 Per ogni paese scrive data/<cc>.json (formato letto da stationsFile nel sito), data/<cc>-status.json
 e uno storico orario data/<cc>-hist.json, così le fonti che pubblicano solo le ultime ore
 arrivano comunque a 72 h complete dopo qualche giorno."""
-import csv, io, json, re, sys, time, urllib.parse
+import csv, io, json, os, re, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from common import get, load, save, iso, summarise
@@ -369,9 +369,56 @@ def src_us(hist):
     return st, obs
 
 
+def src_fr(hist):
+    """Météo-France, API "Données Publiques Paquet Observation" (chiave in METEOFRANCE_API_KEY, scade il 29/12/2027).
+    Un file per ora con tutte le stazioni; rr1 = mm nell'ora che finisce a validity_time (UTC). Il servizio tiene
+    solo 24 h: a ogni giro si rileggono le ultime 6 ore (dati in ritardo) e quelle non ancora lette ("done")."""
+    key = os.environ.get("METEOFRANCE_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("secret METEOFRANCE_API_KEY mancante o vuoto")
+    base = "https://public-api.meteofrance.fr/public/DPPaquetObs/v1"
+
+    def table(path):
+        txt = get(base + path, timeout=90, headers={"apikey": key}).decode("utf-8", "replace")
+        return list(csv.DictReader(io.StringIO(txt), delimiter=";"))
+
+    names = {r["Id_station"].zfill(8): re.sub(r"_sapc$", "", r["Nom_usuel"], flags=re.I).title() for r in table("/liste-stations")}
+    h0 = ts(now) // 3600
+    done = {h for h in hist.get("done", []) if h > h0 - 30}
+    hours = [h for h in range(h0 - 23, h0 + 1) if h > h0 - 6 or h not in done]
+
+    def one(h):
+        try:
+            return h, table("/paquet/stations/horaire?format=csv&date=" + iso(datetime.fromtimestamp(h * 3600, UTC)))
+        except Exception as e:  # un'ora persa si rilegge al giro successivo
+            print("fr", h, type(e).__name__)
+            return h, None
+
+    st, obs = {}, {}
+    for h, rows in par(one, hours, 4):
+        if not rows:
+            continue
+        done.add(h)
+        for r in rows:
+            if r.get("rr1") in (None, ""):
+                continue
+            v = float(r["rr1"])
+            t = datetime.strptime(r["validity_time"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+            if not 0 <= v <= 200 or t.minute:
+                continue
+            sid = r["geo_id_insee"].zfill(8)
+            st[sid] = (float(r["lat"]), float(r["lon"]), names.get(sid, sid))
+            obs.setdefault(sid, []).append((t, 60, v))
+    if not obs:
+        raise RuntimeError("nessuna osservazione oraria letta")
+    hist["done"] = sorted(done)
+    return st, obs
+
+
 SOURCES = {"ch": ("MeteoSvizzera", src_ch), "at": ("GeoSphere Austria", src_at), "se": ("SMHI", src_se), "fi": ("FMI", src_fi),
            "dk": ("DMI", src_dk), "be": ("IRM/KMI", src_be), "cz": ("ČHMÚ", src_cz), "pt": ("IPMA", src_pt), "ie": ("Met Éireann", src_ie),
-           "si": ("ARSO", src_si), "pl": ("IMGW-PIB", src_pl), "us": ("NOAA ASOS via Iowa Environmental Mesonet", src_us)}
+           "si": ("ARSO", src_si), "pl": ("IMGW-PIB", src_pl), "us": ("NOAA ASOS via Iowa Environmental Mesonet", src_us),
+           "fr": ("Météo-France", src_fr)}
 FINE = {"si", "pl"}  # fonti con solo l'ultimo valore: campioni a 10 minuti nello storico
 NOHIST = {"at", "dk", "fi", "be", "us"}  # danno già 72 h a ogni giro: niente file di storico
 

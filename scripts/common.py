@@ -5,11 +5,11 @@ from datetime import datetime, timezone
 UA = "Mozilla/5.0 (compatible; will-i-climb/1.0; +https://williclimb.com/)"
 
 
-def get(url, tries=4, timeout=60):
+def get(url, tries=4, timeout=60, headers=None):
     err = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", **(headers or {})})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
