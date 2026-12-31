@@ -3,13 +3,14 @@ le accumula in data/es-hist.json (finestra 96 h) e scrive data/es.json
 con i totali di pioggia per stazione. Stato e errori in data/es-status.json."""
 import json, os, sys
 from datetime import datetime, timezone, timedelta
-from common import get, load, save, iso, parse, summarise, es_intervals
+from common import allarme, get, load, save, iso, parse, summarise, es_intervals
 
 KEY = os.environ.get("AEMET_API_KEY", "").strip()
 URL = "https://opendata.aemet.es/opendata/api/observacion/convencional/todas"
 HIST, OUT, STATUS = "data/es-hist.json", "data/es.json", "data/es-status.json"
 now = datetime.now(timezone.utc)
 status = {"updated": iso(now), "ok": False}
+fail = False
 
 try:
     if not KEY:
@@ -52,6 +53,7 @@ try:
     status.update(ok=True, rows=len(rows), stations=len(out))
 except Exception as e:
     status["error"] = "%s: %s" % (type(e).__name__, str(e).replace(KEY, "***") if KEY else e)
+    fail = allarme("es", status, e, now)
 save(STATUS, status)
 print(json.dumps(status, ensure_ascii=False))
-sys.exit(0 if status["ok"] else 1)
+sys.exit(1 if fail else 0)

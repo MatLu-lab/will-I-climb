@@ -1,3 +1,5 @@
+# Un servizio che non risponde fa fallire il giro (mail di GitHub) solo dopo 6 ore, poi al massimo una volta al giorno;
+# chiave non valida o mancante: subito. Regole in scripts/common.py, funzione allarme.
 name: Dati stazioni Spagna e Francia
 
 on:

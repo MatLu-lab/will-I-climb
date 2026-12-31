@@ -55,6 +55,22 @@ def archive_put(path, day, values):
     save(path, a)
 
 
+def allarme(cc, status, err, now, ore=6, ogni=24):
+    """Dice se un errore deve far fallire il giro (e quindi mandare la mail di GitHub).
+    Sì subito se il problema è la chiave o l'indirizzo (401, 403, 404, secret mancante); altrimenti solo se
+    l'ultimo data/<cc>.json buono ha almeno `ore` ore, e poi al massimo una volta ogni `ogni` ore.
+    Da chiamare prima di salvare lo stato: vi annota l'ora dell'ultimo avviso ("alert")."""
+    last = load("data/%s.json" % cc, {}).get("updated")
+    prev = load("data/%s-status.json" % cc, {}).get("alert")
+    age = lambda s: (now - parse(s)).total_seconds() / 3600 if s else 1e9
+    urgent = getattr(err, "code", None) in (401, 403, 404) or any(x in str(err) for x in ("secret", "AEMET: 401", "AEMET: 403"))
+    fail = (urgent or age(last) >= ore) and age(prev) >= ogni
+    if fail or prev:
+        status["alert"] = iso(now) if fail else prev
+    print("%s: %s, ultimo dato buono %s%s" % (cc, "avviso" if fail else "errore senza avviso", last, " (problema di accesso)" if urgent else ""))
+    return fail
+
+
 def iso(t):
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 

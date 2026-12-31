@@ -6,7 +6,7 @@ arrivano comunque a 72 h complete dopo qualche giorno."""
 import csv, io, json, os, re, sys, time, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
-from common import get, load, save, iso, summarise
+from common import allarme, get, load, save, iso, summarise
 
 now = datetime.now(timezone.utc)
 UTC = timezone.utc
@@ -433,9 +433,10 @@ def run(cc):
         st, obs = fn(hist)
     except Exception as e:
         status.update({"ok": False, "error": "%s: %s" % (type(e).__name__, e)})
+        fail = allarme(cc, status, e, now) if cc == "fr" else True  # la Francia gira da sola (aemet.yml)
         save("data/%s-status.json" % cc, status)
         print(cc, status)
-        return False
+        return not fail
     for sid, v in st.items():
         hist["st"][sid] = [round(v[0], 5), round(v[1], 5), v[2]]
     recent = {}
