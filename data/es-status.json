@@ -1,1 +1,1 @@
-{"updated":"2026-12-31T16:01:05Z","ok":false,"error":"HTTPError: HTTP Error 504: Gateway Timeout"}
+{"updated":"2026-12-31T16:58:59Z","ok":false,"error":"TimeoutError: The read operation timed out"}
