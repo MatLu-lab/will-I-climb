@@ -1,1 +1,1 @@
-{"updated":"2027-01-02T14:47:02Z","ok":false,"error":"HTTPError: HTTP Error 504: Gateway Timeout","alert":"2027-01-01T18:58:28Z"}
+{"updated":"2027-01-02T15:43:58Z","ok":false,"error":"HTTPError: HTTP Error 502: Bad Gateway","alert":"2027-01-01T18:58:28Z"}
